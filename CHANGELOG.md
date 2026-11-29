@@ -1,5 +1,13 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.60** · 2026-11-28 · 专家包跟到 WorkBuddy 2.3.71：选题技能加第三条数据路，红狐官方 MCP 直连
+
+- .dsh/books/ai-global-media/expert 的 agents/ 与 skills/ 原样换成 adsorgcn/WorkBuddy 2.3.71（a0ab2e8）：选题技能 wechat-topic-hunter 在 wxrank、Apify 之外加第三条数据路红狐。有红狐钥匙的，DSH 直接接红狐（RedFoxHub）官方 MCP，不经脚本，公众号之外，小红书、抖音这些平台的爆文也能看；技能里只写它的官方入口（MCP 页 https://redfox.hk/mcp 、取钥匙页、价格页、官方仓库），工具清单和参数由它自己报；铁律加三条：先报价再调；钥匙不进对话和文件；没钥匙、没额度、没数据照原话转告，不换路凑数。专家人设同步一句
+- SOURCE.json 重钉：提交 a0ab2e89ec7a8519e63118041e02d4e542643cae、版本 2.3.71、30 个文件的 sha256（CRLF 换 LF 后算）；test_market 的 expert_package_pinned 过
+- 主书 0.2.10 正文不动；出海插件随带的专家包另发 0.3.8 跟上
+- 来源：2026-11-28 owner「今天补充进去红狐MCP 你说呢」「再多一个选择」「推」
+- 货架：plugin 条目钉 dsh-plugin-chuhai 0.3.8（随带专家包跟到 WorkBuddy 2.3.71，npm integrity、commit 614b78b、标签 v0.3.8 钉死，npm test 22/22），index.json 顶部加 0.3.8，市场页那行由 market_build 重生，各条目的校验日期随之更新；来源同上
+
 **v1.1.59** · 2026-11-26 · 专家包跟到 WorkBuddy 2.3.68：选题技能的 Apify 数据路在 owner 付费账户上每个子命令各真跑一遍，四处小修
 
 - .dsh/books/ai-global-media/expert 的 agents/ 与 skills/ 原样换成 adsorgcn/WorkBuddy 2.3.68（da76cfb）：找号默认不漏服务号、微信搜索夹带的提示行不再当账号数；标题超长截断带省略号；单价表说明改成免费档并注明 Starter 档实付；头条判定按实测写死 itemIndex 从 1 起；SKILL 与参考页补一句免费档 25 次试跑每次一页
