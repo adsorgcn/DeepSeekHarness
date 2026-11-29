@@ -371,22 +371,22 @@
         "zh": "说一句「自媒体出海」，DSH 从装好工具包一直带到海外平台：写作人格、内容源、知识库、出文章、公众号走通，再到海外服务器、你的设备、注册 X、开蓝 V、装 Grok Bot 并把第一本书交给它，再给它配手脚（邮箱、Gmail、InstaBox 免费云主机、Muse、Railway、家宽 IP、YouTube 频道）。",
         "en": "Say one phrase and DeepSeek Harness walks you from an installed toolkit to overseas platforms: writing persona, sources, library, articles, first post, then a server abroad, your devices, an X account, Premium, and Grok Bot with its first book and its hands (a mailbox, Gmail, an InstaBox machine, Muse, Railway, a home IP, a YouTube channel)."
       },
-      "version": "0.3.8",
+      "version": "0.3.9",
       "author": "ilang",
       "license": "MIT",
       "manifest": "skills/zimeiti-chuhai.md",
       "procedure": "skills/zimeiti-chuhai.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-chuhai",
-        "commit": "614b78b4090c9bd864ea82da3c01ddce98a5f167",
-        "tag": "v0.3.8"
+        "commit": "8a4ce91f467299514b049834b07b03165ae1fcf1",
+        "tag": "v0.3.9"
       },
       "npm": {
         "name": "dsh-plugin-chuhai",
-        "version": "0.3.8",
-        "integrity": "sha512-TQlVGg7nGtSyw+Egaae8Mv61rcdmi+dDq6xcAbdrUDVrfnS8oFnR0Ld6zUQjsjwBFhVex+I75PG2OqjrLzXE1Q==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-chuhai/-/dsh-plugin-chuhai-0.3.8.tgz",
-        "publishedAt": "2026-11-29T00:58:52.818Z"
+        "version": "0.3.9",
+        "integrity": "sha512-nJ6DnG+EziQn8v0mv+JN1EgTZwejWHE6GxY4ShLRRa8uj7Bch5acM77QaE+16bySNSfRhCASWDqSFog4q2Y4og==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-chuhai/-/dsh-plugin-chuhai-0.3.9.tgz",
+        "publishedAt": "2026-11-29T04:40:16.870Z"
       },
       "validated": {
         "tool": "npm test",
