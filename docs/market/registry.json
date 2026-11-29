@@ -149,13 +149,13 @@
         "zh": "说一句话，从装写作专家、接内容源、建知识库、出文章，一直带到公众号发出第一篇",
         "en": "Say one sentence: it installs the writing expert, connects the content source, builds your library, writes with your own voice and takes the first article to your WeChat Official Account"
       },
-      "version": "0.2.10",
+      "version": "0.2.11",
       "author": "ilang-ai",
       "license": "MIT",
       "manifest": ".dsh/books/ai-global-media/BOOK.md",
       "procedure": ".dsh/books/ai-global-media/BOOK.md",
       "upstream": null,
-      "sha256_lf": "ba8e90cf8d5df33096c0d921dad172ef83c8d26293d4a0e79470f5ed18e0f6c4",
+      "sha256_lf": "1f520f7e14b7465d23e86e5ec04e369b989fa0e0bce1e872b9a577b926d69ac9",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
@@ -211,13 +211,13 @@
         "zh": "说一句「云端分身」，工作区进私有仓库，分身书交给你的 Grok Bot，出门用手机说「出文」「出片」「发到 YouTube」，改的是同一个仓库；勾一下，它每天到点自己出文、自己盯公众号后台的反馈",
         "en": "Say one phrase: the workspace goes to a private repository and your Grok Bot clones it; away from the desk you say 出文, 出片 or 发到 YouTube from your phone, and both sides write the same repository; tick once and it writes on schedule and watches your WeChat account feedback by itself"
       },
-      "version": "1.2",
+      "version": "1.3",
       "author": "ilang-ai",
       "license": "MIT",
       "manifest": ".dsh/books/fenshen/BOOK.md",
       "procedure": ".dsh/books/fenshen/BOOK.md",
       "upstream": null,
-      "sha256_lf": "f358414bf81308a760f4d3ea8049ec34b22078943aa84f2fc1f05d4e420435ee",
+      "sha256_lf": "c22b31dfea0b9c2130b79c150283e74eea7371251d4b8ac0bdaf05e1b33e2db4",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,

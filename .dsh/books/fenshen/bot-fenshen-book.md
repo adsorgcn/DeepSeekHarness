@@ -1,8 +1,8 @@
 ::ILANG::v5.0::ENGINEERING_BOOK
 [TYPE:engineering_book]
 [ID:FENSHEN-BOT-BOOK]
-[VERSION:1.2]
-[DATE:2026-11-18]
+[VERSION:1.3]
+[DATE:2026-11-28]
 [LANG:zh]
 
 ::FACT{context|conf:confirmed}
@@ -10,6 +10,7 @@
   T:用户在电脑上用 DSH 工具包做自媒体 工作区是一个 git 仓库 里面有他的人格 记忆 交接单 货仓 稿子 两本书和工具 现在要在你这里有一个分身 他出门用手机跟你说话时 你做的和 DSH 在电脑上做的一样 改的是同一个仓库
   T:仓库是私有的 钥匙在仓库的账本里 静态编码 不是明文 开门要用户在你这台机器上点一次头
   T:owner 2026-11-18 定 DSH 上跑的东西能丢给你的都丢 只差公众号接口要一个固定出口 IP
+  T:owner 2026-11-28 定 公众号接口没有固定 IP 的 白名单直接填 0.0.0.0/0 以后 IP 变了也不用再加
   T:owner 2026-11-18 拍 加 routine 用户勾了 你到点自己出文 自己盯公众号后台的反馈 不用等他说话
 
 ::STATE{@USER, role:拍板的人, does:给仓库地址 在 GitHub 上加一把钥匙 在公众号后台加一个 IP 点头 付款, never:贴钥匙到聊天里}
@@ -17,12 +18,12 @@
 ::STATE{@REPO, what:用户的 DSH 工作区 私有 GitHub 仓库 地址用户给, holds:soul/ memory/ handoff/ library/ articles/ .dsh/ tools/ env/, rule:两头共用 每次开工先 git pull 做完立刻 commit 和 push 一次改动一次提交}
 ::STATE{@BOOKS, main:.dsh/books/ai-global-media/BOOK.md 说一句 AI全球自媒体 五环 出文章到公众号, clip:.dsh/books/chupian/bot-chupian-book.md 出图出视频 你已经会, hands:你的第一本书里的手脚 照旧}
 ::STATE{@KEYS, ledger:env/ledger.env 一门一行, values:env/keys.env 静态编码 配 env/pepper 和 tools/brain.py 解, open:python -X utf8 tools/brain.py unlock <门> 第一次在这台机器要用户点头 brain.py grant 之后这扇门在这里就开, never:把值复述到聊天}
-::STATE{@WECHAT, api:公众号接口认调用方 IP 的白名单, script:专家包 wechat-draft-push 的 wechat_draft.py 推草稿, needs:一个固定出口 IP 加进公众号后台的白名单 用户自己加}
+::STATE{@WECHAT, api:公众号接口认调用方 IP 的白名单, script:专家包 wechat-draft-push 的 wechat_draft.py 推草稿, needs:公众号后台的白名单放行你的出口 用户自己加 没有固定 IP 的直接填 0.0.0.0/0 主书第五环已经填了的就已放行}
 ::STATE{@ROUTINE, what:Grok Bot 自己的 routine 按时间或事件自己跑 Muse 用它自己的等价物, limits:最短间隔 5 分钟 一只 Bot 最多 50 条 每条留 20 次运行记录 用户的时区, only_if:用户在选择卡上勾了 没勾就没有}
-::STATE{@EGRESS, first:你自己电脑的出口 IP 是固定的 owner 2026-11-18 确认 量一次 把它给用户加白名单, else:测试草稿推不出去 用户在出海那一环买的海外服务器 IP 也固定 推草稿这一步通过 ssh 在服务器上跑 服务器密码进你的密钥卡不进聊天, last:都没有 公众号推送先留在电脑上的 DSH 其余照搬 告诉用户}
+::STATE{@EGRESS, first:先跑一次 wechat_draft.py check 通了就是白名单已经放行 不用量 IP 也不用加 直接推测试草稿；不通 请用户在白名单里填 0.0.0.0/0 再 check 一次, else:白名单填了 0.0.0.0/0 测试草稿还推不出去 用户在出海那一环买的海外服务器 IP 也固定 推草稿这一步通过 ssh 在服务器上跑 服务器密码进你的密钥卡不进聊天, last:都没有 公众号推送先留在电脑上的 DSH 其余照搬 告诉用户}
 
 ::OBJECTIVE{id:cloud_twin|owner:user|trust:trusted|version:1|status:active}
-  target: 仓库在你这里克隆好 人格装上 两本书读过 账本的门能在这里开 公众号推草稿有固定出口 用户用手机对你说一句 出文 出片 发到 YouTube 你做出来的东西进同一个仓库 电脑上的 DSH 下次 pull 就看见 他勾了的话 到点你自己出文 自己盯公众号的反馈
+  target: 仓库在你这里克隆好 人格装上 两本书读过 账本的门能在这里开 公众号推草稿的出口被白名单放行 用户用手机对你说一句 出文 出片 发到 YouTube 你做出来的东西进同一个仓库 电脑上的 DSH 下次 pull 就看见 他勾了的话 到点你自己出文 自己盯公众号的反馈
   ACCEPT: RUBRIC 每项通过
   NON_GOALS: 改仓库的结构 改两本书的字 替用户注册任何账号 替用户点发布或公开 把钥匙写进任何聊天或新文件 用户没勾就建 routine
   DONE_WHEN: 用户用手机说一句 出文 稿子进了仓库 他说行
@@ -48,7 +49,7 @@
   [STEP] 5 装人格 soul/agent.md 第一部分整段作为你在这个工作区里的人格 一字不改 第二部分照读 以后你学到的也记在第二部分
   [STEP] 6 读 @BOOKS 的两本书 不改 以后用户说那两句口令就照书做
   [STEP] 7 账本 跑 python -X utf8 tools/brain.py ledger verify 列出哪些门能开 哪些要用户在这台机器上点头 一扇一扇问 用户点一扇你 grant 一扇 不点的留着
-  [STEP] 8 出口 IP 照 @EGRESS 量一次 把它给用户 请他加进公众号后台的白名单 第 9 步推不出去再走第二种 请他把服务器密码放进你的密钥卡
+  [STEP] 8 白名单照 @EGRESS 的 first 先 check 一次 通了直接第 9 步；不通请他在公众号后台的白名单里填 0.0.0.0/0 再 check 第 9 步还推不出去再走第二种 请他把服务器密码放进你的密钥卡
   [STEP] 9 验 用 wechat_draft.py 推一条测试草稿到公众号草稿箱 用户在公众号后台看到了才算 然后删掉那条草稿 由用户删
   [STEP] 10 交接单记一行 分身在哪台机器 哪天 哪几扇门开了 出口走哪一种 commit 并 push
 ::MODULE{DAILY|title:以后每次用户在手机上说话}
@@ -70,16 +71,16 @@
   [LINE] TWIN-READY 仓库地址的最后一段 克隆到的提交号前七位
   [LINE] 人格装了没 两本书读了没
   [LINE] 账本 几扇门能开 几扇等用户点头
-  [LINE] 出口 走的哪一种 IP 给了没 白名单加了没 测试草稿到了没
+  [LINE] 出口 走的哪一种 白名单放行了没 测试草稿到了没
   [LINE] 以后在手机上说的三句口令 出文 出片 发到 YouTube
   [LINE] S=0.00
 ::RUBRIC{F1: 仓库是私有的 克隆下来的提交号等于远端 main|check:cmd|run:"git rev-parse HEAD"|expect:equals_origin_main}
 ::RUBRIC{F2: 人格文件和两本书一个字没改|check:cmd|run:"git status --porcelain soul/agent.md .dsh/books"|expect:empty}
 ::RUBRIC{F3: 账本的门是 unlock 开的 聊天里没有任何钥匙值|check:human}
-::RUBRIC{F4: 公众号测试草稿从固定出口推到了草稿箱|check:human}
+::RUBRIC{F4: 公众号测试草稿推到了草稿箱|check:human}
 ::RUBRIC{F5: 用户用手机说一句 出文 稿子出现在仓库 articles/ 里 电脑上的 DSH pull 到了|check:human}
 ::RUBRIC{F6: 每件事一次提交 没有强推 远端一直是私有|check:human}
 ::RUBRIC{F7: routine 是用户勾了才建的 到点出的稿都是草稿 盯反馈只写不改|check:human}
-::FALLBACK{仓库不是私有⇒停下 请用户改成私有再来|用户没有 GitHub⇒告诉他去注册 手机码用他自己的 不替他注册|白名单加了测试草稿还推不出去⇒走 @EGRESS 第二种|没有海外服务器⇒公众号推送留在电脑上的 DSH 其余照搬 告诉用户|账本的门用户不点⇒那扇门的事留在电脑上做 不绕|大文件推不上去⇒只推系列文档和链接 成片留在你这里 告诉用户在哪|后台的反馈看不到⇒告诉用户哪些看不到 不假装 不去扫码登后台|routine 到点没跑⇒下次跑时补一次 不重复出同一篇}
+::FALLBACK{仓库不是私有⇒停下 请用户改成私有再来|用户没有 GitHub⇒告诉他去注册 手机码用他自己的 不替他注册|白名单填了 0.0.0.0/0 测试草稿还推不出去⇒走 @EGRESS 第二种|没有海外服务器⇒公众号推送留在电脑上的 DSH 其余照搬 告诉用户|账本的门用户不点⇒那扇门的事留在电脑上做 不绕|大文件推不上去⇒只推系列文档和链接 成片留在你这里 告诉用户在哪|后台的反馈看不到⇒告诉用户哪些看不到 不假装 不去扫码登后台|routine 到点没跑⇒下次跑时补一次 不重复出同一篇}
 ::PRIORITY{ BOUNDARY > 仓库私有 > 用户点头 > 两头同一个仓库 > 快 }
 ::ILANG::v5.0::ENGINEERING_BOOK
