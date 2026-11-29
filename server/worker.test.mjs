@@ -166,7 +166,7 @@ test('resources list and resource reads use the same exact document whitelist', 
 test('workflow dependencies return complete source text and correct media types', async () => {
   const dependencies = [
     ['.github/bot/MOTHER.source.txt', 'text/plain'],
-    ['.github/bot/MOTHER-v2.9.ilang.md.gz', 'text/markdown'],
+    ['.github/bot/MOTHER-v2.10.ilang.md.gz', 'text/markdown'],
     ['.dsh/books/chupian/bot-chupian-book.md', 'text/markdown'],
     ['.dsh/books/chupian/SOURCE.json', 'application/json'],
     ['.dsh/books/chupian/sources/IML-VEM-v1.2.2.md', 'text/markdown'],
@@ -196,17 +196,17 @@ test('workflow dependencies return complete source text and correct media types'
   }
   const metadata = await readFile(new URL('.github/bot/MOTHER.source.txt', root), 'utf8');
   const expectedHash = metadata.match(/sha256_of_uncompressed_content:\s*([a-f0-9]+)/i)[1].toLowerCase();
-  const mother = gunzipSync(await readFile(new URL('.github/bot/MOTHER-v2.9.ilang.md.gz', root)));
+  const mother = gunzipSync(await readFile(new URL('.github/bot/MOTHER-v2.10.ilang.md.gz', root)));
   assert.equal(createHash('sha256').update(mother).digest('hex'), expectedHash);
   const { body: found } = await rpc('tools/call', { name: 'dsh_search_docs', arguments: { query: 'METHOD-TO-BOOK-MOTHER', limit: 10 } });
-  assert.ok(found.result.structuredContent.results.some(doc => doc.path === '.github/bot/MOTHER-v2.9.ilang.md.gz'));
+  assert.ok(found.result.structuredContent.results.some(doc => doc.path === '.github/bot/MOTHER-v2.10.ilang.md.gz'));
   assert.deepEqual(found.result.structuredContent.unavailable, []);
 });
 
 test('compressed mother rejects invalid gzip, changed text and excessive expansion', async () => {
   for (const payload of [Buffer.from('invalid gzip'), gzipSync('changed source'), gzipSync('x'.repeat(600001))]) {
     const broken = createHandler(async () => new Response(payload));
-    const response = await broken(new Request(`${SITE_URL}/api/docs?path=${encodeURIComponent('.github/bot/MOTHER-v2.9.ilang.md.gz')}`));
+    const response = await broken(new Request(`${SITE_URL}/api/docs?path=${encodeURIComponent('.github/bot/MOTHER-v2.10.ilang.md.gz')}`));
     assert.equal(response.status, 502);
     assert.match((await response.json()).error, /compressed source could not be verified/);
   }

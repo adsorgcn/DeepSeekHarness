@@ -128,7 +128,7 @@ def comment_event(num=1, cid=999, body="追问正文", issue_body="原 issue 背
 
 
 DOCS = "README 一句话安装。\n"
-MOTHER = gzip.open(os.path.join(ROOT, ".github", "bot", "MOTHER-v2.9.ilang.md.gz"), "rt", encoding="utf-8").read()
+MOTHER = gzip.open(os.path.join(ROOT, ".github", "bot", "MOTHER-v2.10.ilang.md.gz"), "rt", encoding="utf-8").read()
 RUNTIME = open(os.path.join(ROOT, ".github", "bot", "RUNTIME.txt"), encoding="utf-8").read()
 
 RESULTS = []

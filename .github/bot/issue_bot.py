@@ -12,7 +12,7 @@
   评论分页取全（Link rel=next），不分页会漏数；
 - 上下文只取新手文档（一键安装 + 新手起手式），顺序稳定，上限 8000 字符；
 - 人格规则：诚实、不知道就说不知道、指向一句话安装、第一段不超过 300 字；
-- 工程书：按母版 v2.9（.github/bot/MOTHER-v2.9.ilang.md）生成；
+- 工程书：按母版 v2.10（.github/bot/MOTHER-v2.10.ilang.md）生成；
   发送前硬校验：官方语法校验器 --strict 0 错误 + 首尾双标记 + 长度上限 + finish_reason=stop；
   不合格重试一次（附校验反馈），仍不合格只发答案不发书。
 """
@@ -57,7 +57,7 @@ ANSWER_MAX_CHARS = 300
 BOOK_MAX_CHARS = 6000
 DOCS_MAX_CHARS = 8000
 VALIDATOR = "tools/ilang_grammar_validator.py"
-MOTHER = ".github/bot/MOTHER-v2.9.ilang.md.gz"  # gzip 压缩的母版原文（避免被仓库密钥扫描误报），读取时解压
+MOTHER = ".github/bot/MOTHER-v2.10.ilang.md.gz"  # gzip 压缩的母版原文（避免被仓库密钥扫描误报），读取时解压
 RUNTIME = ".github/bot/RUNTIME.txt"
 DISCLAIMER = "> 本回复由仓库自动客服（AI）生成。有误请指出，紧急问题请 @维护者。"
 
