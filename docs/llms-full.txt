@@ -8,7 +8,7 @@
 Agent 接入：https://dsh.ilang.guide/agents/
 MCP：https://dsh.ilang.guide/mcp
 
-本页收录下列 12 份公开文件的 UTF-8 原文。gzip 母版保持仓库中的压缩原件，通过 https://dsh.ilang.guide/.github/bot/MOTHER-v2.9.ilang.md.gz 或 dsh_get_document 解压读取；SHA256 见收录的 MOTHER.source.txt，不在本快照展开母版。外部母版沿用书中给出的官方 URL；用户私有工作区中的人格、记忆和密钥不属于本页或公开 MCP 的读取范围。
+本页收录下列 12 份公开文件的 UTF-8 原文。gzip 母版保持仓库中的压缩原件，通过 https://dsh.ilang.guide/.github/bot/MOTHER-v2.10.ilang.md.gz 或 dsh_get_document 解压读取；SHA256 见收录的 MOTHER.source.txt，不在本快照展开母版。外部母版沿用书中给出的官方 URL；用户私有工作区中的人格、记忆和密钥不属于本页或公开 MCP 的读取范围。
 
 
 ---
@@ -429,13 +429,13 @@ metadata:
 
 ## 来源：.github/bot/MOTHER.source.txt
 
-https://github.com/adsorgcn/DeepSeekHarness/blob/04a165f048ddcdb770b061179353f67d4d101725/.github/bot/MOTHER.source.txt
+https://github.com/adsorgcn/DeepSeekHarness/blob/f5be8d24a0baea7c2348020ee839285311ba033a/.github/bot/MOTHER.source.txt
 
-url: https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.9-2026-10-30.ilang.md
-fetched_at: 2026-11-05 (America/New_York)
-file: MOTHER-v2.9.ilang.md.gz
-sha256_of_uncompressed_content: 20DEBDDBB0B536EB1335495E3E8A15CF2989F164174F93C96909587EFCAB5503
-note: verbatim copy of the official iLang engineering-book mother template v2.9 (MIT, author Long Quan Zhu / iLang), gzip-compressed so the repo secret scanner does not flag its example Bearer wording. The bot decompresses at read time; the sha above is of the uncompressed text and must match after any re-fetch. Source link above.
+url: https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md
+fetched_at: 2026-11-29 (America/New_York)
+file: MOTHER-v2.10.ilang.md.gz
+sha256_of_uncompressed_content: D66F4A1A1806DFFA2C1D819A756432FA29808B93F46C669E0AE2FA4D57F5C344
+note: verbatim copy of the official iLang engineering-book mother template v2.10 (MIT, author Long Quan Zhu / iLang), gzip-compressed so the repo secret scanner does not flag its example Bearer wording. The bot decompresses at read time; the sha above is of the uncompressed text and must match after any re-fetch. Source link above.
 
 
 ---
