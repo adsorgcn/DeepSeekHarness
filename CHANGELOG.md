@@ -1,5 +1,15 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.61** · 2026-11-28 · 公众号接口白名单没有固定 IP 就填 0.0.0.0/0；主书 0.2.11 加红狐接法
+
+- 主书 AI全球自媒体 0.2.10 → 0.2.11：第五环推草稿的白名单，没有固定 IP 的告诉用户直接填 0.0.0.0/0，不再查本机 IP，IP 变了也不用再加；有固定 IP 的服务器照旧查出它的公网 IPv4 让他填
+- 主书加 @MCP_REDFOX：选题时选了专家选题技能里的红狐这条路，照接破局的写法往用户 patch 层加 dsh-mcp-client 条目（streamable-http，url 是 https://mcp.redfox.hk/ 接平台路径再加 /mcp，headers 里 REDFOX_API_KEY 写成 !!js process.env.REDFOX_API_KEY）；钥匙由用户设成持久环境变量再重启 DSH，不走命令行（DSH 跑命令时会删掉名字带 KEY 的环境变量）；变量没设或钥匙没带上时工具不出现，也不会提示去哪拿钥匙，直接给取钥匙页；第四环第 3 步指过去，B10 补上用户在这条路上亲手做的事
+- 实测：真 dsh 0.2.2-rc.5 headless 照这条配置注册 15 个 mcp__redfox-xhs__ 工具，经模型路径拿回真实榜单（模型用本机假接口）；DSH 命令行子进程 7 种起法都读不到 REDFOX_API_KEY
+- 云端分身书 1.2 → 1.3：Bot 先跑一次 check，通了就是白名单已放行，不再量出口 IP；不通请用户在白名单填 0.0.0.0/0；F4 不再要求固定出口；分身主书 1.3 重钉 kit_sha256
+- .dsh/books/ai-global-media/expert 原样换成 adsorgcn/WorkBuddy 2.3.73（9e3aa9f）：推草稿技能、接口说明、脚本的 40164 与 tunnel 提示、写稿参考改成 0.0.0.0/0，隧道只留给已经在用的人；选题技能红狐这条路改准（没钥匙时握手就拒绝、钥匙走客户端自己的 MCP 配置、红狐出错不标错）；SOURCE.json 重钉 30 个文件，test_market 的 expert_package_pinned 过
+- 货架：plugin 条目钉 dsh-plugin-chuhai 0.3.9（随带主书 0.2.11、专家包 2.3.73，npm integrity、commit 8a4ce91、标签 v0.3.9 钉死，npm test 22/22），index.json 顶部加 0.3.9，市场页由 market_build 重生
+- 来源：2026-11-28 owner「公众号如果用API发，如果没有固定IP，直接在白名单加0.0.0.0/0 这是最新办法」「我意思是这个也迭代更新进去」
+
 **v1.1.60** · 2026-11-28 · 专家包跟到 WorkBuddy 2.3.71：选题技能加第三条数据路，红狐官方 MCP 直连
 
 - .dsh/books/ai-global-media/expert 的 agents/ 与 skills/ 原样换成 adsorgcn/WorkBuddy 2.3.71（a0ab2e8）：选题技能 wechat-topic-hunter 在 wxrank、Apify 之外加第三条数据路红狐。有红狐钥匙的，DSH 直接接红狐（RedFoxHub）官方 MCP，不经脚本，公众号之外，小红书、抖音这些平台的爆文也能看；技能里只写它的官方入口（MCP 页 https://redfox.hk/mcp 、取钥匙页、价格页、官方仓库），工具清单和参数由它自己报；铁律加三条：先报价再调；钥匙不进对话和文件；没钥匙、没额度、没数据照原话转告，不换路凑数。专家人设同步一句
