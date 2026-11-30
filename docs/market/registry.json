@@ -26,7 +26,7 @@
         "zh": "窗口关了，进度还在",
         "en": "Close the window, the progress stays."
       },
-      "version": "3.2.0",
+      "version": "3.3.0",
       "author": "ilang-ai",
       "license": "MIT",
       "manifest": ".dsh/skills/mem-forever/MARKET.md",
@@ -35,14 +35,14 @@
         "repo": "https://github.com/ilang-ai/Mem-Forever",
         "doi": "10.5281/zenodo.22865160"
       },
-      "sha256_lf": "0260bc06890604afa0d21b07d30d655b6bc8b409dc38b5b473e9bcd2a3b35d35",
+      "sha256_lf": "14e494ff6348a6507cfbb19d4572875bd723da4d1fae65a3778ac31358915c25",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "get": "kit"
     },
@@ -70,7 +70,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 4,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "get": "kit"
     },
@@ -102,7 +102,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "get": "kit"
     },
@@ -134,7 +134,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "get": "kit"
     },
@@ -162,7 +162,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "say": "AI全球自媒体",
       "get": "kit",
@@ -193,7 +193,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "say": "出片",
       "get": "kit",
@@ -224,7 +224,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "say": "云端分身",
       "get": "kit",
@@ -255,7 +255,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "say": "一稿多发",
       "get": "kit",
@@ -286,7 +286,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "say": "爆文公式",
       "get": "kit",
@@ -317,7 +317,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "say": "SEO 体检",
       "get": "kit",
@@ -353,7 +353,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-11-28"
+        "at": "2026-11-30"
       },
       "say": "SEM",
       "get": "kit",
