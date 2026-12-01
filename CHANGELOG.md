@@ -1,5 +1,12 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.63** · 2026-12-01 · 每月模型检查的三件事：模型名记录、运行时记录、镜像触发
+
+- 模型名记录 .github/bot/MODEL_NAME.txt 改成官方 /models 现在给 deepseek-flash 报的名字 DeepSeek-V4.1-Flash。不是换了模型：官方更新页和价格页写的版本仍是 DeepSeek-V4.1-Flash-1017（10-17 那次更新），只是接口名去掉了日期后缀；这条记录只给 model_check.py 比对用，客服照旧用 deepseek-flash
+- 运行时记录 .github/bot/RUNTIME.txt 从 11-05 的 2026.11.05-e45fd039752f 换成官方 manifest 2026.11.30-eeea64a00e16（ilang-spec 9b401b0，5.1.3），core 与 full 校验值照 manifest；客服机器人取不到官方 manifest 时回退用它
+- 镜像工作流 mirror-sync.yml 加一个触发：每周 Upstream Sync 成功后也跑。同步机器人用工作流令牌推的提交不触发 push 工作流，GitCode、Gitee、CNB 因此停在 2b1d9a6，这次发版也把它们追平
+- 来源：2026-12-01 每月模型检查开的 #2 #3 #4；owner「修」
+
 **v1.1.62** · 2026-11-29 · 变工程书母版换成 Source Book 2.10（ilang-spec 5.0.21）
 
 - 母版 .github/bot/MOTHER-v2.10.ilang.md.gz 取自正典发版 72e1e24，和 ilang.ai 发的那份逐字节一致（未压缩 sha256 d66f4a1a…f5c344），照旧 gzip 压着；2.9 那份撤下
