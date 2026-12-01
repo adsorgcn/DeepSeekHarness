@@ -6,6 +6,11 @@ on:
   push:
     branches: [main]
     tags: ['v*']
+  # The weekly Upstream Sync pushes its commit with the workflow token, and such a push starts no push workflow:
+  # run once it has finished, so the mirrors get its commit too.
+  workflow_run:
+    workflows: ["Upstream Sync"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: read
@@ -15,6 +20,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   mirror:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

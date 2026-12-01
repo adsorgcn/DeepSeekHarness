@@ -1,9 +1,9 @@
-version: 2026.11.05-e45fd039752f
-source_commit: 15677b14841a4ef92b2a732effae2f43b00f4503
-updated: 2026-11-05T17:15:26-05:00
+version: 2026.11.30-eeea64a00e16
+source_commit: 9b401b0c836b12ddd737600f652e93c014f5300c
+updated: 2026-11-30T22:34:07-05:00
 core_url: https://runtime.ilang.app/ilang-latest.md
-core_sha256: e45fd039752fc6087c55c57810be9cbc5b1510840952d2637bfad72c09bb2e9a
-full_sha256: 7dc7b59e173f14791dac874e103dd263000c72abaadbb1db83bd48d54ee9ff32
+core_sha256: eeea64a00e16226174f95779e079ba543b5973bd0d726331a397eb8f52459185
+full_sha256: 5a1c74df23d5fe92c7fe70ccf7461a9f6c73156149afbe7eddce3946f7a90bac
 manifest_url: https://runtime.ilang.app/manifest.json
-pinned_at: 2026-11-05 (America/New_York)
+pinned_at: 2026-12-01 (America/New_York)
 note: pinned runtime anchor used by the issue bot. model-check workflow verifies freshness monthly and opens an issue when the manifest moves.
