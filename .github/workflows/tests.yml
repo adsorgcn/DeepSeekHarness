@@ -48,5 +48,6 @@ jobs:
         run: python -X utf8 tools/brain.py instructions check
       - name: Brain check
         run: python -X utf8 tools/brain.py check
-      - name: code-chain gate (counts since v1.1.52; an invalid chain fails, and so does a missing one from v1.1.53 on)
-        run: python -X utf8 tools/code_chain.py check --since v1.1.52 --require v1.1.53
+      # The docs commit a0b8c8b of 2026-12-02 was pushed without a chain; the gate counts it (unchained) and requires a chain on every commit after it (owner, 2026-12-03: 挪).
+      - name: code-chain gate (counts since v1.1.52; an invalid chain fails, and so does a missing one after a0b8c8b)
+        run: python -X utf8 tools/code_chain.py check --since v1.1.52 --require a0b8c8b
