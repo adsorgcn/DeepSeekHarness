@@ -1,25 +1,25 @@
 {
   "source": "https://github.com/adsorgcn/DEAI",
-  "tag": "v1.6.0",
-  "commit": "99bd91f04b6ed4c4bbd1e52c2368ea5d147ea15f",
+  "tag": "v1.6.1",
+  "commit": "f45c426af9712f88417dc11bd18bdb65dbd4a51d",
   "license": "MIT",
   "author": "iLang Inc. (Zhu Long Quan)",
   "orcid": "0009-0004-4540-8082",
   "concept_doi": "10.5281/zenodo.24028757",
-  "version_doi": "10.5281/zenodo.24030185",
-  "vendored_on": "2026-11-07",
+  "version_doi": "10.5281/zenodo.24800261",
+  "vendored_on": "2026-12-03",
   "hash": "sha256-lf",
   "files": {
     "LICENSE": "997f280b0baa4b3f7bc2bd74eae9402d5bde7979ac8990b9939643d5303c24a2",
-    "README.md": "e1b9cbb480502ce058d06073f169037ea23568aa599ed6b8fba7dd2a6d92a75d",
-    "SKILL.md": "d3463a670c239988e7d473b4b6d932da6d66809615b46fb223d8c60bea647df6",
+    "README.md": "92e962aae16abf797489ccf6287f9a65b4f584fdf69cb92679b664a1a3c4db62",
+    "SKILL.md": "99cca3ca96535fefc84fe21534359f04182507a9e562e9dbba2bd20e368c73f6",
     "prompt.md": "9b08d19829b54d78217207a391971e44e6d88f6960d53cdb524c0f1ba0d49f24",
-    "prompt.iml.md": "f0d23f13d22a862bfd715bbc952f913e765e7514bf6825d0b72aecec038cdc79",
+    "prompt.iml.md": "ff92f2f6d4f678f52095e6ff684b74d43b05d8f8fa4612f4c3b9070b3ed771ab",
     "references/profile-mode-v1.2-2026-11-06.ilang.md": "08acbf7cc81b1e862e96ca0b20966855d3e2e60d9ce14c1db66cb257fd35e421",
-    "references/profile-mode-v1.2-2026-11-06.iml.md": "e69212b5e2070a8d2a1c13e8465fc1f1a428068d38e8fd1005fcbfac0ff459e9",
+    "references/profile-mode-v1.2-2026-11-06.iml.md": "dadebca67804a166fdfb44ddce6ac2c81205529847556cecba1816785dff1b96",
     "profiles/sun-v1.1-2026-10-03.ilang.md": "75c107bb6b27b8e61c9f9a0dc28803b3f3175c43556ae2db12a0197ecdb7dcbf",
-    "profiles/sun-v1.1-2026-10-03.iml.md": "d4ed6562e643a6b4886de78612f0fcb458eecc770fa74fc898c90facd06bd07b",
+    "profiles/sun-v1.1-2026-10-03.iml.md": "66717649abe36b4cbd2e61d7558025142db247621818d8c785cf029de66a9d52",
     "sun-writing-v1.2-2026-11-06.ilang.md": "6be862ee42ea7e77691eb7a18558fb9cb45f2217258d499688a1dc85f03e7ee8",
-    "sun-writing-v1.2-2026-11-06.iml.md": "2a334495867c949d431cfecb6359cd0130997e62514b2b32a2d198ed4b166dd8"
+    "sun-writing-v1.2-2026-11-06.iml.md": "8e1bfb93c941cb0a878f14f255f8f1182e7b763f56069c80b9aba64feca6d4db"
   }
 }

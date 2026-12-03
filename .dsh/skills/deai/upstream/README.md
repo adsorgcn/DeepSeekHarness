@@ -34,13 +34,15 @@ PROFILE is an extension for explicit requests to rewrite or draft with a supplie
 | 文件 | 是什么 |
 |---|---|
 | `prompt.md` | MARK 默认产品本体，iLang v5.0 写的 |
-| `*.iml.md` | 同名 iLang 文件的 IML 0.5 机器层编译版，用参考编解码器编译，给程序读 |
+| `*.iml.md` | 同名 iLang 文件的 IML 0.6 机器层编译版，用参考编解码器（iml-protocol 0.6.2）编译，给程序读 |
 | `SKILL.md` | 模式路由与默认技能说明（中英日韩） |
 | `references/profile-mode-v1.2-2026-11-06.ilang.md` | PROFILE 独立执行规则 1.2；需要指定作者画像 |
 | `profiles/sun-v1.1-2026-10-03.ilang.md` | SUN 中文画像 1.1；证据编号、体裁分档与适用边界随文件提供；证据记录，不是输出规则 |
 | `sun-writing-v1.2-2026-11-06.ilang.md` | SUN 一体化写作提示词，内嵌 PROFILE 执行规则 1.2 与画像 1.1，可直接复制使用 |
 
 ## 版本 / Version
+
+1.6.1：四个 .iml.md 用 IML 0.6 的参考编解码器（iml-protocol 0.6.2）重新编译，头部 #iml/0.6/ba5fde00dd69；iLang 正文一字未改。
 
 1.6.0：MARK 1.4.0，数字分两档：公共数字能搜就搜并带出处与日期，搜不到不写；个人数字没有算法，原文怎么写就怎么留，不估算，不留空给用户填。去掉 [📊] 标记。PROFILE 1.2 不变。
 
@@ -50,12 +52,12 @@ PROFILE is an extension for explicit requests to rewrite or draft with a supplie
 
 ## 引用 / Citation
 
-概念 DOI（指向最新版本）：https://doi.org/10.5281/zenodo.24028757 。版本 DOI 见各 release，1.5.1 是 https://doi.org/10.5281/zenodo.24028758 。引用格式在 `CITATION.cff`，GitHub 页面右侧「Cite this repository」可直接复制。
+概念 DOI（指向最新版本）：https://doi.org/10.5281/zenodo.24028757 。版本 DOI 见各 release，1.6.1 是 https://doi.org/10.5281/zenodo.24800261 ，1.6.0 是 https://doi.org/10.5281/zenodo.24030185 ，1.5.1 是 https://doi.org/10.5281/zenodo.24028758 。引用格式在 `CITATION.cff`，GitHub 页面右侧「Cite this repository」可直接复制。
 
-Concept DOI (always resolves to the latest version): https://doi.org/10.5281/zenodo.24028757 . Each release has its own version DOI; 1.5.1 is https://doi.org/10.5281/zenodo.24028758 . The citation format is in `CITATION.cff`; use "Cite this repository" on the GitHub page.
+Concept DOI (always resolves to the latest version): https://doi.org/10.5281/zenodo.24028757 . Each release has its own version DOI; 1.6.1 is https://doi.org/10.5281/zenodo.24800261 , 1.6.0 is https://doi.org/10.5281/zenodo.24030185 , 1.5.1 is https://doi.org/10.5281/zenodo.24028758 . The citation format is in `CITATION.cff`; use "Cite this repository" on the GitHub page.
 
 ```text
-Zhu, Long Quan (2026). DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile (1.5.1). iLang Inc. https://doi.org/10.5281/zenodo.24028757
+Zhu, Long Quan (2026). DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile (1.6.1). iLang Inc. https://doi.org/10.5281/zenodo.24028757
 ```
 
 ## License

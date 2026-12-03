@@ -22,7 +22,7 @@ RESULTS = []
 
 PINNED = {
     "prompt.md": "9b08d19829b54d78217207a391971e44e6d88f6960d53cdb524c0f1ba0d49f24",
-    "SKILL.md": "d3463a670c239988e7d473b4b6d932da6d66809615b46fb223d8c60bea647df6",
+    "SKILL.md": "99cca3ca96535fefc84fe21534359f04182507a9e562e9dbba2bd20e368c73f6",
     "sun-writing-v1.2-2026-11-06.ilang.md": "6be862ee42ea7e77691eb7a18558fb9cb45f2217258d499688a1dc85f03e7ee8",
     "references/profile-mode-v1.2-2026-11-06.ilang.md": "08acbf7cc81b1e862e96ca0b20966855d3e2e60d9ce14c1db66cb257fd35e421",
     "profiles/sun-v1.1-2026-10-03.ilang.md": "75c107bb6b27b8e61c9f9a0dc28803b3f3175c43556ae2db12a0197ecdb7dcbf",
@@ -47,7 +47,7 @@ def test_manifest():
         check("manifest", False, str(e))
         return
     files = m.get("files", {})
-    ok = m.get("tag") == "v1.6.0" and len(files) == 11
+    ok = m.get("tag") == "v1.6.1" and len(files) == 11
     if ok:
         for p, v in files.items():
             fp = os.path.join(UP, p)
@@ -74,7 +74,7 @@ def test_prompt():
 
 def test_manifest_skill():
     s = io.open(os.path.join(SKILL_DIR, "SKILL.md"), encoding="utf-8").read()
-    ok = "name: deai" in s and "version: 1.6.0" in s and "license: MIT" in s \
+    ok = "name: deai" in s and "version: 1.6.1" in s and "license: MIT" in s \
         and "upstream/prompt.md" in s and "profile=SUN" in s and "npx" not in s \
         and "public_figures_searched_with_source_and_date_or_left_as_written" in s \
         and "不往这块写" in s \

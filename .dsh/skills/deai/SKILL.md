@@ -1,13 +1,13 @@
 ---
 name: deai
-version: 1.6.0
+version: 1.6.1
 description: "去 AI 味与按作者画像写作的技能；默认 MARK 只标不写，基调层按读者估计加权，指纹是方言不是脏字 | Removes AI tone and writes in the author's own voice; MARK marks only by default, the tone layer is weighted by the reader estimate, and the fingerprint is dialect, never profanity."
 author: ilang-ai
 license: MIT
 homepage: https://github.com/adsorgcn/DEAI
 metadata:
   doi: 10.5281/zenodo.24028757
-  upstream_tag: v1.6.0
+  upstream_tag: v1.6.1
 ---
 
 ```ilang
