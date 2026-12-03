@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.64** · 2026-12-03 · 内置 DeAI 升 1.6.1（机器层文件重编成 IML 0.6）
+
+- 上游 adsorgcn/DEAI 1.6.1：四个 .iml.md 用 IML 0.6 的参考编解码器（iml-protocol 0.6.2）重编，头部 #iml/0.6/ba5fde00dd69，其余各行与 0.5 编出的一字不差；iLang 正文没变。文件取自 f45c426（tag v1.6.1 加上记录它版本 DOI 的那行 README）：README.md、SKILL.md 与四个 .iml.md 换新，LICENSE、prompt.md 与三个 .ilang.md 逐字节不变
+- upstream.json 钉 tag v1.6.1、提交 f45c426、版本 DOI 10.5281/zenodo.24800261、LF 哈希；技能清单 SKILL.md 与 tools/test_deai.py 跟到 1.6.1；货架 registry.json 的上游标签与 index.html 行由 market_build 回写；ROADMAP 那行写 1.6.1
+- 来源：2026-12-03 owner「这个更新」（README 对齐那一批里 DeAI 1.6.1 发完，DSH 这份副本跟上）
+
 **v1.1.63** · 2026-12-01 · 每月模型检查的三件事：模型名记录、运行时记录、镜像触发
 
 - 模型名记录 .github/bot/MODEL_NAME.txt 改成官方 /models 现在给 deepseek-flash 报的名字 DeepSeek-V4.1-Flash。不是换了模型：官方更新页和价格页写的版本仍是 DeepSeek-V4.1-Flash-1017（10-17 那次更新），只是接口名去掉了日期后缀；这条记录只给 model_check.py 比对用，客服照旧用 deepseek-flash
