@@ -335,13 +335,13 @@
         "zh": "说一句「本机出片」加你的一句话，它在你这台电脑上出一条十几秒的竖版短片：人声、字卡、字幕按说出来的词切，每个文件带着请求和判决，系列文档过门禁；你一句判词原样进记录，它按你的话提下一版，你点头才出；不要任何钥匙，不交给任何手，不发到任何平台",
         "en": "Say one phrase with your sentence: it renders a vertical clip of a dozen seconds on your own machine, voice, cards and captions cut on the spoken words, every file carrying its request and its judgment and the series passing the gate; your verdict enters the record as typed, the next version is proposed from your words and rendered only when you nod; no key, no bot, nothing published"
       },
-      "version": "1.1",
+      "version": "1.2",
       "author": "ilang-ai",
       "license": "MIT",
       "manifest": ".dsh/books/benji-chupian/BOOK.md",
       "procedure": ".dsh/books/benji-chupian/BOOK.md",
       "upstream": null,
-      "sha256_lf": "171a18b3acdc61b24bed3af0606f8f9f7cbdb25e101dacff619311a8dce1db21",
+      "sha256_lf": "79ac02b92bdd33da46fe8f356cc9757039bd70d85f40180e0d89a9606d4f6826",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
