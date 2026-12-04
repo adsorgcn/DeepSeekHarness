@@ -136,6 +136,7 @@ test('newly released workflows can be discovered, searched and read without auth
     ['.dsh/books/yigaoduofa/BOOK.md', '一稿多发'],
     ['.dsh/books/baowen/BOOK.md', '爆文公式'],
     ['.dsh/books/seo/BOOK.md', 'SEO 体检'],
+    ['.dsh/books/benji-chupian/BOOK.md', '本机出片'],
   ];
   const { body: overview } = await rpc('tools/call', { name: 'dsh_overview', arguments: {} });
   for (const [path, query] of additions) {
