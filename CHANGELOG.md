@@ -1,5 +1,12 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.67** · 2026-12-04 · 本机出片 1.1：引擎 0.2.0，环境里有钥匙就用；正典钉 5.1.3，mem-forever 清单版本跟上（DSH-BENJI-CHUPIAN-S1-S5 v1.1）
+
+- 书 1.1 多了什么：引擎 0.2.0 加腾讯云 TextToVoice 与 OpenAI gpt-4o-mini-tts（加 whisper-1 词时间）两家人声，`--tts auto` 先看环境变量里的钥匙，腾讯在前 OpenAI 其次，哪家不通自动降到 edge-tts，记录里写明；钥匙只读环境变量、不问用户要、不打印、不写进任何文件，没钥匙照旧 edge-tts
+- 货架条目本机出片 1.1
+- soul 的正典钉 5.1.3（floor_source 记「首发于 5.0.15」）；四份 mem-forever 清单（.claude-plugin/plugin.json、.cursor-plugin/plugin.json、gemini-extension.json、.claude-plugin/marketplace.json）版本跟到工具包内置的 3.3.0
+- 来源：2026-12-04 owner「过」（有钥匙就用那一档）与「该对齐的对齐掉」（两处口径）
+
 **v1.1.66** · 2026-12-04 · 货架钉官方插件 dsh-plugin-media-timeline 0.1.0（本机出片）
 
 - 官方插件 dsh-plugin-media-timeline 0.1.0 上架：一个技能 `benji-chupian`（口令「本机出片」加一句话）和一个取书工具 `benji_chupian_book`，工程书 DSH-BENJI-CHUPIAN 1.0 随包带（与工具包里的那本同哈希）；registry 条目含 npm integrity、发包提交与 tag，官方索引 index.json 加 local-clip 分类与这个包；市场页行区由 market_build 回写
