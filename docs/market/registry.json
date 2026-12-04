@@ -326,6 +326,37 @@
     },
     {
       "kind": "book",
+      "name": "benji-chupian",
+      "title": {
+        "zh": "本机出片",
+        "en": "Make the clip on this machine"
+      },
+      "description": {
+        "zh": "说一句「本机出片」加你的一句话，它在你这台电脑上出一条十几秒的竖版短片：人声、字卡、字幕按说出来的词切，每个文件带着请求和判决，系列文档过门禁；你一句判词原样进记录，它按你的话提下一版，你点头才出；不要任何钥匙，不交给任何手，不发到任何平台",
+        "en": "Say one phrase with your sentence: it renders a vertical clip of a dozen seconds on your own machine, voice, cards and captions cut on the spoken words, every file carrying its request and its judgment and the series passing the gate; your verdict enters the record as typed, the next version is proposed from your words and rendered only when you nod; no key, no bot, nothing published"
+      },
+      "version": "1.0",
+      "author": "ilang-ai",
+      "license": "MIT",
+      "manifest": ".dsh/books/benji-chupian/BOOK.md",
+      "procedure": ".dsh/books/benji-chupian/BOOK.md",
+      "upstream": null,
+      "sha256_lf": "bc8e7e4678f4285d5095261718b8e0b6c99bb1f781f9e43134ceed61b46a8af9",
+      "validated": {
+        "tool": "tools/ilang_grammar_validator.py --lint --strict",
+        "strict": true,
+        "errors": 0,
+        "warnings": 0,
+        "markers": 2,
+        "at": "2026-12-03"
+      },
+      "say": "本机出片",
+      "get": "kit",
+      "admitted_by": "@SUN",
+      "admitted_on": "2026-12-04"
+    },
+    {
+      "kind": "book",
       "name": "adspilot-sem",
       "title": {
         "zh": "SEM 与付费投流（AdsPilot）",
