@@ -81,7 +81,7 @@
   <link rel="stylesheet" href="landing.css?v=20261119.4">
   <link rel="stylesheet" href="platforms.css?v=20261118.1">
   <link rel="stylesheet" href="typography.css?v=20261119.1">
-  <link rel="stylesheet" href="redesign.css?v=20261125.1">
+  <link rel="stylesheet" href="redesign.css?v=20261204.1">
   <script src="landing.js?v=20261119.3" defer></script>
   <link rel="alternate" type="text/markdown" href="https://dsh.ilang.guide/llms-full.txt">
   <link rel="api-catalog" href="https://dsh.ilang.guide/.well-known/api-catalog">
@@ -112,7 +112,7 @@
     </div></header>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <a class="release-note" href="https://github.com/adsorgcn/DeepSeekHarness/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><span class="live-dot"></span> 新增「SEO 体检」与 dsh-plugin-seo <span aria-hidden="true">↗</span></a>
+        <a class="release-note" href="https://github.com/adsorgcn/DeepSeekHarness/blob/main/CHANGELOG.md" target="_blank" rel="noopener"><span class="live-dot"></span> 新增「本机出片」：一句话在本机出一条竖版短片，带请求与判决 <span aria-hidden="true">↗</span></a>
         <h1 id="hero-title">让你的 AI，<br>接着把事做完。</h1>
         <p>给 DeepSeek Harness 装上记忆、技能和<span class="keep-phrase">内容工作流。</span><br>从电脑上的一个想法，到随时接续的<span class="keep-phrase">出海工作室。</span></p>
         <div class="hero-actions"><button class="button button-dark" type="button" data-copy-target="install-command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制安装指令</span></button><a class="hero-secondary" href="#demo">看看它怎么工作 <span aria-hidden="true">↓</span></a></div>
@@ -145,7 +145,7 @@
       <div class="official-copy">
         <span class="feature-index">03 / 工具与技能</span>
         <h3>需要的能力，<br>接进同一个工作区。</h3>
-        <p>4 个内置技能、7 本工程书，装了工具包就有。三个官方插件从 npm 装，安装前逐项确认。</p>
+        <p>4 个内置技能、8 本工程书，装了工具包就有。三个官方插件从 npm 装，安装前逐项确认。</p>
         <div class="tool-inventory">
           <div><span>技能</span><ul><li>mem-forever</li><li>deai</li><li>source-book</li><li>site-design-engine</li></ul></div>
           <div><span>插件</span><ul><li>dsh-plugin-chuhai</li><li>adspilot</li><li>dsh-plugin-seo</li></ul></div>
@@ -255,11 +255,42 @@
           <span class="checkup-aside">非 Google 的建议 · 另列，不进判据</span>
         </div>
       </article>
+      <article class="story-card localclip" id="local-clip" aria-labelledby="localclip-title">
+        <div class="story-copy">
+          <span class="command-tag">说「本机出片」</span>
+          <h3 id="localclip-title">一句话，<br>在你电脑上出片。</h3>
+          <p>说一句话，它在这台电脑上出一条十几秒的竖版短片：人声、字卡、字幕按说出来的词切，每个文件带着请求和判决。你看了说行，或给一句意见；你的话一字不改进记录，下一版按你的话提，你点头才出。不要钥匙，不交给任何手，不发到任何平台。</p>
+          <a class="link" href="market/#entry-benji-chupian" target="_blank" rel="noopener">查看这本工程书 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="clip-sheet" role="img" aria-label="本机出片示意：三个镜头按说出来的词切，字幕逐字点亮；每个文件带请求与判决；你的判词原样进记录，下一版按你的话提">
+          <div class="clip-phone">
+            <div class="clip-screen">
+              <span class="clip-badge">ilang.ai</span>
+              <div class="clip-card"><i></i><b>三个工具，<br>一个大脑。</b><small>OPENING CARD</small></div>
+              <div class="clip-caption"><em>三个工具</em>一个大脑</div>
+            </div>
+          </div>
+          <div class="clip-track">
+            <div class="clip-head"><span>v1 · 14.3 s · 1080×1920</span><span>切点锚在词上</span></div>
+            <div class="clip-bars" aria-hidden="true">
+              <span class="s1"><b>开场</b><small>三个工具，一个大脑。</small></span>
+              <span class="s2"><b>正文</b><small>谁记得你？</small></span>
+              <span class="s3"><b>收尾</b><small>iLang 把记忆放在你手里。</small></span>
+            </div>
+            <ul class="clip-facts">
+              <li><b>每个文件</b><span>请求与判决封在文件里</span><i class="ok">链</i></li>
+              <li><b>你的话</b><span>一字不改进记录</span><i class="ok">判</i></li>
+              <li><b>下一版</b><span>按你的话提，点头才出</span><i class="v2">v2</i></li>
+            </ul>
+            <div class="clip-foot"><span class="live-dot"></span> 不要钥匙 · 不交给手 · 不发到任何平台</div>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
   <section class="section wrap agent-section" id="mcp" aria-labelledby="mcp-title"><div class="agent-grid">
-    <div class="agent-copy"><span class="eyebrow">也为你的 Agent 准备好了</span><h2 id="mcp-title">接上 MCP，<br>从官方资料开始。</h2><p>Agent 可用 5 个只读工具查阅 25 项公开资源，包括安装方法、技能和工程书。<span class="query-name">「变工程书」</span><span class="query-name">「出片」</span><span class="query-name">「云端分身」</span><span class="query-name">「一稿多发」</span><span class="query-name">「SEM 与付费投流」</span><span class="query-name">「SEO 体检」</span>的公开说明，也在同一套入口里。</p><a class="ready-badge" href="https://isitagentready.com/dsh.ilang.guide" target="_blank" rel="noopener" aria-label="Agent Ready 100分，查看实测结果"><img src="assets/agent-ready-100.svg" width="222" height="32" alt="Agent Ready 100/100"></a><span class="score-note">Level 5 · Agent-Native<br>默认 All Checks · 2026.11.18 实测</span><a class="link" href="agents/">完整接入文档与工具清单 <span aria-hidden="true">↗</span></a></div>
+    <div class="agent-copy"><span class="eyebrow">也为你的 Agent 准备好了</span><h2 id="mcp-title">接上 MCP，<br>从官方资料开始。</h2><p>Agent 可用 5 个只读工具查阅 26 项公开资源，包括安装方法、技能和工程书。<span class="query-name">「变工程书」</span><span class="query-name">「出片」</span><span class="query-name">「云端分身」</span><span class="query-name">「一稿多发」</span><span class="query-name">「SEM 与付费投流」</span><span class="query-name">「SEO 体检」</span><span class="query-name">「本机出片」</span>的公开说明，也在同一套入口里。</p><a class="ready-badge" href="https://isitagentready.com/dsh.ilang.guide" target="_blank" rel="noopener" aria-label="Agent Ready 100分，查看实测结果"><img src="assets/agent-ready-100.svg" width="222" height="32" alt="Agent Ready 100/100"></a><span class="score-note">Level 5 · Agent-Native<br>默认 All Checks · 2026.11.18 实测</span><a class="link" href="agents/">完整接入文档与工具清单 <span aria-hidden="true">↗</span></a></div>
     <div class="mcp-card"><div class="mcp-heading"><span class="mcp-glyph" aria-hidden="true">⌘</span><div><h3>iLang DSH MCP</h3><p>公开只读 · 无需账号或 API Key</p></div><span class="mcp-status"><i class="live-dot"></i> 可连接</span></div><label for="mcp-endpoint">远程 MCP 地址</label><div class="endpoint-field"><input id="mcp-endpoint" value="https://dsh.ilang.guide/mcp" readonly spellcheck="false"><button type="button" class="copy-mini" data-copy-target="mcp-endpoint" aria-label="复制 MCP 地址"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制</span></button></div><dl class="mcp-settings"><div><dt>传输方式</dt><dd>Streamable HTTP</dd></div><div><dt>认证方式</dt><dd>无（None）</dd></div></dl><details class="mcp-config"><summary>使用 JSON 配置 <span aria-hidden="true">＋</span></summary><div class="code-top"><span>mcpServers</span><button type="button" class="copy-mini" data-copy-target="mcp-json" aria-label="复制 MCP JSON 配置"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制配置</span></button></div><pre><code id="mcp-json">{
   "mcpServers": {
     "ilang-dsh": {
