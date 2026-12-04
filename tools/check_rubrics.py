@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""DSH-FIX-A1-A9 的 RUBRIC 检查器：R1-R9、R11 与 R12（R6 已撤回，R10 由 @SUN 人工走）。
+"""DSH-FIX-A1-A9 的 RUBRIC 检查器：R1-R9、R11、R12 与 R13（R6 已撤回，R10 由 @SUN 人工走）。
 
 用法: python -X utf8 tools/check_rubrics.py
 每项打印「R<n> PASS/FAIL + 命令输出原文」。
@@ -181,6 +181,33 @@ seo_agents_ok = "T:the_trigger_phrase_of_.dsh/books/seo/BOOK.md_is_written_in_th
 ok12 = seo_book_ok and seo_registry_ok and seo_agents_ok
 results["R12"] = ok12
 print(f"[R12] {'PASS' if ok12 else 'FAIL'} (book={seo_book_ok}, registry={seo_registry_ok}, agents={seo_agents_ok})")
+print("-" * 60)
+
+# R13：本机出片书钉在书、货架、入口三处，四条边界都在
+benji_book_path = ".dsh/books/benji-chupian/BOOK.md"
+benji_book_ok = _os12.path.isfile(benji_book_path)
+if benji_book_ok:
+    benji_book_t = io.open(benji_book_path, encoding="utf-8").read()
+    benji_book_ok = benji_book_t.startswith("::ILANG::v5.0::ENGINEERING_BOOK") \
+        and benji_book_t.rstrip().endswith("::ILANG::v5.0::ENGINEERING_BOOK") \
+        and "[ID:DSH-BENJI-CHUPIAN]" in benji_book_t \
+        and all(s in benji_book_t for s in (
+            "never:write_the_M_line_of_a_judge_block_by_hand",
+            "never:paraphrase_translate_shorten_or_fix_the_user_s_words",
+            "never:present_the_synthetic_tone_track_as_speech",
+            "never:copy_port_or_reference_source_code_or_a_dsl_of_any_third_party_video_compiler"))
+benji_reg = json.loads(seo_reg_t)
+benji_entries = [e for e in benji_reg["entries"] if e.get("name") == "benji-chupian"]
+benji_registry_ok = len(benji_entries) == 1 \
+    and benji_entries[0].get("kind") == "book" \
+    and benji_entries[0].get("say") == "本机出片" \
+    and benji_entries[0].get("admitted_by") == "@SUN" \
+    and benji_entries[0].get("manifest") == ".dsh/books/benji-chupian/BOOK.md"
+benji_agents_ok = "T:the_trigger_phrase_of_.dsh/books/benji-chupian/BOOK.md_is_written_in_the_note_below" in seo_agents_t \
+    and "本机出片" in seo_agents_t
+ok13 = benji_book_ok and benji_registry_ok and benji_agents_ok
+results["R13"] = ok13
+print(f"[R13] {'PASS' if ok13 else 'FAIL'} (book={benji_book_ok}, registry={benji_registry_ok}, agents={benji_agents_ok})")
 print("-" * 60)
 
 failed = [k for k, v in results.items() if not v]
