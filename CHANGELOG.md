@@ -1,5 +1,13 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.65** · 2026-12-04 · 本机出片：一句话在本机出一条竖版短片，每个文件带请求与判决，一句判词出下一版；MCP 1.3.6 共 26 项（DSH-BENJI-CHUPIAN-S1-S6）
+
+- 新书说一句「本机出片」加你的一句话，它在你这台电脑上出一条十几秒的竖版短片：人声、字卡、字幕按说出来的词切，每个文件带请求和判决，系列文档过门禁；你一句判词原样进记录，它按你的话提下一版，你点头才出。引擎是 ilang-ai/ilang-media-timeline 0.1.1（干净房间、MIT、不要钥匙），是加法，不替换「出片」那本书（那是 Grok Bot / Muse 的路）
+- 货架登记 benji-chupian（version 1.0），口令三处：AGENTS.local.md 触发行与一段、README 市场与 MCP 行、dsh-新手起手式.md 表
+- MCP 1.3.6 共 26 项，发现文件同步（content.mjs、worker.test.mjs、server/README、openapi.json、mcp.json、server-card.json、agents/index.html、llms.txt）；Worker 由 @SUN 侧重新部署
+- check_rubrics 加 R13 钉住书的四条边界与入口
+- 来源：2026-12-03 owner「肯定是往dsh那边丢啊 产品线全丢插件线」与「产品线你也出」
+
 **v1.1.64** · 2026-12-03 · 内置 DeAI 升 1.6.1（机器层文件重编成 IML 0.6）
 
 - 上游 adsorgcn/DEAI 1.6.1：四个 .iml.md 用 IML 0.6 的参考编解码器（iml-protocol 0.6.2）重编，头部 #iml/0.6/ba5fde00dd69，其余各行与 0.5 编出的一字不差；iLang 正文没变。文件取自 f45c426（tag v1.6.1 加上记录它版本 DOI 的那行 README）：README.md、SKILL.md 与四个 .iml.md 换新，LICENSE、prompt.md 与三个 .ilang.md 逐字节不变
