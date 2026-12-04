@@ -519,22 +519,22 @@
         "zh": "说一句「本机出片」加你的一句话，DSH 装上这本书和它的技能：在你这台电脑上出一条十几秒的竖版短片，人声、字卡、字幕按说出来的词切，每个文件带着请求和判决，系列文档过门禁；你一句判词原样进记录，它按你的话提下一版，你点头才出；不要任何钥匙，不交给任何手，不发到任何平台。",
         "en": "Say one phrase with your sentence and DeepSeek Harness gains the local clip book and skill: a vertical clip of a dozen seconds rendered on your own machine, voice, cards and captions cut on the spoken words, every file carrying its request and its judgment and the series passing the gate; your verdict enters the record as typed, the next version is proposed from your words and rendered only when you nod; no key, no bot, nothing published."
       },
-      "version": "0.1.2",
+      "version": "0.1.3",
       "author": "adsorgcn",
       "license": "MIT",
       "manifest": "skills/benji-chupian/SKILL.md",
       "procedure": "skills/benji-chupian/SKILL.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-media-timeline",
-        "commit": "f65e1a3c5af32e1ef5322a1750faa8c8707ce491",
-        "tag": "v0.1.2"
+        "commit": "065bcb43c7ffa6bd958ae4391a66f6ed137ffcce",
+        "tag": "v0.1.3"
       },
       "npm": {
         "name": "dsh-plugin-media-timeline",
-        "version": "0.1.2",
-        "integrity": "sha512-guWicn7PhFbQv8XdGQxyHhrMvW3Sx95BzWiMisTXRa1bM9d8B4DFyRD85O2/6zXYnhBqUFX9oVW5dUoZ4K0dMA==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-media-timeline/-/dsh-plugin-media-timeline-0.1.2.tgz",
-        "publishedAt": "2026-12-04T05:38:10.868Z"
+        "version": "0.1.3",
+        "integrity": "sha512-Fo2ng9Mh7BZJ+6omCGBIwxpsmKohTmk5MMKW4jKcgsArbgW22N55NPWB1hVGNuU2Q7wHE2cCUCebockZifTsgg==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-media-timeline/-/dsh-plugin-media-timeline-0.1.3.tgz",
+        "publishedAt": "2026-12-04T09:15:46.749Z"
       },
       "validated": {
         "tool": "npm test",
