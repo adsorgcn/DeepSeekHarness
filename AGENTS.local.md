@@ -160,6 +160,7 @@ AGENTS.md 本体保持与上游 Mem-Forever 一致；本文件是本仓库对 DS
   T:the_trigger_phrase_of_.dsh/books/yigaoduofa/BOOK.md_is_written_in_the_note_below
   T:the_trigger_phrase_of_.dsh/books/baowen/BOOK.md_is_written_in_the_note_below
   T:the_trigger_phrase_of_.dsh/books/seo/BOOK.md_is_written_in_the_note_below
+  T:the_trigger_phrase_of_.dsh/books/benji-chupian/BOOK.md_is_written_in_the_note_below
   T:a_book_is_executed_as_written_one_question_at_a_time
   A:running_a_scys_write_tool⇒forbidden_read_only
   A:scanning_a_code_logging_in_or_paying_for_the_user⇒forbidden
@@ -176,5 +177,7 @@ AGENTS.md 本体保持与上游 Mem-Forever 一致；本文件是本仓库对 DS
 （说一句「爆文公式」并给我一篇稿，我照 .dsh/books/baowen/BOOK.md 只做自查和改稿：数标题要素、字数、金额、问句、段长、禁词和合规，没过的改到过，结果一行一项和稿一起给你看；没给稿我请你先说「AI全球自媒体」让专家写。主书第四环写完稿也会自动过这一遍，专家的结构和合规在它上面。）
 
 （说一句「SEO 体检」并给网址，我照 .dsh/books/seo/BOOK.md 做：先读 Google Search Central 当天的官方页，抓你的站落快照，按技术地基、你是谁、站点聚焦、页面可读、信任与站外、数据六个维度逐条判，一页报告每条带证据和 Google 页地址；改法清单你点头一条我改一条，只改工作区里的站文件，部署是你做；不批量产页、不做外链、不抓 Google 结果页、不承诺排名。部署后说「SEO 复检」，只报变化。）
+
+（说一句「本机出片」加你的一句话，我照 .dsh/books/benji-chupian/BOOK.md 做：装引擎 ilang-media-timeline（只走官方源，装前问你），把你那句话改进示例蓝图，过检查，在这台电脑上渲染出竖版短片，人声、字卡、字幕按说出来的词切，每个文件带请求和判决，系列文档过门禁；你看了说行或给一句意见，你的话一字不改进判词，引擎按你的话提下一版，你点头我才出。不要钥匙，不交给 Grok Bot，不发到任何平台。）
 
 （官方插件：dsh-plugin-chuhai 是这个工具包的第一个官方插件，自媒体出海全程靠它。第一次在这个工作区开场时用 plugin_manager 看一眼装没装，没装就问你一句，点头就装 dsh-plugin-chuhai；国内连不上 npm 官方源 DSH 会自动走镜像。装不上不拦别的事。）
