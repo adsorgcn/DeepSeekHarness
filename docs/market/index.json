@@ -27,6 +27,12 @@
           "en": "SEO checkup",
           "zh": "SEO 体检"
         }
+      },
+      "local-clip": {
+        "title": {
+          "en": "Local clip",
+          "zh": "本机出片"
+        }
       }
     }
   },
@@ -294,6 +300,47 @@
         {
           "version": "0.1.0",
           "publishTimestamp": 1795605010,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-plugin-media-timeline",
+      "title": {
+        "en": "Local clip",
+        "zh": "本机出片"
+      },
+      "description": {
+        "en": "Say one phrase with your sentence: a vertical clip rendered on your own machine, cut on the spoken words, every file carrying its request and its judgment; your verdict as typed, the next version only when you nod.",
+        "zh": "说一句「本机出片」加一句话，在你自己的电脑上出一条竖版短片，按说出来的词切，每个文件带请求与判决；你的判词原样进记录，下一版你点头才出。"
+      },
+      "author": "adsorgcn",
+      "homepage": "https://dsh.ilang.guide/",
+      "repository": {
+        "url": "https://github.com/adsorgcn/dsh-plugin-media-timeline"
+      },
+      "metadata": {
+        "category": "local-clip",
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "dsh-plugin",
+          "ilang",
+          "video",
+          "本机出片",
+          "media-chain",
+          "ilang-media-timeline"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1796358654,
           "source": {
             "type": "npm"
           },

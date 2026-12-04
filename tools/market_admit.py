@@ -121,7 +121,7 @@ def fetch_json(url):
 
 def admit_plugin(spec):
     """--plugin <npm名>@<版本>：从 registry.npmjs.org 取 integrity/tarball/gitHead/time，
-    用 git ls-remote --tags 核 gitHead 等于 v<版本> 指向的提交，读包内 skills/*.md 路径。
+    用 git ls-remote --tags 核 gitHead 等于 v<版本> 指向的提交，读包内 skills/*.md 或 skills/<名>/SKILL.md 路径。
     只下载和读取文件，绝不运行包里的任何代码。"""
     name, _, version = spec.rpartition("@")
     if not name or not version:
@@ -182,7 +182,7 @@ def admit_plugin(spec):
                 data = io.BytesIO(r.read())
             with tarfile.open(fileobj=data, mode="r:gz") as tf:
                 names = tf.getnames()
-            hits = [n for n in names if re.match(r"^(?:package/)?skills/[^/]+\.md$", n)]
+            hits = [n for n in names if re.match(r"^(?:package/)?skills/(?:[^/]+\.md|[^/]+/SKILL\.md)$", n)]   # skills/<name>.md or skills/<name>/SKILL.md
             skill_path = (hits[0].split("/", 1)[1] if hits and hits[0].startswith("package/") else hits[0]) if hits else ""
         except Exception as exc:  # noqa: BLE001
             reasons.append("读 tarball 失败：%s" % exc)

@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.66** · 2026-12-04 · 货架钉官方插件 dsh-plugin-media-timeline 0.1.0（本机出片）
+
+- 官方插件 dsh-plugin-media-timeline 0.1.0 上架：一个技能 `benji-chupian`（口令「本机出片」加一句话）和一个取书工具 `benji_chupian_book`，工程书 DSH-BENJI-CHUPIAN 1.0 随包带（与工具包里的那本同哈希）；registry 条目含 npm integrity、发包提交与 tag，官方索引 index.json 加 local-clip 分类与这个包；市场页行区由 market_build 回写
+- 落地页：官方插件四个，清单加 dsh-plugin-media-timeline
+- 来源：2026-12-04 owner 对「插件→货架钉」这一步说「过」
+
 **v1.1.65** · 2026-12-04 · 本机出片：一句话在本机出一条竖版短片，每个文件带请求与判决，一句判词出下一版；MCP 1.3.6 共 26 项（DSH-BENJI-CHUPIAN-S1-S6）
 
 - 新书说一句「本机出片」加你的一句话，它在你这台电脑上出一条十几秒的竖版短片：人声、字卡、字幕按说出来的词切，每个文件带请求和判决，系列文档过门禁；你一句判词原样进记录，它按你的话提下一版，你点头才出。引擎是 ilang-ai/ilang-media-timeline 0.1.1（干净房间、MIT、不要钥匙），是加法，不替换「出片」那本书（那是 Grok Bot / Muse 的路）
