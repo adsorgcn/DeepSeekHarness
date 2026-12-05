@@ -12,9 +12,9 @@
 <main>
 <section class="hero short" aria-labelledby="hero-title">
   <canvas class="field" aria-hidden="true"></canvas>
-  <div class="wrap rv">
-    <p class="kicker"><img src="/favicon.svg" alt="" width="30" height="30">Agent 接入</p>
-    <h1 id="hero-title">让你的 Agent，<br>直接找到该怎么用</h1>
+  <div class="wrap">
+    <p class="kicker"><img src="/favicon.svg" alt="" width="26" height="26">Agent 接入</p>
+    <h1 id="hero-title">让你的 Agent<span class="pe">，</span><br>直接找到该怎么用</h1>
     <p class="sub">准备安装时，让 Agent 先读官方安装说明；需要某项能力时，再查插件市场。默认入口公开只读，无需密钥。</p>
     <div class="stats">
       <a href="#mcp"><b>{{N_TOOLS}}</b><span>只读工具</span></a>
@@ -24,24 +24,30 @@
   </div>
 </section>
 
+<section aria-label="插图">
+  <div class="wrap wide"><figure class="banner rv">{{IMG:hero-agents}}</figure></div>
+</section>
+
 <section class="sec" id="mcp" aria-labelledby="mcp-title">
-  <div class="wrap">
-    <div class="dark split rv">
+  <div class="wrap wide">
+    <div class="night-panel split rv">
       <canvas class="night" aria-hidden="true"></canvas>
       <div>
-        <span class="eyebrow" style="color:#9aa0a6">MCP 接入</span>
+        <span class="eyebrow">MCP 接入</span>
         <h2 id="mcp-title">一个地址，接上就能查</h2>
         <p class="lead">在支持远程 MCP 的客户端里添加这个地址，传输方式选 Streamable HTTP，认证选「无」，不用注册账户，也不用申请令牌。</p>
         <p class="lead">连上以后，先对 Agent 说：「读取 iLang DSH 的 Windows 安装说明，告诉我下一步需要确认什么。」工具返回指引，安装由你的本地 Agent 按你的确认执行。</p>
       </div>
       <div class="term">
-        <div class="row1"><span>远程 MCP 地址</span><button class="pill glass sm copy" type="button" data-copy="mcp-url"><span>复制</span></button></div>
+        <div class="row1"><span>远程 MCP 地址</span><button class="btn btn-glass btn-sm copy" type="button" data-copy="mcp-url"><span>复制</span></button></div>
         <div class="url"><code id="mcp-url">{{MCP_URL}}</code></div>
         <dl><dt>传输方式</dt><dd>Streamable HTTP</dd><dt>认证方式</dt><dd>无</dd></dl>
-        <div class="row1"><span>JSON 配置</span><button class="pill glass sm copy" type="button" data-copy="mcp-json"><span>复制配置</span></button></div>
+        <div class="row1"><span>JSON 配置</span><button class="btn btn-glass btn-sm copy" type="button" data-copy="mcp-json"><span>复制配置</span></button></div>
         <pre id="mcp-json">{
   "mcpServers": {
-    "ilang-dsh": { "url": "{{MCP_URL}}" }
+    "ilang-dsh": {
+      "url": "{{MCP_URL}}"
+    }
   }
 }</pre>
       </div>
@@ -61,7 +67,7 @@
 <section class="sec line" id="docs" aria-labelledby="docs-title">
   <div class="wrap">
     <div class="head rv"><span class="eyebrow">公开资源</span><h2 id="docs-title">{{N_DOCS}} 项资料，原文都能读</h2><p>把路径传给 <code>dsh_get_document</code> 即可读取；也可以直接打开，或去 GitHub 看原文。</p></div>
-    <div class="grid">
+    <div class="index">
 {{DOCS}}
     </div>
   </div>
@@ -71,13 +77,13 @@
   <div class="wrap">
     <div class="head rv"><span class="eyebrow">不通过 MCP</span><h2 id="other-title">也能直接读取</h2></div>
     <div class="grid">
-      <a class="tile rv" href="/openapi.json" target="_blank" rel="noopener"><div class="k">HTTP API</div><h3>OpenAPI 规范</h3><p>供支持 OpenAPI 的工具调用。</p></a>
-      <a class="tile rv" href="/llms.txt" target="_blank" rel="noopener"><div class="k">文本说明</div><h3>llms.txt</h3><p>适合直接读网页资料的 Agent。</p></a>
-      <a class="tile rv" href="/.well-known/agent-skills/index.json" target="_blank" rel="noopener"><div class="k">Agent Skills</div><h3>技能索引</h3><p>安装规划、资料检索与市场查阅的操作说明。</p></a>
-      <a class="tile rv" href="/install.md" target="_blank" rel="noopener"><div class="k">安装说明</div><h3>install.md</h3><p>用户贴的那一句指向这份说明，Agent 照它装工具包。</p></a>
-      <a class="tile rv" href="/auth.md" target="_blank" rel="noopener"><div class="k">访问说明</div><h3>auth.md</h3><p>当前服务无需注册、登录或令牌；未来的认证声明标明未启用。</p></a>
+      <a class="tile rv" href="/openapi.json" target="_blank" rel="noopener"><div class="k">HTTP API</div><h3>OpenAPI 规范</h3><p>供支持 OpenAPI 的工具调用。</p><span class="go">打开<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="tile rv" href="/llms.txt" target="_blank" rel="noopener"><div class="k b2">文本说明</div><h3>llms.txt</h3><p>适合直接读网页资料的 Agent。</p><span class="go">打开<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="tile rv" href="/.well-known/agent-skills/index.json" target="_blank" rel="noopener"><div class="k b3">Agent Skills</div><h3>技能索引</h3><p>安装规划、资料检索与市场查阅的操作说明。</p><span class="go">打开<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="tile rv" href="/install.md" target="_blank" rel="noopener"><div class="k">安装说明</div><h3>install.md</h3><p>用户贴的那一句指向这份说明，Agent 照它装工具包。</p><span class="go">打开<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+      <a class="tile rv" href="/auth.md" target="_blank" rel="noopener"><div class="k b2">访问说明</div><h3>auth.md</h3><p>当前服务无需注册、登录或令牌；未来的认证声明标明未启用。</p><span class="go">打开<svg aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
     </div>
-    <div class="head rv" style="margin-top:clamp(40px,6vw,72px);margin-bottom:0"><span class="eyebrow">数据与权限</span><p>资料来自公开的 <a href="https://github.com/adsorgcn/DeepSeekHarness" target="_blank" rel="noopener">DeepSeekHarness 仓库</a>。服务不能读取你的本地记忆，也不执行安装、发布或账户操作。插件的实际权限与费用，以其官方说明和你使用的服务为准。</p></div>
+    <div class="head rv" style="margin:clamp(56px,8vw,96px) 0 0"><span class="eyebrow">数据与权限</span><p style="margin-top:0">资料来自公开的 <a href="https://github.com/adsorgcn/DeepSeekHarness" target="_blank" rel="noopener">DeepSeekHarness 仓库</a>。服务不能读取你的本地记忆，也不执行安装、发布或账户操作。插件的实际权限与费用，以其官方说明和你使用的服务为准。</p></div>
   </div>
 </section>
 <span class="sr" aria-live="polite" id="live"></span>

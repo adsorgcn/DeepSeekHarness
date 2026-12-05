@@ -12,9 +12,9 @@
 <main>
 <section class="hero short" aria-labelledby="hero-title">
   <canvas class="field" aria-hidden="true"></canvas>
-  <div class="wrap rv">
-    <p class="kicker"><img src="/favicon.svg" alt="" width="30" height="30">插件市场</p>
-    <h1 id="hero-title">说一句，<br>DSH 就多一样本事</h1>
+  <div class="wrap">
+    <p class="kicker"><img src="/favicon.svg" alt="" width="26" height="26">插件市场</p>
+    <h1 id="hero-title">说一句<span class="pe">，</span><br>DSH 就多一样本事</h1>
     <p class="sub">内置技能、工程书和官方插件。每一项都写着怎么说、版本几号、来源在哪。</p>
     <div class="stats">
       <a href="#skills"><b>{{N_SKILLS}}</b><span>内置技能</span></a>
@@ -24,13 +24,17 @@
   </div>
 </section>
 
+<section aria-label="插图">
+  <div class="wrap wide"><figure class="banner rv">{{IMG:hero-market}}</figure></div>
+</section>
+
 <section class="sec" aria-label="目录">
   <div class="wrap">
     <div class="sub-h rv" id="skills"><h2>内置技能</h2><p>装了工具包就有。让 DSH 记住进度、设计网页，或把文章改得更像你写的。</p></div>
     <div class="grid">
 {{SKILLS}}
     </div>
-    <p class="rv" style="color:var(--ink3);margin:22px 0 0">更新内置技能：告诉 DSH「把 iLang DSH 工具包的引擎更新到最新，不要动我的记忆。」</p>
+    <p class="note rv">更新内置技能：告诉 DSH「把 iLang DSH 工具包的引擎更新到最新，不要动我的记忆。」</p>
 
     <div class="sub-h rv" id="books"><h2>工程书</h2><p>每本书带着一套执行步骤。把卡片上的口令说给 DSH，它就按书带你往下做。装了工具包就有。</p></div>
     <div class="grid">
@@ -44,39 +48,39 @@
   </div>
 </section>
 
-<section class="sec" aria-labelledby="install-title">
-  <div class="wrap">
-    <div class="dark split rv">
+<section class="sec tight" aria-labelledby="install-title">
+  <div class="wrap wide">
+    <div class="night-panel split rv">
       <canvas class="night" aria-hidden="true"></canvas>
       <div>
-        <span class="eyebrow" style="color:#9aa0a6">安装官方插件</span>
+        <span class="eyebrow">安装官方插件</span>
         <h2 id="install-title">两种装法，都在 DSH 侧栏里</h2>
         <p class="lead">装工具包时，DSH 会问你要不要装「自媒体出海」，你确认了才装。也可以自己在侧栏「插件」里添加。</p>
       </div>
       <div class="term">
         <div class="row1"><span>按包名安装</span></div>
-        <p style="margin:0 0 16px;font-family:var(--sans);color:#dadce0">打开「插件」里的「添加插件」，填入卡片上的包名，确认安装。</p>
-        <div class="row1"><span>从插件目录安装</span><button class="pill glass sm copy" type="button" data-copy="idx-url"><span>复制地址</span></button></div>
-        <p style="margin:0 0 10px;font-family:var(--sans);color:#dadce0">在「插件」的「实验性插件」下启用「自定义插件索引」，进入「发现」，点「添加索引源」，粘贴这个地址：</p>
+        <p>打开「插件」里的「添加插件」，填入卡片上的包名，确认安装。</p>
+        <div class="row1"><span>从插件目录安装</span><button class="btn btn-glass btn-sm copy" type="button" data-copy="idx-url"><span>复制地址</span></button></div>
+        <p>在「插件」的「实验性插件」下启用「自定义插件索引」，进入「发现」，点「添加索引源」，粘贴这个地址：</p>
         <div class="url"><code id="idx-url">{{INDEX_URL}}</code></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec line" aria-labelledby="gate-title">
-  <div class="wrap">
-    <div class="stip">
+<section class="sec" aria-labelledby="gate-title">
+  <div class="wrap wide">
+    <div class="stip tall">
       <div class="rv">
         <small>收录规则</small>
         <h2 id="gate-title">收录顺序就是显示顺序<br><span>维护者看过准入输出后决定收不收</span></h2>
         <div class="rules">
 {{GATE}}
         </div>
-        <p style="color:var(--ink3);max-width:34em;margin:0 auto 22px">与官方能力重复、要拿走钥匙或记忆、娱乐类或运行不稳定的，一律不收。在工具包仓库根目录运行准入自检，把输出附在申请里。</p>
-        <div class="term" style="background:#1f1f1f;text-align:left;max-width:560px;margin:0 auto 22px"><pre>python -X utf8 tools/market_admit.py &lt;仓库 HTTPS 地址&gt; &lt;tag 或 commit&gt;
+        <p class="lede">与官方能力重复、要拿走钥匙或记忆、娱乐类或运行不稳定的，一律不收。在工具包仓库根目录运行准入自检，把输出附在申请里。</p>
+        <div class="term"><pre>python -X utf8 tools/market_admit.py &lt;仓库 HTTPS 地址&gt; &lt;tag 或 commit&gt;
 python -X utf8 tools/market_admit.py --plugin &lt;包名&gt;@&lt;版本&gt;</pre></div>
-        <a class="pill dark" href="https://github.com/adsorgcn/DeepSeekHarness/issues" target="_blank" rel="noopener">提交准入申请</a>
+        <a class="btn btn-primary" href="https://github.com/adsorgcn/DeepSeekHarness/issues" target="_blank" rel="noopener">提交准入申请<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
   </div>

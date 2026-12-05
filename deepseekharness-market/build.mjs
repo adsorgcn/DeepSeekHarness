@@ -76,13 +76,26 @@ let commit = 'unknown';
 try { commit = execFileSync('git', ['-C', ROOT, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { /* a tarball */ }
 
 const KIND = { skill: '内置技能', book: '工程书', plugin: '官方插件' };
+const DOT = { skill: '', book: ' b2', plugin: ' b3' };
+// Cut at a clause, never mid-word: a full stop ends cleanly, a comma gets "…", an enumeration comma gets "等".
+function clause(text, max) {
+  const t = String(text || '').trim();
+  if (t.length <= max) return t;
+  const head = t.slice(0, max + 1);
+  const full = Math.max(head.lastIndexOf('。'), head.lastIndexOf('；'));
+  if (full > max * 0.45) return t.slice(0, full) + '。';
+  const comma = head.lastIndexOf('，'), dun = head.lastIndexOf('、'), c = Math.max(comma, dun);
+  if (c > max * 0.4) return t.slice(0, c) + (c === dun ? '等' : '…');
+  return t.slice(0, max) + '…';
+}
 function shortDesc(text, say) {
   let t = zh(text).trim().replace(/^说一句「[^」]*」(?:或「[^」]*」)*(?:加你的一句话)?(?:并给网址)?[，,]?\s*/, '');
   const stop = t.search(/[。；]/);
   if (stop > 0) t = t.slice(0, stop);
-  if (t.length > 64) { const c = t.lastIndexOf('，', 64); t = (c > 24 ? t.slice(0, c) : t.slice(0, 64)) + '…'; }
-  return t;
+  return clause(t, 60);
 }
+// code-like runs in the admission rules: markers, paths with flags, registry fields
+const codeRuns = s => s.replace(/(::[\w.:{]+|[\w-]+(?:\/[^\s，。；/]+)+\.(?:py|md)(?:\s--[\w-]+)*|registry\.npmjs\.org|dist\.integrity|sha256|linted)/g, '<code>$1</code>');
 function repoName(url) { return String(url || '').replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, ''); }
 function tile(e) {
   const rows = [];
@@ -97,13 +110,13 @@ function tile(e) {
   if (e.npm) { add('npm 包', `<a href="https://www.npmjs.com/package/${esc(e.npm.name)}" target="_blank" rel="noopener">${esc(e.npm.name)}</a>`); add('npm integrity', `<code>${esc(e.npm.integrity)}</code>`); }
   if (e.sha256_lf) add('SHA-256 · LF', `<code>${esc(e.sha256_lf)}</code>`);
   const acts = [];
-  if (e.say) acts.push(`<button class="pill dark sm copy" type="button" data-copy-text="${esc(e.say.split(' / ')[0])}"><span>说一句「${esc(e.say)}」</span></button>`);
-  if (e.kind === 'plugin') acts.push(`<button class="pill sm copy" type="button" data-copy-text="${esc(e.name)}"><span>复制包名</span></button>`);
+  if (e.say) acts.push(`<button class="btn btn-secondary btn-sm copy" type="button" data-copy-text="${esc(e.say.split(' / ')[0])}" aria-label="复制口令「${esc(e.say)}」"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>说一句「${esc(e.say.split(' / ')[0])}」</span></button>`);
+  if (e.kind === 'plugin') acts.push(`<button class="btn btn-secondary btn-sm copy" type="button" data-copy-text="${esc(e.name)}"><span>复制包名</span></button>`);
   return `<article class="tile rv" id="${esc(e.name)}">
-  <div class="k">${KIND[e.kind] || esc(e.kind)}</div>
+  <div class="k${DOT[e.kind] || ''}">${KIND[e.kind] || esc(e.kind)}</div>
   <h3>${esc(zh(e.title))}</h3>
   <div class="meta"><code>${esc(e.name)}</code><span class="ver">v${esc(e.version)}</span></div>
-  <p class="clamp">${esc(zh(e.description))}</p>
+  <p class="clamp">${esc(clause(zh(e.description), 92))}</p>
   <div class="acts">${acts.join('')}</div>
   <details><summary>版本与来源</summary><dl>${rows.join('')}</dl></details>
 </article>`;
@@ -114,20 +127,21 @@ const seenSay = new Set();
 const commands = entries.filter(e => e.say && (e.kind === 'book' || e.kind === 'plugin')).filter(e => {
   const key = e.say.split(' / ')[0].trim(); if (seenSay.has(key)) return false; seenSay.add(key); return true;
 }).map(e => `<a class="tile rv" href="/market/#${esc(e.name)}">
-  <p class="say-big">「${esc(e.say)}」</p>
+  <p class="say-big"><span class="ps">「</span>${esc(e.say)}」</p>
   <p>${esc(shortDesc(e.description, e.say))}</p>
-  <div class="acts"><span class="pill sm">${KIND[e.kind]} · ${esc(zh(e.title))}</span></div>
+  <span class="go">${KIND[e.kind]} · ${esc(zh(e.title).replace(/（[^）]*）$/, ''))}<svg aria-hidden="true"><use href="#i-next"/></svg></span>
 </a>`).join('\n');
-const tools = TOOLS.map(t => `<article class="tile rv"><div class="k">MCP 工具</div><h3>${esc(t.title)}</h3><div class="meta"><code>${esc(t.name)}</code></div><p>${esc(t.description)}</p></article>`).join('\n');
-const docs = DOCUMENTS.map(d => `<article class="tile rv"><h3 style="font-size:1.1rem">${esc(d.title)}</h3><div class="meta"><code>${esc(d.path)}</code></div>
-  <div class="acts"><a class="pill sm" href="/${d.path.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">打开</a><a class="pill sm" href="${esc(documentUrl(d.path))}" target="_blank" rel="noopener">GitHub 原文</a></div></article>`).join('\n');
+const tools = TOOLS.map(t => `<article class="tile rv"><div class="k">只读工具</div><h3>${esc(t.title)}</h3><div class="meta"><code>${esc(t.name)}</code></div><p>${esc(t.description)}</p></article>`).join('\n');
+const docs = DOCUMENTS.map(d => `<div class="item"><h3>${esc(d.title)}</h3><code title="${esc(d.path)}">${esc(d.path)}</code>
+  <div class="acts"><a class="btn btn-secondary btn-sm" href="/${d.path.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">打开</a><a class="btn btn-secondary btn-sm" href="${esc(documentUrl(d.path))}" target="_blank" rel="noopener">GitHub 原文</a></div></div>`).join('\n');
 const gate = registry.gate || {};
 const gateRows = [['清单', gate.manifest], ['校验', gate.validator], ['钉死', gate.pin], ['许可', gate.license], ['插件', gate.plugin]]
-  .filter(([, v]) => v).map(([k, v]) => `<div><b>${k}</b><span>${esc(String(v).replace(/^[^：]{1,6}：/, ''))}</span></div>`).join('\n');
+  .filter(([, v]) => v).map(([k, v]) => `<div><b>${k}</b><span>${codeRuns(esc(String(v).replace(/^[^：]{1,6}：/, '')))}</span></div>`).join('\n');
 
 // ---------------------------------------------------------------- partials
 const PAGES = { home: '/', market: '/market/', agents: '/agents/' };
 const head = (title, desc, canon) => `<meta charset="utf-8">
+<script>document.documentElement.classList.add('js')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
@@ -138,41 +152,49 @@ const head = (title, desc, canon) => `<meta charset="utf-8">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${SITE}${canon}">
+<meta property="og:image" content="${SITE}/ag/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/ag/fonts/google-sans-flex-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/ag/ag.css?v=${commit.slice(0, 7)}">`;
 const header = active => `<header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">DeepSeek Harness 一键满配</a>
-    <nav class="nav" aria-label="页面">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26"><span>DeepSeek Harness<span class="suffix">&nbsp;一键满配</span></span></a>
+    <nav class="nav" id="site-nav" aria-label="页面">
       <a href="/"${active === 'home' ? ' aria-current="page"' : ''}>首页</a>
       <a href="/market/"${active === 'market' ? ' aria-current="page"' : ''}>插件市场</a>
       <a href="/agents/"${active === 'agents' ? ' aria-current="page"' : ''}>Agent 接入</a>
       <a href="/#faq">常见问题</a>
     </nav>
     <div class="acts">
-      <a class="pill" href="${OLD}/" target="_blank" rel="noopener">工具包说明 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a class="pill dark" href="/#download">下载</a>
+      <a class="btn btn-secondary btn-sm" href="${OLD}/" target="_blank" rel="noopener">工具包说明<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-primary btn-sm" href="/#download">下载</a>
+      <button class="menu" type="button" aria-label="菜单" aria-expanded="false" aria-controls="site-nav"><i></i><i></i></button>
     </div>
   </div>
 </header>`;
 const footer = `<footer>
   <div class="wrap">
     <div class="foot-grid">
-      <p class="big">下载，贴一句，<br>就装好了。</p>
+      <p class="big">下载，贴一句<span class="pe">，</span><br>就装好了。</p>
+      <div class="foot-links">
       <div><h3>本站</h3><ul>
         <li><a href="/">首页</a></li>
         <li><a href="/market/">插件市场</a></li>
         <li><a href="/agents/">Agent 接入</a></li>
       </ul></div>
       <div><h3>工具包</h3><ul>
-        <li><a href="${OLD}/" target="_blank" rel="noopener">说明 dsh.ilang.guide</a></li>
+        <li><a href="${OLD}/" target="_blank" rel="noopener">说明文档</a></li>
         <li><a href="https://github.com/adsorgcn/DeepSeekHarness" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://gitee.com/monetize/DeepSeekHarness" target="_blank" rel="noopener">国内镜像</a></li>
       </ul></div>
       <div><h3>更多</h3><ul>
-        <li><a href="https://www.deepseek.com/harness/" target="_blank" rel="noopener">DeepSeek Harness 官方页</a></li>
+        <li><a href="https://www.deepseek.com/harness/" target="_blank" rel="noopener">DeepSeek 官方页</a></li>
         <li><a href="https://ilang.ai/" target="_blank" rel="noopener">iLang</a></li>
-        <li><a href="https://doi.org/10.5281/zenodo.23998664" target="_blank" rel="noopener">DOI 10.5281/zenodo.23998664</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.23998664" target="_blank" rel="noopener" title="DOI 10.5281/zenodo.23998664">引用 DOI</a></li>
       </ul></div>
+      </div>
     </div>
     <div class="legal">
       <p>DeepSeek Harness 由 DeepSeek 官方发布，下载按钮指向其官方地址。<span class="nb">iLang DSH 工具包</span>是开源的第三方工具包（MIT），由 <span class="nb">iLang Inc.</span> 维护；同一份内容也在 <a href="${OLD}/" target="_blank" rel="noopener">dsh.ilang.guide</a>。</p>
@@ -183,10 +205,23 @@ const footer = `<footer>
 <script src="/ag/ag.js?v=${commit.slice(0, 7)}" defer></script>`;
 const sprite = fs.readFileSync(path.join(HERE, 'templates', 'sprite.svg'), 'utf8');
 
+// {{IMG:name}} -> a responsive <img> from assets/img/<name>-<width>.webp; every width present is offered
+const IMGDIR = path.join(HERE, 'assets', 'img');
+function img(name) {
+  const ws = fs.readdirSync(IMGDIR).filter(f => f.startsWith(name + '-') && f.endsWith('.webp'))
+    .map(f => Number(f.slice(name.length + 1, -5))).filter(Number.isInteger).sort((a, b) => a - b);
+  if (!ws.length) throw new Error(`no image ${name} in assets/img`);
+  const wide = name.startsWith('hero-'), big = ws[ws.length - 1];
+  const sizes = wide ? '(max-width: 1180px) 94vw, 1080px' : '(max-width: 880px) 92vw, 560px';
+  const load = wide ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" decoding="async"';
+  return `<img src="/ag/img/${name}-${big}.webp" srcset="${ws.map(w => `/ag/img/${name}-${w}.webp ${w}w`).join(', ')}" sizes="${sizes}" width="${wide ? 1536 : 1024}" height="1024" alt="" ${load}>`;
+}
+
 function render(name, active) {
   let t = fs.readFileSync(path.join(HERE, 'templates', name), 'utf8');
   const meta = JSON.parse((t.match(/<!--meta(\{.*?\})-->/s) || [])[1] || '{}');
   t = t.replace(/<!--meta\{.*?\}-->\n?/s, '');
+  t = t.replace(/\{\{IMG:([a-z0-9-]+)\}\}/g, (m, n) => img(n));
   const vals = {
     HEAD: head(meta.title, meta.description, PAGES[active]), SPRITE: sprite, HEADER: header(active), FOOTER: footer,
     INSTALL_SENTENCE: esc(sentence), MCP_URL: esc(mcpUrl), DL_WIN, DL_MAC, OLD, COMMANDS: commands, TOOLS: tools, DOCS: docs, GATE: gateRows,
@@ -198,7 +233,24 @@ function render(name, active) {
     if (!(k in vals)) throw new Error(`${name}: unknown placeholder ${m}`);
     return String(vals[k]);
   });
-  return t;
+  return trimPairs(t);
+}
+
+// A closing bracket followed by Chinese punctuation leaves a full em of air ("」，"); trim it by hand in text only
+// (never inside tags, <title>, <script>, <style>, <pre>, <code>, <svg>), the same on every system.
+function trimPairs(html) {
+  const SKIP = /^<(title|script|style|pre|code|svg|textarea)\b/i, parts = html.split(/(<[^>]*>)/);
+  let skip = null;
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i];
+    if (p.startsWith('<')) {
+      if (skip) { if (new RegExp(`^</${skip}\\s*>`, 'i').test(p)) skip = null; }
+      else { const m = p.match(SKIP); if (m && !p.endsWith('/>')) skip = m[1]; }
+      continue;
+    }
+    if (!skip) parts[i] = p.replace(/」(?=[，。、；：！？])/g, '<span class="cl">」</span>');
+  }
+  return parts.join('');
 }
 
 // ---------------------------------------------------------------- build
@@ -220,6 +272,7 @@ write('/index.html', render('index.html', 'home'));
 write('/market/index.html', render('market.html', 'market'));
 write('/agents/index.html', render('agents.html', 'agents'));
 for (const f of ['ag.css', 'ag.js']) write('/ag/' + f, fs.readFileSync(path.join(HERE, 'assets', f)));
+for (const d of ['img', 'fonts']) for (const f of fs.readdirSync(path.join(HERE, 'assets', d))) write(`/ag/${d}/${f}`, fs.readFileSync(path.join(HERE, 'assets', d, f)));
 write('/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.values(PAGES).map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 const record = { site: SITE, source: 'https://github.com/adsorgcn/DeepSeekHarness', commit, files: paths.size + 7, machine_files_from: 'server/worker.mjs createHandler over this checkout', install_sentence: sentence, types };
