@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.78** · 2026-12-05 · X 账号改名 ilanginc：设计技能的作者主页链接跟上，货架上的出海插件跟到 0.3.10
+
+- site-design-engine 2.1.1：署名那一行的主页链接从 x.com/ai_chuhai 改成 x.com/ilanginc；作者署名 ai_chuhai 不动，那是作者自己占住的小号
+- 官方插件 dsh-plugin-chuhai 0.3.10：出海步骤里「关注 ai_chuhai」改成「关注 ilanginc」；npm 的 integrity 与 gitHead 由 market_admit 核过
+- 来源：2026-12-05 owner「X账户正式更换成了 ilanginc」「都做 ai_chuhai 小号已占 资料上介绍改成关注目前的大号了」
+
 **v1.1.77** · 2026-12-04 · 万物皆可结果收尾：四处旧名跟上，llms-full 去掉文件尾多出的空行
 
 - MCP 概览描述、docs/llms.txt、README 的 MCP 一段、server/README 的工作流一句：还把「变工程书」当工作流名字的地方改成「万物皆可结果」；「变工程书母版」的叫法和触发句「变工程书」不动
