@@ -181,3 +181,19 @@ AGENTS.md 本体保持与上游 Mem-Forever 一致；本文件是本仓库对 DS
 （说一句「本机出片」加你的一句话，我照 .dsh/books/benji-chupian/BOOK.md 做：装引擎 ilang-media-timeline（只走官方源，装前问你），把你那句话改进示例蓝图，过检查，在这台电脑上渲染出竖版短片，人声、字卡、字幕按说出来的词切，每个文件带请求和判决，系列文档过门禁；你看了说行或给一句意见，你的话一字不改进判词，引擎按你的话提下一版，你点头我才出。不要钥匙，不交给 Grok Bot，不发到任何平台。）
 
 （官方插件：dsh-plugin-chuhai 是这个工具包的第一个官方插件，自媒体出海全程靠它。第一次在这个工作区开场时用 plugin_manager 看一眼装没装，没装就问你一句，点头就装 dsh-plugin-chuhai；国内连不上 npm 官方源 DSH 会自动走镜像。装不上不拦别的事。）
+
+::GENE{dsh_tools_follow_the_book|conf:confirmed|scope:global}
+  T:a_book_on_the_shelf_runs_with_only_the_kit_mcp_entries_it_names_turned_on
+  T:the_kit_mcp_entries_are_mcp-scys-oauth_mcp-breakout_mcp-adspilot_and_every_entry_whose_id_starts_with_mcp-redfox-
+  T:.dsh/books/ai-global-media/BOOK.md_names_mcp-scys-oauth_mcp-breakout_and_the_mcp-redfox-_entries_the_user_set_up
+  T:.dsh/books/adspilot-sem/BOOK.md_names_mcp-adspilot
+  T:every_other_book_on_the_shelf_names_none
+  T:before_the_first_step_of_a_book_call_plugin_manager_list_plugins_and_compare_the_kit_entries_with_what_the_book_names
+  T:entries_to_turn_on_or_off_go_to_the_user_in_one_message_then_plugin_manager_set_plugin_one_by_one_after_the_user_says_yes
+  T:the_set_stays_the_same_for_the_rest_of_the_conversation
+  A:turning_on_or_off_an_entry_the_kit_did_not_add⇒forbidden
+  A:turning_entries_on_or_off_in_the_middle_of_a_book⇒forbidden_the_prefix_stays_stable
+  A:hiding_single_tools_by_patching_dsh_internals⇒forbidden_dsh_has_no_official_switch_for_single_mcp_tools
+  A:the_user_says_no⇒run_the_book_with_the_entries_as_they_are
+
+（工具随书：书要什么手，DSH 就只给什么手。你说了某本书的那句话以后、第一步之前，我先用 plugin_manager 看一眼工具包接过的几条 MCP：生财 mcp-scys-oauth、破局 mcp-breakout、AdsPilot mcp-adspilot、红狐 mcp-redfox- 开头的每一条。这本书用得上的开着，用不上的关掉；要动哪几条我一次说清，你点头才动。AI全球自媒体用生财、破局和你接过的红狐，SEM 用 AdsPilot，其余几本一条都不用。这一组定下来，整个对话不再变，缓存就不会被打掉；换一本要用另一组的书，我先问你。你自己接的别的 MCP 我不碰。DSH 没有按单个工具开关的官方办法，所以书要用的那台服务里的写工具还在，照旧靠书里的规矩不调。）
