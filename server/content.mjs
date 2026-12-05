@@ -14,7 +14,7 @@ export const DOCUMENTS = Object.freeze([
   { path: '.dsh/skills/mem-forever/SKILL.md', title: 'Mem-Forever 本地记忆技能' },
   { path: '.dsh/skills/site-design-engine/SKILL.md', title: 'Site Design Engine 技能' },
   { path: '.dsh/skills/deai/SKILL.md', title: 'deai 写作技能' },
-  { path: '.dsh/skills/source-book/SKILL.md', title: '变工程书：把攻略写成可执行工程书' },
+  { path: '.dsh/skills/source-book/SKILL.md', title: '万物皆可结果：把书、文章、视频、截图、链接变成可执行工程书（变工程书）' },
   { path: '.github/bot/MOTHER.source.txt', title: '变工程书母版：来源与原文校验值' },
   { path: '.github/bot/MOTHER-v2.10.ilang.md.gz', title: '变工程书母版 v2.10：完整原文（解压读取）' },
   { path: '.dsh/books/ai-global-media/BOOK.md', title: 'AI 全球自媒体工程书' },

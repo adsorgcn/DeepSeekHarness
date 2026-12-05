@@ -22,7 +22,7 @@
 - [最新 README](https://github.com/adsorgcn/DeepSeekHarness/blob/main/README.md): 当前仓库说明
 - [完整安装指南](https://github.com/adsorgcn/DeepSeekHarness/blob/main/一键安装.md): 安装步骤与验收
 - [新手起手式](https://github.com/adsorgcn/DeepSeekHarness/blob/main/dsh-新手起手式.md): 初次使用指南
-- [变工程书](https://dsh.ilang.guide/.dsh/skills/source-book/SKILL.md): 把攻略、链接或截图整理为工程书；写书与执行分开
+- [万物皆可结果（变工程书）](https://dsh.ilang.guide/.dsh/skills/source-book/SKILL.md): 把书、文章、视频、截图、链接整理为工程书；写书与执行分开
 - [变工程书母版全文](https://dsh.ilang.guide/.github/bot/MOTHER-v2.10.ilang.md.gz): 服务解压并核对 SHA256 后返回 UTF-8 原文；[来源与校验值](https://dsh.ilang.guide/.github/bot/MOTHER.source.txt)
 - [出片](https://dsh.ilang.guide/.dsh/books/chupian/BOOK.md): 将出片书交给 Grok Bot 或 Muse，按用户审阅推进图像和视频制作
 - [出片执行正文](https://dsh.ilang.guide/.dsh/books/chupian/bot-chupian-book.md): 给 Grok Bot / Muse 的完整书，包含两份原书全文；[来源记录](https://dsh.ilang.guide/.dsh/books/chupian/SOURCE.json)、[IML-VEM v1.2.2](https://dsh.ilang.guide/.dsh/books/chupian/sources/IML-VEM-v1.2.2.md)、[AI-VIDEO-ONECMD v1.0](https://dsh.ilang.guide/.dsh/books/chupian/sources/AI-VIDEO-ONECMD-v1.0.md)
