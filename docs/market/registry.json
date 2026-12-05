@@ -42,7 +42,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "get": "kit"
     },
@@ -57,20 +57,20 @@
         "zh": "把门面做到获奖级",
         "en": "Make the storefront award-worthy."
       },
-      "version": "2.1.0",
+      "version": "2.1.1",
       "author": "ai_chuhai",
       "license": "MIT",
       "manifest": ".dsh/skills/site-design-engine/SKILL.md",
       "procedure": ".dsh/skills/site-design-engine/SKILL.md",
       "upstream": null,
-      "sha256_lf": "0be2adf61c7a33ca3c9ca1448e14c6cd7299096099dee28c7e33801192afc73c",
+      "sha256_lf": "46187847db23cfdfcc45d08a20ca96fd160d7ef898a40008e5462152ed0aedbc",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
         "errors": 0,
         "warnings": 0,
         "fences_linted": 4,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "get": "kit"
     },
@@ -102,7 +102,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "get": "kit"
     },
@@ -134,7 +134,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "get": "kit"
     },
@@ -162,7 +162,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "say": "AI全球自媒体",
       "get": "kit",
@@ -193,7 +193,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "say": "出片",
       "get": "kit",
@@ -224,7 +224,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "say": "云端分身",
       "get": "kit",
@@ -255,7 +255,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "say": "一稿多发",
       "get": "kit",
@@ -286,7 +286,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "say": "爆文公式",
       "get": "kit",
@@ -317,7 +317,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "say": "SEO 体检",
       "get": "kit",
@@ -348,7 +348,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "say": "本机出片",
       "get": "kit",
@@ -384,7 +384,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-04"
+        "at": "2026-12-05"
       },
       "say": "SEM",
       "get": "kit",
