@@ -1,5 +1,10 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.80** · 2026-12-05 · 工具随书：开一本书之前，工具包接过的 MCP 只开这本书点名的，整个对话不变
+
+- AGENTS.local 加 GENE dsh_tools_follow_the_book：工具包接过的 MCP 是生财 mcp-scys-oauth、破局 mcp-breakout、AdsPilot mcp-adspilot、红狐 mcp-redfox- 开头的每一条；AI全球自媒体用生财、破局和用户接过的红狐，SEM 用 AdsPilot，其余几本都不用；开书第一步之前用 plugin_manager 对一遍，要开要关的一次说清，用户点头才动；用户自己接的 MCP 不碰；DSH 没有按单个工具开关的官方办法，不打补丁
+- 来源：2026-12-05 owner「这个你看下 我觉得我们一键包可以植入 当然跟他没任何关系 我们用我们的方法解决一样的问题」「过」
+
 **v1.1.79** · 2026-12-05 · 两个校验器跟上正典：tools 下的语法校验器与判断校验器换成 ilang-spec 91cd54c 的原件
 
 - 语法校验器（sha256 28bfacb3…）对实体名更严：名字只许大写字母、数字、下划线，带连字符报 WARN，带小写报 ERROR；仓库里带 iLang 的 33 个文件换前换后结果一样
