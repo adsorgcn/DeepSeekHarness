@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.75** · 2026-12-04 · 变工程书改名「万物皆可结果」：书、文章、视频、截图、链接、文件都能变成工程书（技能 source-book 3.0，母版不动）
+
+- 先把来源读成文字再原样交给母版：PDF、Word、PPT、扫描件走 DeepSeek 文件识别，音视频切段走 DeepSeek 语音转文字，EPUB 本地解开，读不到的平台链接用用户自己的 Apify，动用户额度前先报价；长的一个方法一本，没有能照着做的就直说
+- 七处说法跟上：AGENTS.local、README、起手式、llms、llms-full、MCP 资料标题、市场条目
+- 来源：2026-12-04 owner「我们的母版工程书不需要改 只是教会他们如何把万物变成工程书」「公众号、抖音、B站等读不到的链接 改用apify」「变工程书变为 万物皆可结果」
+
 **v1.1.74** · 2026-12-04 · 新站换用自己的图标：墨色圆角方块里三根斜向上的满格彩条（Antigravity 的蓝、红、黄），不再用 iLang 的标
 
 - deepseekharness-market/assets/img 加 icon.svg、icon-32.png、icon-180.png（苹果主屏）与 favicon.ico；三页的标签页图标、顶栏与页首小标都换成它；工具包自己的 /favicon.svg 不动，仍与 dsh.ilang.guide 逐字节相同
