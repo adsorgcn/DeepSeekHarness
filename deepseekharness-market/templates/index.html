@@ -1,0 +1,284 @@
+<!--meta{"title":"DeepSeek Harness 一键满配｜下载，贴一句，就装好了","description":"三步装好 DeepSeek Harness 和 iLang DSH 工具包：从 DeepSeek 官方下载，选创造模式贴一句话，记忆体、新手教程、技能库一次到位。不用会编程，默认什么都不上传。"}-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+{{HEAD}}
+</head>
+<body>
+<a class="skip" href="#s1">跳到安装步骤</a>
+{{SPRITE}}
+{{HEADER}}
+<div class="news">
+  <a href="/market/#dsh-plugin-media-timeline"><span class="tag">✦ 新</span><span>本机出片：说一句话，在你电脑上出一条带出处的竖版短片</span><span class="go">看看 →</span></a>
+</div>
+
+<main>
+<section class="hero" aria-labelledby="hero-title">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="wrap rv">
+    <p class="kicker"><img src="/favicon.svg" alt="" width="30" height="30">DeepSeek Harness 一键满配</p>
+    <h1 id="hero-title">下载，贴一句话，<br>就装好了</h1>
+    <p class="sub">记忆体、新手教程、技能库，一次装进 <span class="nb">DeepSeek Harness</span>。你只做三件事：点下载、粘贴、点头。</p>
+    <div class="cta">
+      <a class="pill lg" href="#s2">已经装了？看第二步</a>
+      <a class="pill dark lg" id="hero-dl" href="#download"><span>下载</span><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
+    </div>
+    <p class="fine">DeepSeek 官方下载地址<i>·</i>开源工具包，MIT<i>·</i>默认什么都不上传</p>
+  </div>
+</section>
+
+<section aria-label="演示">
+  <div class="wrap">
+    <div class="stage rv">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="scene" data-say="{{INSTALL_SENTENCE}}" role="tabpanel" id="sc0" aria-labelledby="tb0">
+        <div class="app"><div class="app-top"><span class="d"><i></i><i></i><i></i></span><b>DeepSeek Harness</b><span class="mode">创造模式</span></div>
+          <div class="app-body"><div class="bub"><span class="full"></span><span class="live"><span class="typed"></span><span class="caret"></span></span></div>
+            <div class="rep"><p>检测环境　Git <b>✓</b>　Python <b>✓</b></p><p>取工具包　国内镜像 <b>✓</b></p><p>放进 dsh-memory，写好你的档案</p><p>装官方插件　你点了头 <b>✓</b></p><p>自检 brain.py check　<b>0 错</b></p><p class="done">装好了。关掉窗口重开，贴一句就能接着上次。</p></div></div></div>
+      </div>
+      <div class="scene" data-say="进我的记忆体，看看上次到哪了。" role="tabpanel" id="sc1" aria-labelledby="tb1" hidden>
+        <div class="app"><div class="app-top"><span class="d"><i></i><i></i><i></i></span><b>DeepSeek Harness</b><span class="mode">新窗口</span></div>
+          <div class="app-body"><div class="bub"><span class="full"></span><span class="live"><span class="typed"></span><span class="caret"></span></span></div>
+            <div class="rep"><p>读取你的习惯与工作记录　MEMORY.md <b>✓</b></p><p>接续上次的任务　CURRENT.md <b>✓</b></p><p>从下一步开始工作　<b>继续创作</b></p><p class="done">找到上次的进度了。素材已经整理好，今天继续完成第一篇文章。</p></div></div></div>
+      </div>
+      <div class="scene" data-say="自媒体出海。把这份笔记写成文章。" role="tabpanel" id="sc2" aria-labelledby="tb2" hidden>
+        <div class="app"><div class="app-top"><span class="d"><i></i><i></i><i></i></span><b>DeepSeek Harness</b><span class="mode">从素材到内容</span></div>
+          <div class="app-body"><div class="bub"><span class="full"></span><span class="live"><span class="typed"></span><span class="caret"></span></span></div>
+            <div class="rep"><p>整理素材与来源　知识库 <b>✓</b></p><p>按你的写法完成文章　deai <b>✓</b></p><p>排版后送入公众号草稿箱　<b>待你审阅</b></p><p class="done">草稿就位，发布由你决定。</p></div></div></div>
+      </div>
+      <div class="scene" data-say="云端分身。带上我的工作区。" role="tabpanel" id="sc3" aria-labelledby="tb3" hidden>
+        <div class="app"><div class="app-top"><span class="d"><i></i><i></i><i></i></span><b>DeepSeek Harness</b><span class="mode">从电脑到云端</span></div>
+          <div class="app-body"><div class="bub"><span class="full"></span><span class="live"><span class="typed"></span><span class="caret"></span></span></div>
+            <div class="rep"><p>把工作区备份到私有仓库　<b>按你授权</b></p><p>为你的 Bot 配好云端分身　Grok Bot <b>✓</b></p><p>手机发口令，成品回到工作区　<b>出文 · 出片</b></p><p class="done">同一个工作区，换个地方继续。</p></div></div></div>
+      </div>
+      <div class="tabs" role="tablist" aria-label="演示">
+        <button type="button" role="tab" id="tb0" aria-controls="sc0" aria-selected="true">装好</button>
+        <button type="button" role="tab" id="tb1" aria-controls="sc1" aria-selected="false" tabindex="-1">接着上次</button>
+        <button type="button" role="tab" id="tb2" aria-controls="sc2" aria-selected="false" tabindex="-1">写成文章</button>
+        <button type="button" role="tab" id="tb3" aria-controls="sc3" aria-selected="false" tabindex="-1">带去云端</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">三步装好</span><h2 id="steps-title">照着点，不用懂</h2><p>每一步都有按钮。它要装什么，都会先问你，你点头才装；软件只从官方来源下载。</p></div>
+    <div class="row" id="s1">
+      <div class="txt rv">
+        <span class="eyebrow">第一步</span>
+        <h3>下载 DeepSeek Harness</h3>
+        <p>这是 DeepSeek 官方的桌面软件，按钮直接从官方地址下载。装好打开，按提示<b>登录 DeepSeek 账号</b>。</p>
+        <div class="btns" data-os-pair>
+          <a class="pill dark" data-os="win" href="{{DL_WIN}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-win"/></svg>Windows 版</a>
+          <a class="pill" data-os="mac" href="{{DL_MAC}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mac"/></svg>macOS 版</a>
+        </div>
+        <p class="req" data-mobile-note hidden>你现在是在手机上看。DeepSeek Harness 是电脑软件，请在电脑上打开 deepseekharness.market。</p>
+      </div>
+      <div class="card rv" aria-hidden="true">
+        <div class="mock">
+          <div class="bar"><i></i><i></i><i></i><span>下载</span></div>
+          <div class="file"><span class="ic"><img src="/favicon.svg" alt=""></span><div><b>DeepSeek Harness 安装程序</b><small>来自 download.deepseek.com</small></div></div>
+          <div class="prog"><i></i></div>
+          <div class="ok"><span>官方地址</span><span>下载完成，双击安装</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="row flip" id="s2">
+      <div class="txt rv">
+        <span class="eyebrow">第二步</span>
+        <h3>选「创造模式」，贴这一句</h3>
+        <p>新建任务，一定先选<b>创造模式</b>再粘贴，只有它能帮你装东西。要装 Git、Python 这类软件，它会一项一项问你，你点头就行。</p>
+        <div class="say"><button class="pill dark lg copy" type="button" data-copy="s-install"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制这句</span></button></div>
+      </div>
+      <div class="card c2 rv">
+        <div class="mock">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>新建任务</span></div>
+          <div class="compose"><q id="s-install">{{INSTALL_SENTENCE}}</q><div class="foot" aria-hidden="true"><span class="m">创造模式</span><span class="send"><svg><use href="#i-up"/></svg></span></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="row" id="s3">
+      <div class="txt rv">
+        <span class="eyebrow">第三步</span>
+        <h3>关掉窗口，重开，贴一句</h3>
+        <p>新开一个任务，把它装好的文件夹（默认叫 <b class="nb">dsh-memory</b>）选成工作区，贴这一句。它的第一句话就是汇报上次做到哪。<b>看到了，就是装好了。</b></p>
+        <div class="say"><button class="pill dark lg copy" type="button" data-copy="s-back"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制这句</span></button></div>
+      </div>
+      <div class="card c3 rv">
+        <div class="mock">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>新窗口</span></div>
+          <span class="ws" aria-hidden="true"><svg><use href="#i-folder"/></svg>工作区 dsh-memory</span>
+          <div class="u2" id="s-back">进我的记忆体目录，看看上次到哪了。</div>
+          <div class="a2" aria-hidden="true"><b>上次到哪了：</b>工具包装好了，检查 0 错，官方插件也装上了。<br><b>接下来：</b>等你说一句想做什么，就从这里接着干。</div>
+        </div>
+      </div>
+    </div>
+    <span class="sr" aria-live="polite" id="live"></span>
+  </div>
+</section>
+
+<section class="orbit-sec" aria-labelledby="orbit-title">
+  <div class="orbit" aria-hidden="true">
+    <span class="chip" title="记忆体"><svg><use href="#c-mem"/></svg></span>
+    <span class="chip" title="新手教程"><svg><use href="#c-book"/></svg></span>
+    <span class="chip" title="技能库"><svg><use href="#c-puzzle"/></svg></span>
+    <span class="chip" title="本机模式"><svg><use href="#c-lock"/></svg></span>
+    <span class="chip g" title="本机出片"><svg><use href="#c-film"/></svg></span>
+    <span class="chip" title="出海"><svg><use href="#c-globe"/></svg></span>
+    <span class="chip k" title="iLang"><svg><use href="#c-spark"/></svg></span>
+    <span class="chip" title="SEO 体检"><svg><use href="#c-chart"/></svg></span>
+    <span class="chip" title="接着上次"><svg><use href="#c-loop"/></svg></span>
+    <span class="chip g" title="一句话"><svg><use href="#c-chat"/></svg></span>
+    <span class="chip" title="钥匙只放本机"><svg><use href="#c-key"/></svg></span>
+    <span class="chip" title="一键安装"><svg><use href="#c-term"/></svg></span>
+    <span class="chip" title="工作区"><svg><use href="#i-folder"/></svg></span>
+  </div>
+  <div class="wrap"><h2 class="statement rv" id="orbit-title">DeepSeek Harness 装上 iLang 工具包，关了窗口，它还记得你做到哪。</h2></div>
+</section>
+
+<section class="sec line" aria-labelledby="feat-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">越用，越懂你的工作</span><h2 id="feat-title">把会做的事，变成一直能用的能力</h2><p>记住进度，读懂资料，把好方法留下来。</p></div>
+    <div class="row">
+      <div class="txt rv">
+        <span class="eyebrow">本地记忆</span>
+        <h3>窗口关了，进度还在</h3>
+        <p>习惯、决定和任务进度写进本地工作区。重新打开，从上次的下一步继续。钥匙也在：每扇门一行账本，门要在你这台机器上开，先由你点一次头。</p>
+      </div>
+      <div class="card rv" aria-hidden="true">
+        <div class="mock">
+          <div class="bar"><i></i><i></i><i></i><span>你的工作区</span></div>
+          <div class="file"><span class="ic">MD</span><div><b>MEMORY.md</b><small>习惯与决定</small></div></div>
+          <div class="file"><span class="ic">MD</span><div><b>CURRENT.md</b><small>下一步做什么</small></div></div>
+          <div class="check"><i>✓</i>记忆已接续，换个窗口继续</div>
+        </div>
+      </div>
+    </div>
+    <div class="row flip">
+      <div class="txt rv">
+        <span class="eyebrow">可执行工程书</span>
+        <h3>看见好方法，就把它变成能力</h3>
+        <p>交一篇攻略、一个链接或一张截图，说<b>「变工程书」</b>。下次说「照这本书做」，Agent 按步骤推进。</p>
+        <div class="btns"><a class="pill" href="/market/#source-book">看「变工程书」</a></div>
+      </div>
+      <div class="card c2 rv" aria-hidden="true">
+        <div class="mock">
+          <div class="bar"><i></i><i></i><i></i><span>BOOK.md</span></div>
+          <ol class="steps3"><li><b>01</b>目标与素材</li><li><b>02</b>执行步骤</li><li><b>03</b>结果验收</li></ol>
+          <div class="check"><i>✓</i>可交给 Agent 执行</div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="txt rv">
+        <span class="eyebrow">工具与技能</span>
+        <h3>需要的能力，接进同一个工作区</h3>
+        <p>{{N_SKILLS}} 个内置技能、{{N_BOOKS}} 本工程书，装了工具包就有；{{N_PLUGINS}} 个官方插件从 npm 装，安装前逐项确认。</p>
+        <div class="btns"><a class="pill dark" href="/market/">去插件市场</a></div>
+      </div>
+      <div class="card c3 rv" aria-hidden="true">
+        <div class="mock">
+          <div class="bar"><i></i><i></i><i></i><span>技能与插件</span></div>
+          <h4>技能</h4><div class="tagrow"><span>mem-forever</span><span>deai</span><span>source-book</span><span>site-design-engine</span></div>
+          <h4>插件</h4><div class="tagrow g"><span>dsh-plugin-chuhai</span><span>adspilot</span><span>dsh-plugin-seo</span><span>dsh-plugin-media-timeline</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec line" aria-labelledby="cmd-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">说一句，它就开工</span><h2 id="cmd-title">从第一篇文章，到你的出海工作室</h2><p>每一句口令背后是一本工程书或一个官方插件。点开看它会做什么、版本和来源。</p></div>
+    <div class="grid">
+{{COMMANDS}}
+    </div>
+  </div>
+</section>
+
+<section class="sec line" aria-labelledby="plat-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">媒体平台路线图</span><h2 id="plat-title">从公众号出发，走向全球内容平台</h2><p>已接入微信公众号、X 和 YouTube，另有 33 个平台在规划中。</p></div>
+    <div class="plat">
+      <article class="tile rv"><div class="k">已接入</div><h3>微信公众号</h3><p>文章排版、配图，送进草稿箱，由你点发布。</p></article>
+      <article class="tile rv"><div class="k">已接入</div><h3>X</h3><p>账号开通与 Grok Bot 配置，走官方接口发。</p></article>
+      <article class="tile rv"><div class="k">已接入</div><h3>YouTube</h3><p>手机上说「发到 YouTube」，成片自动上传，先私密，由你点公开。</p></article>
+    </div>
+    <p class="cloud-h rv">国内平台规划</p>
+    <div class="cloud rv"><span>微信视频号</span><span>抖音</span><span>快手</span><span>小红书</span><span>哔哩哔哩</span><span>微博</span><span>知乎</span><span>今日头条</span><span>百家号</span><span>网易号</span><span>搜狐号</span><span>大鱼号</span><span>喜马拉雅</span><span>小宇宙</span></div>
+    <p class="cloud-h rv">海外平台规划</p>
+    <div class="cloud rv"><span>Medium</span><span>Substack</span><span>LinkedIn</span><span>Facebook</span><span>Instagram</span><span>Threads</span><span>TikTok</span><span>Reddit</span><span>Pinterest</span><span>Quora</span><span>Telegram</span><span>WhatsApp Channels</span><span>Bluesky</span><span>Spotify</span><span>Apple Podcasts</span><span>LINE</span><span>Naver</span><span>note</span><span>VK</span></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="mcp-title">
+  <div class="wrap">
+    <div class="dark split rv">
+      <canvas class="night" aria-hidden="true"></canvas>
+      <div>
+        <span class="eyebrow" style="color:#9aa0a6">也为你的 Agent 准备好了</span>
+        <h2 id="mcp-title">接上 MCP，从官方资料开始</h2>
+        <p class="lead">Agent 可用 {{N_TOOLS}} 个只读工具查阅 {{N_DOCS}} 项公开资源，包括安装方法、技能和工程书。公开只读，无需账号或 API Key。</p>
+        <a class="pill white" href="/agents/">完整接入说明</a>
+      </div>
+      <div class="term">
+        <div class="row1"><span>远程 MCP 地址</span><button class="pill glass sm copy" type="button" data-copy="mcp-url"><span>复制</span></button></div>
+        <div class="url"><code id="mcp-url">{{MCP_URL}}</code></div>
+        <dl><dt>传输方式</dt><dd>Streamable HTTP</dd><dt>认证方式</dt><dd>无</dd></dl>
+        <div class="row1"><span>JSON 配置</span><button class="pill glass sm copy" type="button" data-copy="mcp-json"><span>复制配置</span></button></div>
+        <pre id="mcp-json">{
+  "mcpServers": {
+    "ilang-dsh": { "url": "{{MCP_URL}}" }
+  }
+}</pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec line" aria-label="开始">
+  <div class="wrap">
+    <div class="stip">
+      <div class="pair">
+        <div class="rv"><small>新手</small><h2>三分钟装好<br><span>不用会编程</span></h2><a class="pill dark" href="#download">下载</a></div>
+        <div class="rv"><small>已经装好</small><h2>每个新窗口<br><span>贴一句接着干</span></h2><a class="pill" href="#s3">复制那一句</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="download" aria-labelledby="dl-title">
+  <div class="wrap">
+    <div class="dark rv">
+      <canvas class="night" aria-hidden="true"></canvas>
+      <h2 id="dl-title" data-os-title data-win="下载适用于 Windows 的 DeepSeek Harness" data-mac="下载适用于 macOS 的 DeepSeek Harness">下载 DeepSeek Harness</h2>
+      <div class="btns" data-os-pair>
+        <a class="pill white lg" data-os="win" href="{{DL_WIN}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-win"/></svg>Windows 版（64 位）</a>
+        <a class="pill glass lg" data-os="mac" href="{{DL_MAC}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mac"/></svg>macOS 版（Apple 芯片）</a>
+      </div>
+      <p class="req">按钮直接指向 DeepSeek 官方下载地址。<span class="nb">Windows 10 及以上（64 位）</span>；<span class="nb">macOS 13 及以上</span>，Apple 芯片，Intel 芯片的 Mac 官方暂不支持。其他系统看<a href="https://www.deepseek.com/harness/" target="_blank" rel="noopener">官方下载页</a>。</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="head rv"><h2 id="faq-title">常见问题</h2></div>
+    <div class="list rv">
+      <details><summary>工具包和 DeepSeek Harness 是什么关系？</summary><p>DeepSeek Harness 是 DeepSeek 官方的桌面 Agent 软件，下载按钮直接指向官方地址。iLang DSH 工具包是 iLang 为它做的开源工具包，接入本地记忆、安装工具、技能和内容工作流，说明和源码在 <a href="{{OLD}}/" target="_blank" rel="noopener">dsh.ilang.guide</a> 与 <a href="https://github.com/adsorgcn/DeepSeekHarness" target="_blank" rel="noopener">GitHub</a>。</p></details>
+      <details><summary>我不会编程，能装吗？</summary><p>能。你只做三件事：点下载、粘贴那句话、它问你时点头。剩下的它自己做。</p></details>
+      <details><summary>为什么一定要选创造模式？</summary><p>只有创造模式能帮你安装东西、装不上时自己修。别的模式贴了那句话，它装不了。</p></details>
+      <details><summary>它说装不上，或者报错了怎么办？</summary><p>把屏幕上的字原样贴回给它，它会去读官方文档，再告诉你下一步。别自己改文件。</p></details>
+      <details><summary>工具包收费吗？</summary><p>工具包按 MIT 协议开源，免费使用。模型调用、服务器和第三方平台服务按你选择的服务结算。</p></details>
+      <details><summary>我的资料会上传吗？</summary><p>默认不会。记忆体只在你电脑上的 <span class="nb">dsh-memory</span> 文件夹里，可以查看、编辑和删除，推送地址是关着的。模型调用会联网；备份和云端分身按你的授权，用你自己的私有仓库。</p></details>
+      <details><summary>MCP 会代我安装或发布吗？</summary><p>不会。公开 MCP 只读安装说明、文档、技能和工程书，不访问你的电脑或本地记忆。实际安装和发布由你的本地 Agent 按你的授权执行。</p></details>
+      <details><summary>以后怎么更新？</summary><p>对它说：把 DeepSeekHarness 的引擎更新到最新，不要动我的记忆。它只更新工具包，不碰你的记忆文件。</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+{{FOOTER}}
+</body>
+</html>

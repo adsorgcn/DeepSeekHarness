@@ -212,7 +212,7 @@ def test_page_rows():
         and all(("说一句「%s」" % e["say"]) in m for e in r["entries"] if e["kind"] == "book") \
         and "market:skills" in m and "market:books" in m and "market:bundles" not in m \
         and scripts == ["../external-browser.js?v=20261113"] \
-        and all('rel="canonical"' in link and 'href="https://dsh.ilang.guide/market/"' in link for link in remote_links) \
+        and all('rel="canonical"' in link and 'href="https://deepseekharness.market/market/"' in link for link in remote_links) \
         and "@import" not in m \
         and bool(ext) and all("target=" in a and "_blank" in a for a in ext) \
         and "0 个" not in m and "0个" not in m and "暂无" not in m

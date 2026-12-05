@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.72** · 2026-12-04 · 新站 deepseekharness.market：三页换新样式，机器文件与 dsh.ilang.guide 逐字节相同，主干一动十分钟内自动跟上
+
+- 新目录 deepseekharness-market/：build.mjs 用 server/worker.mjs 同一个处理程序对本提交生成全部机器文件（95 个与旧站逐字节核过），首页、插件市场、Agent 接入三页由 templates/ 按新样式渲染，数据取自 registry.json 与 content.mjs；deploy/ 里是 Caddy 配置、拉取构建切换脚本与 systemd 定时器
+- 旧站三页的 canonical 指向新站同一页（首页、/market/、/agents/），test_market 跟着改；旧站其余内容不动，照旧服务，做容灾
+- 来源：2026-12-04 owner「我觉得你直接重塑 不单首页…以前的老站 该在就在 这边就当新站发布入口 旧站更新也同步 只是做容灾」与对方案的「都过」
+
 **v1.1.71** · 2026-12-04 · 货架上的官方插件 dsh-plugin-media-timeline 跟到 0.1.3（随带书 1.2）
 
 - 插件 0.1.3 随带的书与工具包 v1.1.70 里的 DSH-BENJI-CHUPIAN 1.2 同哈希（引擎 0.3.0：数字要出处、首词一秒内、读法映射、接触表）；registry 条目的 npm integrity、发包提交与 tag 跟到 0.1.3，官方索引加这个版本，市场页行区由 market_build 回写

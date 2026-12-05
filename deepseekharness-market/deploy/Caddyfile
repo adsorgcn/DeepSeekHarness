@@ -1,0 +1,53 @@
+# deepseekharness.market: the site is whatever /srv/dsm/current points at; deploy/sync.sh swaps that link and reloads.
+# The per-file Content-Type, Cache-Control, X-Robots-Tag and Vary come from the build (headers.caddy, generated);
+# the headers every response carries are set here and match what dsh.ilang.guide sends.
+deepseekharness.market {
+	root * /srv/dsm/current/site
+	encode zstd gzip
+
+	import /srv/dsm/current/headers.caddy
+
+	header {
+		Link "</.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\", </.well-known/agent-skills/index.json>; rel=\"agent-skills\"; type=\"application/json\", </.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/json\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </.well-known/oauth-protected-resource>; rel=\"oauth-protected-resource\"; type=\"application/json\", </auth.md>; rel=\"service-doc\"; type=\"text/markdown\""
+		Access-Control-Allow-Origin *
+		Access-Control-Allow-Methods "GET, HEAD, OPTIONS"
+		Access-Control-Allow-Headers "Content-Type, Accept"
+		Access-Control-Expose-Headers Link
+		X-Content-Type-Options nosniff
+		Strict-Transport-Security "max-age=31536000"
+		Referrer-Policy strict-origin-when-cross-origin
+		X-Frame-Options SAMEORIGIN
+		-Server
+	}
+
+	# An agent that asks for Markdown at the root gets the README, as on the old site.
+	@markdown {
+		path / /index.html
+		header_regexp md Accept (?i)(^|,)\s*text/markdown\s*(;|,|$)
+		not header_regexp nomd Accept (?i)text/markdown\s*;[^,]*q=0(\.0*)?\s*(,|;|$)
+	}
+	handle @markdown {
+		rewrite * /README.md
+		header {
+			Content-Type "text/markdown; charset=utf-8"
+			Content-Location https://deepseekharness.market/README.md
+			Vary Accept
+			defer
+		}
+		file_server
+	}
+
+	@pages path / /index.html /market/ /market/index.html /agents/ /agents/index.html /robots.txt /sitemap.xml /_build.json
+	header @pages Cache-Control "public, max-age=300"
+	header /ag/* Cache-Control "public, max-age=86400"
+	header / Vary Accept
+
+	@options method OPTIONS
+	respond @options 204
+
+	file_server
+}
+
+www.deepseekharness.market {
+	redir https://deepseekharness.market{uri} permanent
+}

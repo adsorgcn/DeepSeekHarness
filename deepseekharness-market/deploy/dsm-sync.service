@@ -1,0 +1,10 @@
+[Unit]
+Description=deepseekharness.market: build the site from DeepSeekHarness main and switch to it
+After=network-online.target caddy.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/dsm/sync.sh
+Nice=10
+TimeoutStartSec=900

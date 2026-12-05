@@ -1,0 +1,246 @@
+// deepseekharness.market: build the new site from this repository.
+//
+//   node deepseekharness-market/build.mjs <repository root> <output directory> [<caddy header snippet>]
+//
+// Machine files (docs/**, the DOCUMENTS whitelist, books, llms, .well-known, install.md) are produced by the very handler
+// that serves dsh.ilang.guide (server/worker.mjs), with its upstream reads pointed at this checkout, so every byte equals
+// what the old site returns for the same commit. The three human pages (home, market, agents) are rendered from
+// deepseekharness-market/templates with data read from the same commit: docs/market/registry.json, server/content.mjs
+// DOCUMENTS and TOOLS, and the install sentence on the old home page. Nothing is fetched from the network.
+// The optional third argument receives a Caddy snippet that gives every machine file the Content-Type, Cache-Control,
+// X-Robots-Tag and Vary the old handler sends for it; deploy/Caddyfile imports it and adds the headers common to all.
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(process.argv[2] || '.');
+const OUT = path.resolve(process.argv[3] || path.join(ROOT, 'deepseekharness-market', 'out'));
+const SNIPPET = process.argv[4] ? path.resolve(process.argv[4]) : null;
+const HERE = path.join(ROOT, 'deepseekharness-market');
+const SITE = 'https://deepseekharness.market';
+const OLD = 'https://dsh.ilang.guide';
+const DL_WIN = 'https://download.deepseek.com/desktop/dsh-latest-windows-x64.exe';
+const DL_MAC = 'https://download.deepseek.com/desktop/dsh-latest-macos-arm64.dmg';
+const HUMAN = new Set(['/index.html', '/market/index.html', '/agents/index.html', '/sitemap.xml', '/robots.txt', '/CNAME']);
+
+const content = await import(pathToFileURL(path.join(ROOT, 'server', 'content.mjs')).href);
+const worker = await import(pathToFileURL(path.join(ROOT, 'server', 'worker.mjs')).href);
+const { DOCUMENTS, TOOLS, RAW_ROOT, documentUrl } = content;
+
+// ---------------------------------------------------------------- the old site's handler, reading this checkout
+function localFetch(url) {
+  if (!url.startsWith(RAW_ROOT)) return Promise.resolve(new Response('not local', { status: 404 }));
+  const rel = url.slice(RAW_ROOT.length).split('/').map(decodeURIComponent).join('/');
+  const file = path.join(ROOT, ...rel.split('/'));
+  if (!file.startsWith(ROOT + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return Promise.resolve(new Response('missing', { status: 404 }));
+  return Promise.resolve(new Response(fs.readFileSync(file), { status: 200 }));
+}
+const handler = worker.createHandler(localFetch);
+
+function tracked(prefix) {
+  try {
+    return execFileSync('git', ['-C', ROOT, 'ls-files', '-z', '--', prefix], { encoding: 'utf8' }).split('\0').filter(Boolean);
+  } catch {
+    const out = [];
+    (function walk(d) { for (const n of fs.readdirSync(path.join(ROOT, d))) { const r = d + '/' + n; fs.statSync(path.join(ROOT, r)).isDirectory() ? walk(r) : out.push(r); } })(prefix.replace(/\/$/, ''));
+    return out;
+  }
+}
+
+function write(rel, data) {
+  const file = path.join(OUT, ...rel.replace(/^\//, '').split('/'));
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, data);
+}
+
+const KEPT = ['Content-Type', 'Cache-Control', 'X-Robots-Tag', 'Vary'];
+async function serve(p) {
+  const res = await handler(new Request(OLD + p.split('/').map(encodeURIComponent).join('/')), {});
+  if (res.status !== 200) throw new Error(`${p}: the old site's handler returned ${res.status}`);
+  const head = {};
+  for (const name of KEPT) if (res.headers.has(name)) head[name] = res.headers.get(name);
+  return { body: Buffer.from(await res.arrayBuffer()), type: res.headers.get('Content-Type'), head };
+}
+
+// ---------------------------------------------------------------- data for the human pages
+const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const zh = v => (v && typeof v === 'object') ? (v.zh ?? v.en ?? '') : (v ?? '');
+const registry = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', 'market', 'registry.json'), 'utf8'));
+const oldHome = fs.readFileSync(path.join(ROOT, 'docs', 'index.html'), 'utf8');
+const sentence = (oldHome.match(/<textarea[^>]*id="install-command"[^>]*>([^<]+)<\/textarea>/) || [])[1]?.trim()
+  || '帮我装 iLang DSH 工具包，照 https://ilang.cn/guide/dsh/install.md 做。';
+const mcpUrl = (() => { try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'docs', '.well-known', 'mcp', 'server-card.json'), 'utf8')).url || `${OLD}/mcp`; } catch { return `${OLD}/mcp`; } })();
+let commit = 'unknown';
+try { commit = execFileSync('git', ['-C', ROOT, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(); } catch { /* a tarball */ }
+
+const KIND = { skill: '内置技能', book: '工程书', plugin: '官方插件' };
+function shortDesc(text, say) {
+  let t = zh(text).trim().replace(/^说一句「[^」]*」(?:或「[^」]*」)*(?:加你的一句话)?(?:并给网址)?[，,]?\s*/, '');
+  const stop = t.search(/[。；]/);
+  if (stop > 0) t = t.slice(0, stop);
+  if (t.length > 64) { const c = t.lastIndexOf('，', 64); t = (c > 24 ? t.slice(0, c) : t.slice(0, 64)) + '…'; }
+  return t;
+}
+function repoName(url) { return String(url || '').replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, ''); }
+function tile(e) {
+  const rows = [];
+  const add = (k, v) => { if (v) rows.push(`<dt>${k}</dt><dd>${v}</dd>`); };
+  add('作者', esc(e.author)); add('许可', esc(e.license));
+  if (e.get === 'kit') add('工具包文件', `<a href="https://github.com/adsorgcn/DeepSeekHarness/blob/main/${esc(e.manifest)}" target="_blank" rel="noopener"><code>${esc(e.manifest)}</code></a>`);
+  const up = e.upstream || {};
+  if (up.repo) add('上游仓库', `<a href="${esc(up.repo)}" target="_blank" rel="noopener">${esc(repoName(up.repo))}</a>`);
+  if (up.doi) add('DOI', `<a href="https://doi.org/${esc(up.doi)}" target="_blank" rel="noopener">${esc(up.doi)}</a>`);
+  if (up.tag) add('版本标签', `<code>${esc(up.tag)}</code>`);
+  if (up.commit) add('来源提交', `<code>${esc(up.commit)}</code>`);
+  if (e.npm) { add('npm 包', `<a href="https://www.npmjs.com/package/${esc(e.npm.name)}" target="_blank" rel="noopener">${esc(e.npm.name)}</a>`); add('npm integrity', `<code>${esc(e.npm.integrity)}</code>`); }
+  if (e.sha256_lf) add('SHA-256 · LF', `<code>${esc(e.sha256_lf)}</code>`);
+  const acts = [];
+  if (e.say) acts.push(`<button class="pill dark sm copy" type="button" data-copy-text="${esc(e.say.split(' / ')[0])}"><span>说一句「${esc(e.say)}」</span></button>`);
+  if (e.kind === 'plugin') acts.push(`<button class="pill sm copy" type="button" data-copy-text="${esc(e.name)}"><span>复制包名</span></button>`);
+  return `<article class="tile rv" id="${esc(e.name)}">
+  <div class="k">${KIND[e.kind] || esc(e.kind)}</div>
+  <h3>${esc(zh(e.title))}</h3>
+  <div class="meta"><code>${esc(e.name)}</code><span class="ver">v${esc(e.version)}</span></div>
+  <p class="clamp">${esc(zh(e.description))}</p>
+  <div class="acts">${acts.join('')}</div>
+  <details><summary>版本与来源</summary><dl>${rows.join('')}</dl></details>
+</article>`;
+}
+const entries = registry.entries || [];
+const byKind = k => entries.filter(e => e.kind === k);
+const seenSay = new Set();
+const commands = entries.filter(e => e.say && (e.kind === 'book' || e.kind === 'plugin')).filter(e => {
+  const key = e.say.split(' / ')[0].trim(); if (seenSay.has(key)) return false; seenSay.add(key); return true;
+}).map(e => `<a class="tile rv" href="/market/#${esc(e.name)}">
+  <p class="say-big">「${esc(e.say)}」</p>
+  <p>${esc(shortDesc(e.description, e.say))}</p>
+  <div class="acts"><span class="pill sm">${KIND[e.kind]} · ${esc(zh(e.title))}</span></div>
+</a>`).join('\n');
+const tools = TOOLS.map(t => `<article class="tile rv"><div class="k">MCP 工具</div><h3>${esc(t.title)}</h3><div class="meta"><code>${esc(t.name)}</code></div><p>${esc(t.description)}</p></article>`).join('\n');
+const docs = DOCUMENTS.map(d => `<article class="tile rv"><h3 style="font-size:1.1rem">${esc(d.title)}</h3><div class="meta"><code>${esc(d.path)}</code></div>
+  <div class="acts"><a class="pill sm" href="/${d.path.split('/').map(encodeURIComponent).join('/')}" target="_blank" rel="noopener">打开</a><a class="pill sm" href="${esc(documentUrl(d.path))}" target="_blank" rel="noopener">GitHub 原文</a></div></article>`).join('\n');
+const gate = registry.gate || {};
+const gateRows = [['清单', gate.manifest], ['校验', gate.validator], ['钉死', gate.pin], ['许可', gate.license], ['插件', gate.plugin]]
+  .filter(([, v]) => v).map(([k, v]) => `<div><b>${k}</b><span>${esc(String(v).replace(/^[^：]{1,6}：/, ''))}</span></div>`).join('\n');
+
+// ---------------------------------------------------------------- partials
+const PAGES = { home: '/', market: '/market/', agents: '/agents/' };
+const head = (title, desc, canon) => `<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(desc)}">
+<link rel="canonical" href="${SITE}${canon}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">
+<meta property="og:url" content="${SITE}${canon}">
+<link rel="stylesheet" href="/ag/ag.css?v=${commit.slice(0, 7)}">`;
+const header = active => `<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26">DeepSeek Harness 一键满配</a>
+    <nav class="nav" aria-label="页面">
+      <a href="/"${active === 'home' ? ' aria-current="page"' : ''}>首页</a>
+      <a href="/market/"${active === 'market' ? ' aria-current="page"' : ''}>插件市场</a>
+      <a href="/agents/"${active === 'agents' ? ' aria-current="page"' : ''}>Agent 接入</a>
+      <a href="/#faq">常见问题</a>
+    </nav>
+    <div class="acts">
+      <a class="pill" href="${OLD}/" target="_blank" rel="noopener">工具包说明 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="pill dark" href="/#download">下载</a>
+    </div>
+  </div>
+</header>`;
+const footer = `<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <p class="big">下载，贴一句，<br>就装好了。</p>
+      <div><h3>本站</h3><ul>
+        <li><a href="/">首页</a></li>
+        <li><a href="/market/">插件市场</a></li>
+        <li><a href="/agents/">Agent 接入</a></li>
+      </ul></div>
+      <div><h3>工具包</h3><ul>
+        <li><a href="${OLD}/" target="_blank" rel="noopener">说明 dsh.ilang.guide</a></li>
+        <li><a href="https://github.com/adsorgcn/DeepSeekHarness" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://gitee.com/monetize/DeepSeekHarness" target="_blank" rel="noopener">国内镜像</a></li>
+      </ul></div>
+      <div><h3>更多</h3><ul>
+        <li><a href="https://www.deepseek.com/harness/" target="_blank" rel="noopener">DeepSeek Harness 官方页</a></li>
+        <li><a href="https://ilang.ai/" target="_blank" rel="noopener">iLang</a></li>
+        <li><a href="https://doi.org/10.5281/zenodo.23998664" target="_blank" rel="noopener">DOI 10.5281/zenodo.23998664</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <p>DeepSeek Harness 由 DeepSeek 官方发布，下载按钮指向其官方地址。<span class="nb">iLang DSH 工具包</span>是开源的第三方工具包（MIT），由 <span class="nb">iLang Inc.</span> 维护；同一份内容也在 <a href="${OLD}/" target="_blank" rel="noopener">dsh.ilang.guide</a>。</p>
+      <span>© 2026 iLang Inc. · 构建 <code>${commit.slice(0, 7)}</code></span>
+    </div>
+  </div>
+</footer>
+<script src="/ag/ag.js?v=${commit.slice(0, 7)}" defer></script>`;
+const sprite = fs.readFileSync(path.join(HERE, 'templates', 'sprite.svg'), 'utf8');
+
+function render(name, active) {
+  let t = fs.readFileSync(path.join(HERE, 'templates', name), 'utf8');
+  const meta = JSON.parse((t.match(/<!--meta(\{.*?\})-->/s) || [])[1] || '{}');
+  t = t.replace(/<!--meta\{.*?\}-->\n?/s, '');
+  const vals = {
+    HEAD: head(meta.title, meta.description, PAGES[active]), SPRITE: sprite, HEADER: header(active), FOOTER: footer,
+    INSTALL_SENTENCE: esc(sentence), MCP_URL: esc(mcpUrl), DL_WIN, DL_MAC, OLD, COMMANDS: commands, TOOLS: tools, DOCS: docs, GATE: gateRows,
+    SKILLS: byKind('skill').map(tile).join('\n'), BOOKS: byKind('book').map(tile).join('\n'), PLUGINS: byKind('plugin').map(tile).join('\n'),
+    N_SKILLS: byKind('skill').length, N_BOOKS: byKind('book').length, N_PLUGINS: byKind('plugin').length, N_DOCS: DOCUMENTS.length, N_TOOLS: TOOLS.length,
+    INDEX_URL: `${OLD}/market/index.json`,
+  };
+  t = t.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => {
+    if (!(k in vals)) throw new Error(`${name}: unknown placeholder ${m}`);
+    return String(vals[k]);
+  });
+  return t;
+}
+
+// ---------------------------------------------------------------- build
+fs.rmSync(OUT, { recursive: true, force: true });
+fs.mkdirSync(OUT, { recursive: true });
+const types = {};
+const heads = {};
+const paths = new Set();
+for (const f of tracked('docs/')) paths.add('/' + f.slice('docs/'.length));
+for (const d of DOCUMENTS) paths.add('/' + d.path);
+for (const p of [...paths].sort()) {
+  if (HUMAN.has(p)) continue;
+  const { body, type, head } = await serve(p);
+  write(p, body);
+  types[p] = type;
+  heads[p] = head;
+}
+write('/index.html', render('index.html', 'home'));
+write('/market/index.html', render('market.html', 'market'));
+write('/agents/index.html', render('agents.html', 'agents'));
+for (const f of ['ag.css', 'ag.js']) write('/ag/' + f, fs.readFileSync(path.join(HERE, 'assets', f)));
+write('/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
+write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.values(PAGES).map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
+const record = { site: SITE, source: 'https://github.com/adsorgcn/DeepSeekHarness', commit, files: paths.size + 7, machine_files_from: 'server/worker.mjs createHandler over this checkout', install_sentence: sentence, types };
+write('/_build.json', JSON.stringify(record, null, 1) + '\n');
+if (SNIPPET) {
+  // One named matcher per distinct header set; deferred so these win over what file_server guesses from the extension.
+  const q = v => '"' + String(v).replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
+  const groups = new Map();
+  for (const [p, h] of Object.entries(heads)) { const k = JSON.stringify(KEPT.map(n => h[n] ?? null)); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(p); }
+  const lines = [`# generated by deepseekharness-market/build.mjs from ${commit}; do not edit`];
+  let i = 0;
+  for (const [k, ps] of groups) {
+    const vals = JSON.parse(k);
+    lines.push(`@m${i} path ${ps.map(q).join(' ')}`, `header @m${i} {`);
+    KEPT.forEach((n, j) => { if (vals[j] != null) lines.push(`\t${n} ${q(vals[j])}`); });
+    lines.push('\tdefer', '}');
+    i++;
+  }
+  const out = lines.join('\n') + '\n';
+  fs.mkdirSync(path.dirname(SNIPPET), { recursive: true });
+  fs.writeFileSync(SNIPPET, out);
+}
+const digest = createHash('sha256').update(fs.readFileSync(path.join(OUT, 'index.html'))).digest('hex').slice(0, 12);
+console.log(`built ${commit.slice(0, 7)} -> ${OUT}: ${Object.keys(types).length} machine files, 3 pages, home ${digest}`);
