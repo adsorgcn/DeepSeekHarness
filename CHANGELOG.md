@@ -1,5 +1,10 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.74** · 2026-12-04 · 新站换用自己的图标：墨色圆角方块里三根斜向上的满格彩条（Antigravity 的蓝、红、黄），不再用 iLang 的标
+
+- deepseekharness-market/assets/img 加 icon.svg、icon-32.png、icon-180.png（苹果主屏）与 favicon.ico；三页的标签页图标、顶栏与页首小标都换成它；工具包自己的 /favicon.svg 不动，仍与 dsh.ilang.guide 逐字节相同
+- 来源：2026-12-04 owner「icon你单独做一个不要用ilang的」
+
 **v1.1.73** · 2026-12-04 · 新站第二版：照搬 Antigravity 自己的配色，配图换成 gpt-image-2.6 出的同一套磨砂玻璃，排版、栏宽、手机菜单与动效一并重做
 
 - 配色、圆角、缓动全部取自 antigravity.google 自己 CSS 里的变量原值（白底、墨色 #121317、容器 #f8f9fc/#eff2f7、按钮黑/浅灰、粒子 #2c64ed #f84242 #ffcf03），不另加颜色；拉丁字形用 Google Sans Flex 与 Google Sans Code（SIL OFL 1.1，自托管拉丁子集，许可证随附）

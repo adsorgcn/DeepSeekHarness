@@ -146,7 +146,9 @@ const head = (title, desc, canon) => `<meta charset="utf-8">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${SITE}${canon}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/ag/img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/ag/img/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/ag/img/icon-180.png">
 <meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
@@ -160,7 +162,7 @@ const head = (title, desc, canon) => `<meta charset="utf-8">
 <link rel="stylesheet" href="/ag/ag.css?v=${commit.slice(0, 7)}">`;
 const header = active => `<header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/favicon.svg" alt="" width="26" height="26"><span>DeepSeek Harness<span class="suffix">&nbsp;一键满配</span></span></a>
+    <a class="brand" href="/"><img src="/ag/img/icon.svg" alt="" width="26" height="26"><span>DeepSeek Harness<span class="suffix">&nbsp;一键满配</span></span></a>
     <nav class="nav" id="site-nav" aria-label="页面">
       <a href="/"${active === 'home' ? ' aria-current="page"' : ''}>首页</a>
       <a href="/market/"${active === 'market' ? ' aria-current="page"' : ''}>插件市场</a>
@@ -273,6 +275,7 @@ write('/market/index.html', render('market.html', 'market'));
 write('/agents/index.html', render('agents.html', 'agents'));
 for (const f of ['ag.css', 'ag.js']) write('/ag/' + f, fs.readFileSync(path.join(HERE, 'assets', f)));
 for (const d of ['img', 'fonts']) for (const f of fs.readdirSync(path.join(HERE, 'assets', d))) write(`/ag/${d}/${f}`, fs.readFileSync(path.join(HERE, 'assets', d, f)));
+write('/favicon.ico', fs.readFileSync(path.join(HERE, 'assets', 'img', 'favicon.ico')));  // the site's own icon; /favicon.svg stays the toolkit's, byte for byte
 write('/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.values(PAGES).map(p => `  <url><loc>${SITE}${p}</loc></url>`).join('\n')}\n</urlset>\n`);
 const record = { site: SITE, source: 'https://github.com/adsorgcn/DeepSeekHarness', commit, files: paths.size + 7, machine_files_from: 'server/worker.mjs createHandler over this checkout', install_sentence: sentence, types };
