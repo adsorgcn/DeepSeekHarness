@@ -55,7 +55,7 @@ export const documentMimeType = path => path.endsWith('.json') ? 'application/js
 export function overview() {
   return {
     name: 'iLang DSH 工具包',
-    description: '面向 DeepSeek Harness 用户的开源工具包：本地记忆、安装指引、技能与工程书，涵盖自媒体出海、变工程书、出片、云端分身、一稿多发、爆文公式和 SEM 与付费投流。远程服务只读取这些公开资料。',
+    description: '面向 DeepSeek Harness 用户的开源工具包：本地记忆、安装指引、技能与工程书，涵盖自媒体出海、万物皆可结果（变工程书）、出片、云端分身、一稿多发、爆文公式和 SEM 与付费投流。远程服务只读取这些公开资料。',
     website: `${SITE_URL}/`, repository: REPOSITORY, guide: 'https://ilang.cn/guide/dsh/',
     market: `${SITE_URL}/market/`, mcp: `${SITE_URL}/mcp`,
     capabilities: ['公开文档读取与检索', '按系统读取安装说明', '查询技能、工程书和插件目录'],

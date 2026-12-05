@@ -1823,4 +1823,3 @@ https://github.com/adsorgcn/DeepSeekHarness/blob/04a165f048ddcdb770b061179353f67
 ::FALLBACK{仓库不是私有⇒停下 请用户改成私有再来|用户没有 GitHub⇒告诉他去注册 手机码用他自己的 不替他注册|白名单加了测试草稿还推不出去⇒走 @EGRESS 第二种|没有海外服务器⇒公众号推送留在电脑上的 DSH 其余照搬 告诉用户|账本的门用户不点⇒那扇门的事留在电脑上做 不绕|大文件推不上去⇒只推系列文档和链接 成片留在你这里 告诉用户在哪}
 ::PRIORITY{ BOUNDARY > 仓库私有 > 用户点头 > 两头同一个仓库 > 快 }
 ::ILANG::v5.0::ENGINEERING_BOOK
-
