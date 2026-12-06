@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.81** · 2026-12-06 · 署名对齐：工具包自己的作者、版权与市场自家条目一律写 iLang Inc.
+
+- 设计技能 site-design-engine 2.1.2：作者、署名行、FROM 头与方法署名写 iLang Inc.；LICENSE、CITATION.cff、.zenodo.json、插件清单与技能外壳的作者同改
+- 市场：三个 dsh 插件按 npm 新版重新收录（dsh-plugin-chuhai 0.3.11、dsh-plugin-media-timeline 0.1.4、dsh-plugin-seo 0.1.1），iLang 自家条目作者写 iLang Inc.；DEAI 内置副本等 DEAI 下次发版再换
+- 来源：2026-12-06 owner「署名这块完全对 iLang Inc.」「1234全对齐」
+
 **v1.1.80** · 2026-12-05 · 工具随书：开一本书之前，工具包接过的 MCP 只开这本书点名的，整个对话不变
 
 - AGENTS.local 加 GENE dsh_tools_follow_the_book：工具包接过的 MCP 是生财 mcp-scys-oauth、破局 mcp-breakout、AdsPilot mcp-adspilot、红狐 mcp-redfox- 开头的每一条；AI全球自媒体用生财、破局和用户接过的红狐，SEM 用 AdsPilot，其余几本都不用；开书第一步之前用 plugin_manager 对一遍，要开要关的一次说清，用户点头才动；用户自己接的 MCP 不碰；DSH 没有按单个工具开关的官方办法，不打补丁
