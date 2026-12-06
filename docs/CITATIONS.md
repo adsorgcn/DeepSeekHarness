@@ -6,7 +6,7 @@
 
 | 工作 | 作者（锚文本） | DOI / 标识 |
 |---|---|---|
-| iLang Protocol Specification 5.0（v3/v4/v5 全层：88 动词、f_v5、11 维向量、M1–M8） | [Long Quan Zhu](https://orcid.org/0009-0004-4540-8082)（静水流深） | [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)（规范）· [10.5281/zenodo.23990334](https://doi.org/10.5281/zenodo.23990334)（5.0.5） |
+| iLang Protocol Specification 5.0（v3/v4/v5 全层：88 动词、f_v5、11 维向量、M1–M8） | iLang Inc. | [10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)（规范）· [10.5281/zenodo.23990334](https://doi.org/10.5281/zenodo.23990334)（5.0.5） |
 | The Missing Definition of Right（iLang 判断层预印本） | [Long Quan Zhu](https://orcid.org/0009-0004-4540-8082) | [10.5281/zenodo.22882690](https://doi.org/10.5281/zenodo.22882690) |
 | Mem-Forever（记忆层：交接单、一文件一记忆、OKF、账本） | [Long Quan Zhu](https://orcid.org/0009-0004-4540-8082) | [10.5281/zenodo.22865160](https://doi.org/10.5281/zenodo.22865160)（概念 DOI；3.1.0 版本 DOI [10.5281/zenodo.24050072](https://doi.org/10.5281/zenodo.24050072)） |
 | METHOD-TO-BOOK-MOTHER v2.10（工程书母版，随仓库 gzip 分发，SHA256 见 .github/bot/MOTHER.source.txt；技能 .dsh/skills/source-book/ 读的是同一份） | iLang（作者同上） | [ilang.ai 源文件](https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.md)（无 DOI） |

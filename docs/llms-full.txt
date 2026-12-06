@@ -88,7 +88,7 @@ iLang 开发、面向 DeepSeek Harness 用户的开源工具包，提供本地�
 
 本仓库站在公开学术工作之上，每一层都带 DOI / arXiv 锚点，作者有 ORCID 的挂 ORCID：
 
-- iLang（[Long Quan Zhu](https://orcid.org/0009-0004-4540-8082)）：[DOI 10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)
+- iLang（iLang Inc.）：[DOI 10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)
 - Mem-Forever（同作者）：[DOI 10.5281/zenodo.22865160](https://doi.org/10.5281/zenodo.22865160)
 - DeepSeek-V4（DeepSeek-AI，arXiv 提交人 Wenfeng Liang）：[DOI 10.48550/arXiv.2606.19348](https://doi.org/10.48550/arXiv.2606.19348)
 
@@ -470,7 +470,7 @@ url: https://ilang.ai/source-book/METHOD-TO-BOOK-MOTHER-v2.10-2026-11-28.ilang.m
 fetched_at: 2026-11-29 (America/New_York)
 file: MOTHER-v2.10.ilang.md.gz
 sha256_of_uncompressed_content: D66F4A1A1806DFFA2C1D819A756432FA29808B93F46C669E0AE2FA4D57F5C344
-note: verbatim copy of the official iLang engineering-book mother template v2.10 (MIT, author Long Quan Zhu / iLang), gzip-compressed so the repo secret scanner does not flag its example Bearer wording. The bot decompresses at read time; the sha above is of the uncompressed text and must match after any re-fetch. Source link above.
+note: verbatim copy of the official iLang engineering-book mother template v2.10 (MIT, author iLang Inc.), gzip-compressed so the repo secret scanner does not flag its example Bearer wording. The bot decompresses at read time; the sha above is of the uncompressed text and must match after any re-fetch. Source link above.
 
 
 ---

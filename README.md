@@ -73,7 +73,7 @@ iLang 开发、面向 DeepSeek Harness 用户的开源工具包，提供本地�
 
 本仓库站在公开学术工作之上，每一层都带 DOI / arXiv 锚点，作者有 ORCID 的挂 ORCID：
 
-- iLang（[Long Quan Zhu](https://orcid.org/0009-0004-4540-8082)）：[DOI 10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)
+- iLang（iLang Inc.）：[DOI 10.5281/zenodo.21821452](https://doi.org/10.5281/zenodo.21821452)
 - Mem-Forever（同作者）：[DOI 10.5281/zenodo.22865160](https://doi.org/10.5281/zenodo.22865160)
 - DeepSeek-V4（DeepSeek-AI，arXiv 提交人 Wenfeng Liang）：[DOI 10.48550/arXiv.2606.19348](https://doi.org/10.48550/arXiv.2606.19348)
 

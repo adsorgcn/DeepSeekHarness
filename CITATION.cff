@@ -12,10 +12,8 @@ abstract: >-
   tools, and every change ships as a versioned release.
 type: software
 authors:
-  - given-names: "Long Quan"
-    family-names: "Zhu"
-    orcid: "https://orcid.org/0009-0004-4540-8082"
-    affiliation: "iLang Inc."
+  - name: "iLang Inc."
+    website: "https://ilang.ai"
 repository-code: "https://github.com/adsorgcn/DeepSeekHarness"
 url: "https://github.com/adsorgcn/DeepSeekHarness"
 license: MIT
@@ -38,16 +36,12 @@ references:
   - type: article
     title: "iLang Protocol Specification 5.0"
     authors:
-      - given-names: "Long Quan"
-        family-names: "Zhu"
-        orcid: "https://orcid.org/0009-0004-4540-8082"
+      - name: "iLang Inc."
     doi: "10.5281/zenodo.21821452"
   - type: software
     title: "Mem-Forever: a Git-native persistent memory layer for AI agents"
     authors:
-      - given-names: "Long Quan"
-        family-names: "Zhu"
-        orcid: "https://orcid.org/0009-0004-4540-8082"
+      - name: "iLang Inc."
     doi: "10.5281/zenodo.22865160"
   - type: article
     title: "DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence"
@@ -84,7 +78,5 @@ references:
   - type: software
     title: "DeAI: make AI drafts sound like you, and write in your own voice from an evidence-based author profile"
     authors:
-      - given-names: "Long Quan"
-        family-names: "Zhu"
-        orcid: "https://orcid.org/0009-0004-4540-8082"
+      - name: "iLang Inc."
     doi: "10.5281/zenodo.24028757"

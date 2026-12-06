@@ -3,7 +3,7 @@ name: source-book
 version: 3.0
 description: "万物皆可结果：书、文章、视频、截图、链接都行，说一句「变工程书」，变成 AI 照着就能做完的工程书 | Anything in, results out: a book, an article, a video, a screenshot or a link becomes an iLang engineering book an agent carries out end to end"
 whenToUse: "用户说「变工程书」「出工程书」「把这本书 / 这个视频 / 这个链接 / 这份文件变成工程书」，或交来书、文章、视频、截图、链接、文件，要 AI 以后照着做时加载；用户说「照这本书做」并指着 books/ 下的一本书时也加载。"
-author: ilang-ai
+author: iLang Inc.
 license: MIT
 homepage: https://ilang.ai/source-book/
 metadata:
