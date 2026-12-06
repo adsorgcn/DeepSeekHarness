@@ -1,9 +1,9 @@
 ---
 name: site-design-engine
-description: "把仓库门面/落地页/网页做到获奖级：62 条地板规则（保证不丑，任何命中即返工）+ F_CRAFT/F_AWARD 工艺地板 + 24 个命令 + 高斯定位用户 + 傅里叶滤镜定风格 + 新上下文评审 + 收敛验收。规则归别人做底线，美归你。来源：爱出海（@ai_chuhai）工程书 v2.1，地板规则派生自 Paul Bakaus 的 impeccable（Apache 2.0）。"
+description: "把仓库门面/落地页/网页做到获奖级：62 条地板规则（保证不丑，任何命中即返工）+ F_CRAFT/F_AWARD 工艺地板 + 24 个命令 + 高斯定位用户 + 傅里叶滤镜定风格 + 新上下文评审 + 收敛验收。规则归别人做底线，美归你。来源：iLang Inc. 工程书 v2.1，地板规则派生自 Paul Bakaus 的 impeccable（Apache 2.0）。"
 whenToUse: "装修 GitHub 仓库 README/门面、做落地页或任何面向用户的网页时加载；要求'获奖是底线'的质量时加载。"
-version: 2.1.1
-author: ai_chuhai
+version: 2.1.2
+author: iLang Inc.
 license: MIT
 ---
 
@@ -11,7 +11,7 @@ license: MIT
 
 > 守规则的结果就是平均值。规则只保证「不丑」——那是底线；美是冲击力，由看的人决定——那是上限。
 > 分工：**规则归别人做底线，美归你。**
-> 格式：iLang IML v5.0。署名：算法 @ai_chuhai；地板规则源自 Paul Bakaus 的 impeccable（Apache 2.0，commit 7510e23）。
+> 格式：iLang IML v5.0。署名：算法 iLang Inc.；地板规则源自 Paul Bakaus 的 impeccable（Apache 2.0，commit 7510e23）。
 
 ## 机制（人话版）
 
@@ -26,10 +26,10 @@ license: MIT
 ```text
 ::ILANG::v5.0
 [TYPE:prompt][ID:SITE-DESIGN-ENGINE][VERSION:2.1][DATE:2026-10-29][LANG:en]
-[FROM:@ai_chuhai][TO:@AGENT][STATUS:active]
+[FROM:iLang Inc.][TO:@AGENT][STATUS:active]
 
 ::MODULE::ATTRIBUTION{
-  [METHOD] Max (@ilanginc, https://x.com/ilanginc): beauty is impact defined by user need; one Gaussian locates the user on a single skill axis and, through its Fourier transform, low-passes the page spectrum; floor by exact predicates, ceiling by spectral residual, accept on convergence
+  [METHOD] iLang Inc. (https://x.com/ilanginc): beauty is impact defined by user need; one Gaussian locates the user on a single skill axis and, through its Fourier transform, low-passes the page spectrum; floor by exact predicates, ceiling by spectral residual, accept on convergence
   [DERIVED] floor rules, thresholds and commands derived from impeccable by Paul Bakaus (github.com/pbakaus/impeccable, commit 7510e23), Apache License 2.0, modified: CLI, detector binary, install and live server removed, every check rewritten for the agent to judge directly; impeccable NOTICE: includes material distilled from ehmo/platform-design-skills (MIT)
   [FORMAT] iLang IML v5.0, MIT License, iLang Inc.
 }
