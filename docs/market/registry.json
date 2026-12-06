@@ -27,7 +27,7 @@
         "en": "Close the window, the progress stays."
       },
       "version": "3.3.0",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/skills/mem-forever/MARKET.md",
       "procedure": ".dsh/skills/mem-forever/SKILL.md",
@@ -42,7 +42,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "get": "kit"
     },
@@ -57,20 +57,20 @@
         "zh": "把门面做到获奖级",
         "en": "Make the storefront award-worthy."
       },
-      "version": "2.1.1",
-      "author": "ai_chuhai",
+      "version": "2.1.2",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/skills/site-design-engine/SKILL.md",
       "procedure": ".dsh/skills/site-design-engine/SKILL.md",
       "upstream": null,
-      "sha256_lf": "46187847db23cfdfcc45d08a20ca96fd160d7ef898a40008e5462152ed0aedbc",
+      "sha256_lf": "3bb5c76f502426c3956a1f8bbb588006ff02467b2da87a4944d3617f0b5982a8",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
         "errors": 0,
         "warnings": 0,
         "fences_linted": 4,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "get": "kit"
     },
@@ -86,7 +86,7 @@
         "en": "Drop the AI tone, write like yourself."
       },
       "version": "1.6.1",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/skills/deai/SKILL.md",
       "procedure": ".dsh/skills/deai/SKILL.md",
@@ -95,14 +95,14 @@
         "tag": "v1.6.1",
         "doi": "10.5281/zenodo.24028757"
       },
-      "sha256_lf": "55405b0ca2aa1a067565f426a8c0142fbe02a69bfde1223fe85917f2e115bd85",
+      "sha256_lf": "37118774e9d407f5202671888135aab55fbcfeac2fa0a3787a2448cfe8f7e82b",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "get": "kit"
     },
@@ -118,7 +118,7 @@
         "en": "Hand over a book, an article, a video, a screenshot or a link and get an engineering book an agent carries out end to end."
       },
       "version": "3.0",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/skills/source-book/SKILL.md",
       "procedure": ".dsh/skills/source-book/SKILL.md",
@@ -127,14 +127,14 @@
         "tag": "v5.0.14",
         "doi": "10.5281/zenodo.21821452"
       },
-      "sha256_lf": "8857580b45a3fa07a565d1b2473426637b522e5f0c035deaee044b9c4af7ac43",
+      "sha256_lf": "4afce0f09c7a13c5d9b3307e6c0d0c2c7f8e93cf33123db4e4e24d5b511c2540",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "get": "kit"
     },
@@ -150,7 +150,7 @@
         "en": "Say one sentence: it installs the writing expert, connects the content source, builds your library, writes with your own voice and takes the first article to your WeChat Official Account"
       },
       "version": "0.2.11",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/books/ai-global-media/BOOK.md",
       "procedure": ".dsh/books/ai-global-media/BOOK.md",
@@ -162,7 +162,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "say": "AI全球自媒体",
       "get": "kit",
@@ -181,7 +181,7 @@
         "en": "Say one phrase: a sentence or a picture goes to your Grok Bot, which makes the images and the video, every file carrying its request and its judgment"
       },
       "version": "1.6",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/books/chupian/BOOK.md",
       "procedure": ".dsh/books/chupian/BOOK.md",
@@ -193,7 +193,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "say": "出片",
       "get": "kit",
@@ -212,7 +212,7 @@
         "en": "Say one phrase: the workspace goes to a private repository and your Grok Bot clones it; away from the desk you say 出文, 出片 or 发到 YouTube from your phone, and both sides write the same repository; tick once and it writes on schedule and watches your WeChat account feedback by itself"
       },
       "version": "1.3",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/books/fenshen/BOOK.md",
       "procedure": ".dsh/books/fenshen/BOOK.md",
@@ -224,7 +224,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "say": "云端分身",
       "get": "kit",
@@ -243,7 +243,7 @@
         "en": "Say one phrase: one article is adapted per platform card, you approve, it is queued, and the hands post on time: a WeChat draft you publish yourself, X through the official API, YouTube private first; failures are logged verbatim"
       },
       "version": "1.0",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/books/yigaoduofa/BOOK.md",
       "procedure": ".dsh/books/yigaoduofa/BOOK.md",
@@ -255,7 +255,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "say": "一稿多发",
       "get": "kit",
@@ -274,7 +274,7 @@
         "en": "Hand it a finished WeChat article before you publish and it checks the rhythm. It works in any niche: first pull that niche's viral articles to find the benchmark pieces, measure the structure and rhythm they share, and that becomes the yardstick: which elements a title carries, how long the body runs, how often a figure or a question appears, how short a paragraph stays, which stock phrases are banned, with compliance above every formula. It judges your draft against it line by line, fixes whatever fails until it passes, and hands you the checklist with the revised draft. To use it, say 爆文公式 and paste the draft; articles written through the main book get the check automatically. It invents no experiences or figures and never publishes for you."
       },
       "version": "1.0",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/books/baowen/BOOK.md",
       "procedure": ".dsh/books/baowen/BOOK.md",
@@ -286,7 +286,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "say": "爆文公式",
       "get": "kit",
@@ -305,7 +305,7 @@
         "en": "Say one phrase with your URL: it audits the site on six dimensions against the current Google Search Central pages only, writes a one-page report where every finding carries its evidence and the official page, and edits a workspace file only after you approve that line; you deploy. No bulk pages, no link building, no scraping of Google results, no ranking promises"
       },
       "version": "1.0",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/books/seo/BOOK.md",
       "procedure": ".dsh/books/seo/BOOK.md",
@@ -317,7 +317,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "say": "SEO 体检",
       "get": "kit",
@@ -336,7 +336,7 @@
         "en": "Say one phrase with your sentence: it renders a vertical clip of a dozen seconds on your own machine, voice, cards and captions cut on the spoken words, every file carrying its request and its judgment and the series passing the gate; your verdict enters the record as typed, the next version is proposed from your words and rendered only when you nod; no key, no bot, nothing published"
       },
       "version": "1.2",
-      "author": "ilang-ai",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/books/benji-chupian/BOOK.md",
       "procedure": ".dsh/books/benji-chupian/BOOK.md",
@@ -348,7 +348,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "say": "本机出片",
       "get": "kit",
@@ -367,7 +367,7 @@
         "en": "Say SEM or Paid Traffic: from self-check, credential vault, Cloudflare landing hub, Offer Rule #1 and Google Ads launch to an unattended daily loop and 7-day calibration on your own accounts."
       },
       "version": "2.2.0",
-      "author": "adsorgcn",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/books/adspilot-sem/BOOK.md",
       "procedure": ".dsh/books/adspilot-sem/BOOK.md",
@@ -384,7 +384,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-05"
+        "at": "2026-12-06"
       },
       "say": "SEM",
       "get": "kit",
@@ -402,22 +402,22 @@
         "zh": "说一句「自媒体出海」，DSH 从装好工具包一直带到海外平台：写作人格、内容源、知识库、出文章、公众号走通，再到海外服务器、你的设备、注册 X、开蓝 V、装 Grok Bot 并把第一本书交给它，再给它配手脚（邮箱、Gmail、InstaBox 免费云主机、Muse、Railway、家宽 IP、YouTube 频道）。",
         "en": "Say one phrase and DeepSeek Harness walks you from an installed toolkit to overseas platforms: writing persona, sources, library, articles, first post, then a server abroad, your devices, an X account, Premium, and Grok Bot with its first book and its hands (a mailbox, Gmail, an InstaBox machine, Muse, Railway, a home IP, a YouTube channel)."
       },
-      "version": "0.3.10",
-      "author": "ilang",
+      "version": "0.3.11",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/zimeiti-chuhai.md",
       "procedure": "skills/zimeiti-chuhai.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-chuhai",
-        "commit": "dccef262b6fa3a03213a0a5e0709e4d0592cb7e1",
-        "tag": "v0.3.10"
+        "commit": "1976e78f8d6f153c696628eb93febc8b4ad28bb7",
+        "tag": "v0.3.11"
       },
       "npm": {
         "name": "dsh-plugin-chuhai",
-        "version": "0.3.10",
-        "integrity": "sha512-j5BksgpHOSXukPfHXwO71iDOMK1o3GVSV7CNLf1QxviWbV+u6aeiMW5brGlJnD4KpUKbkFU9NZs8dhIaeQVmng==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-chuhai/-/dsh-plugin-chuhai-0.3.10.tgz",
-        "publishedAt": "2026-12-05T05:03:48.194Z"
+        "version": "0.3.11",
+        "integrity": "sha512-p5oWDjCXh9MAfhdOa7y4bEfGl+NoxHPh1esnFft0cHKjPkkVx8TfAwTzWgwifgSB4hsJej8My38bBbVXXgPjDQ==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-chuhai/-/dsh-plugin-chuhai-0.3.11.tgz",
+        "publishedAt": "2026-12-06T14:26:45.821Z"
       },
       "validated": {
         "tool": "npm test",
@@ -442,7 +442,7 @@
         "en": "Say SEM or Paid Traffic: DSH gains the sem skill and the adspilot_book reader, and walks you from self-check, credential vault, Cloudflare landing hub, Offer Rule #1 and Google Ads launch to an unattended daily loop and 7-day calibration; it drives your local AdsPilot clone through its 39 MCP/CLI interfaces, on your own accounts and machine, dry-run by default."
       },
       "version": "2.2.0",
-      "author": "adsorgcn",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/sem.md",
       "procedure": "skills/sem.md",
@@ -480,22 +480,22 @@
         "zh": "说一句「SEO 体检」并给网址，DSH 装上这本书和它的技能：按 Google Search Central 当天的官方页逐条判六个维度，一页报告每条带证据和官方页地址，改法你点头一条它改一条，只改工作区里的站文件，部署是你做；不批量产页、不做外链、不抓 Google 结果页、不承诺排名。",
         "en": "Say one phrase with your URL and DeepSeek Harness gains the SEO checkup book and skill: six dimensions judged against the current Google Search Central pages only, a one-page report where every finding carries its evidence and the official page, edits to workspace site files only after you approve each line; you deploy. No bulk pages, no link building, no scraping of Google results, no ranking promises."
       },
-      "version": "0.1.0",
-      "author": "adsorgcn",
+      "version": "0.1.1",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/seo-tijian/SKILL.md",
       "procedure": "books/BOOK.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-seo",
-        "commit": "80c412413f7133f959bc78d9e5e357a25804cc1e",
-        "tag": "v0.1.0"
+        "commit": "28b5116e5b97a9ceaaac1b5484beb2a30e16f2b7",
+        "tag": "v0.1.1"
       },
       "npm": {
         "name": "dsh-plugin-seo",
-        "version": "0.1.0",
-        "integrity": "sha512-+CftBZvJUitYFp0BHkKy19VoSBtNuAgIvN5xq69ky1lVb/WfF7pVTFB+aoBbt1G7o0/PQwL6oqnB8r70laY+kw==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-seo/-/dsh-plugin-seo-0.1.0.tgz",
-        "publishedAt": "2026-11-25T11:10:10.106Z"
+        "version": "0.1.1",
+        "integrity": "sha512-ACBij+CBEHvXvAlb4rAGI2BwxqTqtwD1QMjHa4hzJ0OnpIRDhU/AImrLNPp1ysthCui+h7wN7qMVgzG3YoVpzg==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-seo/-/dsh-plugin-seo-0.1.1.tgz",
+        "publishedAt": "2026-12-06T14:26:07.771Z"
       },
       "validated": {
         "tool": "npm test",
@@ -519,22 +519,22 @@
         "zh": "说一句「本机出片」加你的一句话，DSH 装上这本书和它的技能：在你这台电脑上出一条十几秒的竖版短片，人声、字卡、字幕按说出来的词切，每个文件带着请求和判决，系列文档过门禁；你一句判词原样进记录，它按你的话提下一版，你点头才出；不要任何钥匙，不交给任何手，不发到任何平台。",
         "en": "Say one phrase with your sentence and DeepSeek Harness gains the local clip book and skill: a vertical clip of a dozen seconds rendered on your own machine, voice, cards and captions cut on the spoken words, every file carrying its request and its judgment and the series passing the gate; your verdict enters the record as typed, the next version is proposed from your words and rendered only when you nod; no key, no bot, nothing published."
       },
-      "version": "0.1.3",
-      "author": "adsorgcn",
+      "version": "0.1.4",
+      "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/benji-chupian/SKILL.md",
       "procedure": "skills/benji-chupian/SKILL.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-media-timeline",
-        "commit": "065bcb43c7ffa6bd958ae4391a66f6ed137ffcce",
-        "tag": "v0.1.3"
+        "commit": "79b48626c88c9b8f846d2be44a61f4fe9a4ee09f",
+        "tag": "v0.1.4"
       },
       "npm": {
         "name": "dsh-plugin-media-timeline",
-        "version": "0.1.3",
-        "integrity": "sha512-Fo2ng9Mh7BZJ+6omCGBIwxpsmKohTmk5MMKW4jKcgsArbgW22N55NPWB1hVGNuU2Q7wHE2cCUCebockZifTsgg==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-media-timeline/-/dsh-plugin-media-timeline-0.1.3.tgz",
-        "publishedAt": "2026-12-04T09:15:46.749Z"
+        "version": "0.1.4",
+        "integrity": "sha512-PPTThf3B6zrMIF4coNvDIye4XXFm+sMfoEDwlHOx42MF+m9/8YNWByVMb856yxTw9HHbai1bJC/vZyntYQsH0A==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-media-timeline/-/dsh-plugin-media-timeline-0.1.4.tgz",
+        "publishedAt": "2026-12-06T14:26:01.352Z"
       },
       "validated": {
         "tool": "npm test",

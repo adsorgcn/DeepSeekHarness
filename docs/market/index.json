@@ -47,7 +47,7 @@
         "en": "Say one phrase and DeepSeek Harness walks you from an installed toolkit to overseas platforms: writing persona, sources, library, articles, first post, then a server abroad, your devices, an X account, Premium, and Grok Bot with its first book.",
         "zh": "说一句「自媒体出海」，DSH 从装好工具包一直带到海外平台：写作人格、内容源、知识库、出文章、公众号走通，再到海外服务器、你的设备、注册 X、开蓝 V、装 Grok Bot 并把第一本书交给它。"
       },
-      "author": "ilang",
+      "author": "iLang Inc.",
       "homepage": "https://dsh.ilang.guide/",
       "repository": {
         "url": "https://github.com/adsorgcn/dsh-plugin-chuhai"
@@ -66,6 +66,17 @@
         ]
       },
       "versions": [
+        {
+          "version": "0.3.11",
+          "publishTimestamp": 1796567205,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+
         {
           "version": "0.3.10",
           "publishTimestamp": 1796447028,
@@ -248,7 +259,7 @@
         "en": "Say SEM or Paid Traffic and DeepSeek Harness walks you, on your own accounts and machine, from self-check and credential vault to a Cloudflare landing hub, Offer Rule #1, Google Ads launch, an unattended daily loop and 7-day calibration, driving your local AdsPilot clone through 39 MCP/CLI interfaces, dry-run by default.",
         "zh": "说一句「SEM」或「付费投流」，DSH 在你自己的账号和机器上，从环境自检、凭据账本到 Cloudflare 落地位、选品第一条、Google Ads 系列上线、无人值守日循环与 7 天校准，对接本机 AdsPilot 仓的 39 个 MCP/CLI 接口，默认 dry-run。"
       },
-      "author": "adsorgcn",
+      "author": "iLang Inc.",
       "homepage": "https://github.com/adsorgcn/AdsPilot",
       "repository": {
         "url": "https://github.com/adsorgcn/AdsPilot"
@@ -289,7 +300,7 @@
         "en": "Say one phrase with your URL: six dimensions judged against Google Search Central's own pages, a one-page report with evidence and the official page for every finding, edits only after you approve each line; you deploy.",
         "zh": "说一句「SEO 体检」并给网址，按 Google Search Central 官方页逐条判六个维度，一页报告每条带证据和官方页地址，你点头它才改，部署是你做。"
       },
-      "author": "adsorgcn",
+      "author": "iLang Inc.",
       "homepage": "https://dsh.ilang.guide/",
       "repository": {
         "url": "https://github.com/adsorgcn/dsh-plugin-seo"
@@ -307,6 +318,17 @@
         ]
       },
       "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1796567167,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+
         {
           "version": "0.1.0",
           "publishTimestamp": 1795605010,
@@ -329,7 +351,7 @@
         "en": "Say one phrase with your sentence: a vertical clip rendered on your own machine, cut on the spoken words, every file carrying its request and its judgment; your verdict as typed, the next version only when you nod.",
         "zh": "说一句「本机出片」加一句话，在你自己的电脑上出一条竖版短片，按说出来的词切，每个文件带请求与判决；你的判词原样进记录，下一版你点头才出。"
       },
-      "author": "adsorgcn",
+      "author": "iLang Inc.",
       "homepage": "https://dsh.ilang.guide/",
       "repository": {
         "url": "https://github.com/adsorgcn/dsh-plugin-media-timeline"
@@ -348,6 +370,17 @@
         ]
       },
       "versions": [
+        {
+          "version": "0.1.4",
+          "publishTimestamp": 1796567161,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
+
         {
           "version": "0.1.3",
           "publishTimestamp": 1796375746,
