@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.83** · 2026-12-08 · 货架上的官方插件 tplcopy 跟到 1.0.1（跨浏览器修复）
+
+- 官方插件 tplcopy 1.0.1：跨浏览器实测查出的几处修掉。lumen 的 Bodoni 大字光学尺寸固定为 22，各浏览器都保住细笔画；手机上价格对比表不再把页面撑宽；套餐卡在 320 宽的屏幕上放得下。cohort 手机上路线图下面的滑动提示不再压在章节标签上。manual 搜索框按一次 Esc 就关。随包的工程书 TEMPLATECOPY 1.0 和技能 `templatecopy` 没变，npm test 29 项全过
+- registry 条目的 npm integrity、发包提交 23aa041 与 tag v1.0.1 跟到 1.0.1，由 market_admit 核过；官方索引 index.json 在 versions 最前面加 1.0.1；市场页行区由 market_build 回写
+- 来源：2026-12-08 owner 对「跨浏览器实测查出的几处问题修掉并发 tplcopy 1.0.1」说「处理完」
+
 **v1.1.82** · 2026-12-08 · 货架钉官方插件 tplcopy 1.0.0（建站）
 
 - 官方插件 tplcopy 1.0.0 上架：一个技能 `templatecopy`（口令「建站」）和一个取书工具 `templatecopy_book`，工程书 TEMPLATECOPY 1.0 随包带；六套原创 Astro 模板（AI 工具导航站、SaaS 官网、博客杂志、网课、产品文档、卖货独立站），主站 https://templatecopy.com/ ，在线演示在 https://<模板名>.templatecopy.com/ ；部署由用户自己在 Cloudflare 建令牌、设成环境变量，说设好了才发布到用户自己的账号；registry 条目含 npm integrity、发包提交与 tag，官方索引 index.json 加 site-templates 分类与这个包；市场页行区由 market_build 回写；AGENTS.local 加「建站」口令说明

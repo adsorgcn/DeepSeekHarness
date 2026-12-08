@@ -558,22 +558,22 @@
         "zh": "说一句「建站」，DSH 装上 Template Copy 的技能和工程书：按你那句话从六套原创 Astro 模板里挑一套，说清选哪套和为什么，附上在线演示，你点头才取；六套是 AI 工具导航站、SaaS 官网、博客杂志、网课、产品文档、卖货独立站；拷到你定的目录，照那套自带的工程书换成你的站名、定位和真内容，示例里虚构的人名、数字、评价上线前换掉或删掉，本机预览给你看；字体、脚本、图片不从第三方加载；你看过预览说上线，自己在 Cloudflare 建好令牌、设成环境变量后，由它发布到你自己的账号，令牌不经它的手。",
         "en": "Say 建站 and DeepSeek Harness gains the Template Copy skill and book: from your one line it picks one of six original Astro templates (AI tools directory, SaaS site, blog and magazine, online courses, product docs, storefront), tells you which and why with its live demo, and copies it into the folder you choose only when you nod; following that template's own book it swaps in your site name, positioning and real content, replaces or removes every fictional sample name, number and review before launch, and previews the site locally; fonts, scripts and images never load from third parties; after you have seen the preview, said go and set your own Cloudflare token as environment variables, it publishes to your own account, and the token never passes through it."
       },
-      "version": "1.0.0",
+      "version": "1.0.1",
       "author": "Eastsoft Inc.",
       "license": "MIT",
       "manifest": "skills/templatecopy/SKILL.md",
       "procedure": "books/BOOK.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/templatecopy",
-        "commit": "220bf62a4f58fff59b6f77ab1b0ec808cf523fbc",
-        "tag": "v1.0.0"
+        "commit": "23aa041d59bcb23824b0cb97e901fb08c66c97f5",
+        "tag": "v1.0.1"
       },
       "npm": {
         "name": "tplcopy",
-        "version": "1.0.0",
-        "integrity": "sha512-qYUHlvbqXp6mV9cWtZBuVgurF81ia+OjJBQ7v2tvHekUHu++VKPbah+rLxWApHxILbZXAycxanu1TIw1ve30vw==",
-        "tarball": "https://registry.npmjs.org/tplcopy/-/tplcopy-1.0.0.tgz",
-        "publishedAt": "2026-12-08T08:36:12.006Z"
+        "version": "1.0.1",
+        "integrity": "sha512-gvoJQ2p9bhNevw09i+USw1wnOS6EiFBRcudHMbffuJSeDdiUEaQ/0W6ANw4+PGT7OIt6LPN7wpVjrE/TT/tmmQ==",
+        "tarball": "https://registry.npmjs.org/tplcopy/-/tplcopy-1.0.1.tgz",
+        "publishedAt": "2026-12-08T11:24:45.844Z"
       },
       "validated": {
         "tool": "npm test",
