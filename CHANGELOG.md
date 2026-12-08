@@ -5,7 +5,8 @@
 - 官方插件 tplcopy 1.0.0 上架：一个技能 `templatecopy`（口令「建站」）和一个取书工具 `templatecopy_book`，工程书 TEMPLATECOPY 1.0 随包带；六套原创 Astro 模板（AI 工具导航站、SaaS 官网、博客杂志、网课、产品文档、卖货独立站），主站 https://templatecopy.com/ ，在线演示在 https://<模板名>.templatecopy.com/ ；部署由用户自己在 Cloudflare 建令牌、设成环境变量，说设好了才发布到用户自己的账号；registry 条目含 npm integrity、发包提交与 tag，官方索引 index.json 加 site-templates 分类与这个包；市场页行区由 market_build 回写；AGENTS.local 加「建站」口令说明
 - 落地页：官方插件五个，清单加 tplcopy
 - 落地页和 README：dsh.ilang.guide 首页顶部公告换成「建站」，指向市场上的 tplcopy 条目；平台一节在「本机出片」下面加一张「建站」卡（六套模板小卡、选哪套和为什么、在线演示、点头才取到发到你账号四步，减少动效时雷达不转），MCP 一节可问的词加「建站」；deepseekharness.market 首页公告同换，指向 /market/#tplcopy；根目录 README 市场一节补一段：官方插件从 npm 装，第五个 tplcopy 说一句「建站」；docs 下八种语言的 README 各补一段 Template Copy 与口令「建站」；都附 https://templatecopy.com/
-- 来源：2026-12-08 owner 对「tplcopy 包发出去后在 DSH 市场登记「建站」口令，www 跳主站」说「都过」；落地页和 README 这一条是 owner「你记得DSH官网 仓库readme 都更新下 全弄好后」
+- 落地页手机版和八种语言那一段复审：620px 以下「SEO 体检」「本机出片」两张卡的上边距从 0 改回 12px，和「建站」卡一致，三张卡不再贴在一起、圆角完整；「本机出片」示意图在手机上改排，三段字条竖着排在手机框旁边当分镜单、每段字横着读，不再一字一行，手机框不再被拉长，三条事实挪到下面占整宽；1440 与 768 宽不变（减少动效下逐像素比对无差异）；redesign.css 版本号到 20261208.2；docs 下八种语言 README 的 Template Copy 一段按各语言母语编辑的标准复审重写，对齐根目录 README 原意：补上官方插件不内置、六类模板、拷到你定的目录、字体脚本图片不从第三方加载、看过说上线后自己建令牌设成环境变量再说一声才发布，中文版补国内走镜像；修了西语该用虚拟式处用了陈述式、祈使句歧义，日语、韩语的引出格式
+- 来源：2026-12-08 owner 对「tplcopy 包发出去后在 DSH 市场登记「建站」口令，www 跳主站」说「都过」；落地页和 README 这一条是 owner「你记得DSH官网 仓库readme 都更新下 全弄好后」；手机版两张旧卡和八段译文复审这一条是 owner「处理完」
 
 **v1.1.81** · 2026-12-06 · 署名对齐：工具包自己的作者、版权与市场自家条目一律写 iLang Inc.
 

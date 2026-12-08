@@ -494,7 +494,7 @@ footer a:focus-visible {
   .checkup { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .checkup { grid-template-columns: 1fr; gap: 24px; margin-top: 0; padding: 26px 18px; border-radius: 18px; }
+  .checkup { grid-template-columns: 1fr; gap: 24px; padding: 26px 18px; border-radius: 18px; }
   .checkup .story-copy h3 { font-size: 29px; }
   .checkup-sheet { max-width: 100%; }
   .checkup-rows span { white-space: normal; }
@@ -605,10 +605,29 @@ footer a:focus-visible {
   .localclip { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
 }
 @media (max-width: 620px) {
-  .localclip { grid-template-columns: 1fr; gap: 24px; margin-top: 0; padding: 26px 18px; border-radius: 18px; }
+  .localclip { grid-template-columns: 1fr; gap: 24px; padding: 26px 18px; border-radius: 18px; }
   .localclip .story-copy h3 { font-size: 29px; }
-  .clip-sheet { max-width: 100%; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
-  .clip-facts span, .clip-bars small { white-space: normal; }
+  /* Phones: the three cuts stand beside the phone as a shot list, read top to bottom; the facts run full width below. */
+  .clip-sheet {
+    max-width: 100%;
+    grid-template-columns: clamp(104px, 35vw, 112px) minmax(0, 1fr);
+    grid-template-areas: "head head" "phone bars" "facts facts" "foot foot";
+    align-items: start;
+    gap: 0 14px;
+  }
+  .clip-track { display: contents; }
+  .clip-head { grid-area: head; flex-wrap: wrap; row-gap: 2px; margin-bottom: 14px; }
+  .clip-head span { white-space: nowrap; }
+  .clip-phone { grid-area: phone; }
+  .clip-bars { grid-area: bars; align-self: stretch; display: flex; flex-direction: column; gap: 5px; margin: 0; }
+  .clip-bars span { flex: 1.1 1 auto; align-content: start; gap: 3px; padding: 8px 10px; border-radius: 8px; }
+  .clip-bars .s2 { flex-grow: 2.6; }
+  .clip-bars .s3 { flex-grow: 1.5; }
+  .clip-bars b { font-size: 11px; }
+  .clip-bars small { font-size: 11px; line-height: 1.45; white-space: normal; text-wrap: balance; }
+  .clip-facts { grid-area: facts; margin-top: 12px; border-top: 1px solid #e6edf3; }
+  .clip-facts span { white-space: normal; text-wrap: balance; }
+  .clip-foot { grid-area: foot; }
 }
 
 /* The hero note wraps on narrow phones; keep its two lines even instead of leaving one word on the second. */
