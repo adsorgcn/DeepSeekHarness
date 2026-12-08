@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.82** · 2026-12-08 · 货架钉官方插件 tplcopy 1.0.0（建站）
+
+- 官方插件 tplcopy 1.0.0 上架：一个技能 `templatecopy`（口令「建站」）和一个取书工具 `templatecopy_book`，工程书 TEMPLATECOPY 1.0 随包带；六套原创 Astro 模板（AI 工具导航站、SaaS 官网、博客杂志、网课、产品文档、卖货独立站），主站 https://templatecopy.com/ ，在线演示在 https://<模板名>.templatecopy.com/ ；部署由用户自己在 Cloudflare 建令牌、设成环境变量，说设好了才发布到用户自己的账号；registry 条目含 npm integrity、发包提交与 tag，官方索引 index.json 加 site-templates 分类与这个包；市场页行区由 market_build 回写；AGENTS.local 加「建站」口令说明
+- 落地页：官方插件五个，清单加 tplcopy
+- 来源：2026-12-08 owner 对「tplcopy 包发出去后在 DSH 市场登记「建站」口令，www 跳主站」说「都过」
+
 **v1.1.81** · 2026-12-06 · 署名对齐：工具包自己的作者、版权与市场自家条目一律写 iLang Inc.
 
 - 设计技能 site-design-engine 2.1.2：作者、署名行、FROM 头与方法署名写 iLang Inc.；LICENSE、CITATION.cff、.zenodo.json、插件清单与技能外壳的作者同改
