@@ -25,6 +25,8 @@ Donde las ventanas de contexto olvidan, **Mem-Forever perdura**.
 | **Automático** | La IA construye tu perfil desde la conversación. Sin formularios. |
 | **Privado** | Tu repositorio, tus datos. Sin servidor, sin cuenta, sin telemetría. |
 
+**Crear un sitio web.** Este repositorio es también el kit iLang DSH para DeepSeek Harness. Su quinto plugin oficial es Template Copy (paquete npm `tplcopy`): se instala desde npm y solo cuando tú das el visto bueno. Di «建站» (en chino, «crear un sitio») y cuéntale qué sitio quieres. Elige una de seis plantillas Astro originales, te dice cuál y por qué, y te enseña la demo en vivo; no la descarga hasta que digas que sí. Después pone el nombre de tu sitio y tu contenido real, y te muestra una vista previa en tu ordenador. Lo publica en tu propia cuenta de Cloudflare cuando tú mismo hayas creado allí el token; el token nunca pasa por sus manos. Plantillas y demos: https://templatecopy.com/
+
 ---
 
 ## Configuración (segundos)

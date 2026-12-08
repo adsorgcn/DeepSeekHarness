@@ -25,6 +25,8 @@ Wo Kontextfenster vergessen, **besteht Mem-Forever**.
 | **Automatisch** | KI erstellt dein Profil aus dem Gespräch. Keine Formulare. |
 | **Privat** | Dein Repository, deine Daten. Kein Server, kein Konto, keine Telemetrie. |
 
+**Websites bauen.** Dieses Repository ist zugleich das iLang DSH Toolkit für DeepSeek Harness. Sein fünftes offizielles Plugin heißt Template Copy (npm-Paket `tplcopy`); es kommt von npm und wird erst installiert, wenn du zustimmst. Sag „建站“ (Chinesisch für „Website bauen“) und beschreib, was für eine Seite du brauchst. Das Plugin wählt eine von sechs selbst entworfenen Astro-Vorlagen aus, sagt dir, welche und warum, und zeigt dir die Live-Demo; geholt wird sie erst nach deinem Okay. Dann setzt es deinen Seitennamen und deine echten Inhalte ein und zeigt dir eine Vorschau auf deinem Rechner. Online geht die Seite in deinem eigenen Cloudflare-Konto, sobald du dort selbst ein Token angelegt hast – das Token geht nie durch seine Hände. Vorlagen und Demos: https://templatecopy.com/
+
 ---
 
 ## Einrichtung (Sekunden)
