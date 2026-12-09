@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""DSH-FIX-A1-A9 的 RUBRIC 检查器：R1-R9、R11、R12 与 R13（R6 已撤回，R10 由 @SUN 人工走）。
+"""DSH-FIX-A1-A9 的 RUBRIC 检查器：R1-R9、R11、R12、R13 与 R14（R6 已撤回，R10 由 @SUN 人工走）。
 
 用法: python -X utf8 tools/check_rubrics.py
 每项打印「R<n> PASS/FAIL + 命令输出原文」。
@@ -208,6 +208,33 @@ benji_agents_ok = "T:the_trigger_phrase_of_.dsh/books/benji-chupian/BOOK.md_is_w
 ok13 = benji_book_ok and benji_registry_ok and benji_agents_ok
 results["R13"] = ok13
 print(f"[R13] {'PASS' if ok13 else 'FAIL'} (book={benji_book_ok}, registry={benji_registry_ok}, agents={benji_agents_ok})")
+print("-" * 60)
+
+# R14：论文链书钉在书、货架、入口三处，四条边界都在
+paper_book_path = ".dsh/books/paper-chain/BOOK.md"
+paper_book_ok = _os12.path.isfile(paper_book_path)
+if paper_book_ok:
+    paper_book_t = io.open(paper_book_path, encoding="utf-8").read()
+    paper_book_ok = paper_book_t.startswith("::ILANG::v5.0::ENGINEERING_BOOK") \
+        and paper_book_t.rstrip().endswith("::ILANG::v5.0::ENGINEERING_BOOK") \
+        and "[ID:DSH-PAPER-CHAIN]" in paper_book_t \
+        and all(s in paper_book_t for s in (
+            "never:output_a_probability_or_a_verdict_that_a_person_or_a_passage_is_AI-written",
+            "never:paraphrase_translate_shorten_or_fix_the_author_s_words_in_the_declaration",
+            "never:write_the_M_line_of_a_judge_block_by_hand",
+            "never:put_a_draft_private_text_or_a_key_in_the_chain"))
+paper_reg = json.loads(seo_reg_t)
+paper_entries = [e for e in paper_reg["entries"] if e.get("name") == "paper-chain"]
+paper_registry_ok = len(paper_entries) == 1 \
+    and paper_entries[0].get("kind") == "book" \
+    and paper_entries[0].get("say") == "论文链" \
+    and paper_entries[0].get("admitted_by") == "@SUN" \
+    and paper_entries[0].get("manifest") == ".dsh/books/paper-chain/BOOK.md"
+paper_agents_ok = "T:the_trigger_phrase_of_.dsh/books/paper-chain/BOOK.md_is_written_in_the_note_below" in seo_agents_t \
+    and "论文链" in seo_agents_t
+ok14 = paper_book_ok and paper_registry_ok and paper_agents_ok
+results["R14"] = ok14
+print(f"[R14] {'PASS' if ok14 else 'FAIL'} (book={paper_book_ok}, registry={paper_registry_ok}, agents={paper_agents_ok})")
 print("-" * 60)
 
 failed = [k for k, v in results.items() if not v]
