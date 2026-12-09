@@ -1,5 +1,13 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.85** · 2026-12-09 · 论文链：作者的一句话和过程记录的哈希封进论文，谁拿到文件都能读回验证，不判人只验链；MCP 1.3.7 共 27 项（DSH-PAPER-CHAIN-S1-S6）
+
+- 新书说一句「论文链」：作者再加自己的一句话，原样写成声明，和过程记录的哈希一起封进 PDF、docx 或 tex 的新文件，读回逐字节一致，先封再签；审核方只得五件事，每项带刻度，无链回去问作者，永不说谁是 AI 写的。来自正典 ilang-ai/ilang-spec products/paper-chain 1.1（SPEC-v5.0 5.2.1），iLang 第三条链，不判人、不要钥匙、不替换任何一本书
+- 货架登记与口令三处（AGENTS.local.md、README.md、起手式）
+- MCP 1.3.7 共 27 项，发现文件同步；Worker 由 @SUN 侧重新部署
+- check_rubrics 加 R14，钉住论文链的四条边界与入口
+- 来源：2026-12-09 owner「做」与「那DSH出书开始」
+
 **v1.1.84** · 2026-12-09 · 市场核验标记：工程书 RUBRIC 里执行者自己能改的检查记 verify:inferred，只标不拒
 
 - 准入工具 market_admit 读每本工程书的 ::RUBRIC 行：check:count 或 check:scan 且没有 run 的、run 指向工作区里没被 registry.json 按 sha256 钉住的脚本的，记进条目的 verify.inferred，按正典 5.1.5 DNA-2 [VERIFY] 读作 inferred；check:human 只计数；不因此拒收任何一本
