@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.84** · 2026-12-09 · 市场核验标记：工程书 RUBRIC 里执行者自己能改的检查记 verify:inferred，只标不拒
+
+- 准入工具 market_admit 读每本工程书的 ::RUBRIC 行：check:count 或 check:scan 且没有 run 的、run 指向工作区里没被 registry.json 按 sha256 钉住的脚本的，记进条目的 verify.inferred，按正典 5.1.5 DNA-2 [VERIFY] 读作 inferred；check:human 只计数；不因此拒收任何一本
+- 市场：market_build 用同一个函数回写八本工程书的 verify，--check 发现 verify 与 RUBRIC 不一致就失败；docs/market 市场页每本书的「版本与来源」多一行「核验」：adspilot-sem 的 S1–S5、chupian 的 C7、baowen 的 B1–B6 与 B9 记 inferred，其余五本 0 项；test_market 加 admit_verify 一项
+- 来源：2026-12-09 owner「我选B 然后4件事做」
+
 **v1.1.83** · 2026-12-08 · 货架上的官方插件 tplcopy 跟到 1.0.1（跨浏览器修复）
 
 - 官方插件 tplcopy 1.0.1：跨浏览器实测查出的几处修掉。lumen 的 Bodoni 大字光学尺寸固定为 22，各浏览器都保住细笔画；手机上价格对比表不再把页面撑宽；套餐卡在 320 宽的屏幕上放得下。cohort 手机上路线图下面的滑动提示不再压在章节标签上。manual 搜索框按一次 Esc 就关。随包的工程书 TEMPLATECOPY 1.0 和技能 `templatecopy` 没变，npm test 29 项全过
