@@ -4,7 +4,7 @@
   "serverInfo": {
     "name": "ilang-dsh-toolkit",
     "title": "iLang DSH 工具包",
-    "version": "1.3.6",
+    "version": "1.3.7",
     "websiteUrl": "https://dsh.ilang.guide/"
   },
   "description": "Public read-only installation guidance, documentation search, and skills catalogue for iLang DSH 工具包. No user files, installations or account actions.",
@@ -137,7 +137,8 @@
               ".dsh/books/yigaoduofa/bot-yigaoduofa-book.md",
               ".dsh/books/baowen/BOOK.md",
               ".dsh/books/seo/BOOK.md",
-              ".dsh/books/benji-chupian/BOOK.md"
+              ".dsh/books/benji-chupian/BOOK.md",
+              ".dsh/books/paper-chain/BOOK.md"
             ]
           }
         },

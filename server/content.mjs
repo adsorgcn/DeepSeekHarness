@@ -2,7 +2,7 @@
 export const SITE_URL = 'https://dsh.ilang.guide';
 export const REPOSITORY = 'https://github.com/adsorgcn/DeepSeekHarness';
 export const RAW_ROOT = 'https://raw.githubusercontent.com/adsorgcn/DeepSeekHarness/main/';
-export const SERVER_VERSION = '1.3.6';
+export const SERVER_VERSION = '1.3.7';
 export const SUPPORTED_PROTOCOLS = Object.freeze(['2026-07-28', '2025-11-25', '2025-06-18']);
 export const DOCUMENTS = Object.freeze([
   { path: 'README.md', title: 'iLang DSH 工具包：概览与安装' },
@@ -31,6 +31,7 @@ export const DOCUMENTS = Object.freeze([
   { path: '.dsh/books/baowen/BOOK.md', title: '爆文公式：公众号稿的节奏自查，209 条标题与 15 篇正文量出来的' },
   { path: '.dsh/books/seo/BOOK.md', title: 'SEO 体检：按 Google 官方文档逐条判六维，一页报告，点头才改' },
   { path: '.dsh/books/benji-chupian/BOOK.md', title: '本机出片：一句话在本机出一条竖版短片，每个文件带请求与判决，一句判词出下一版' },
+  { path: '.dsh/books/paper-chain/BOOK.md', title: '论文链：作者的一句话和过程记录的哈希封进论文，谁拿到文件都能读回验证，不判人只验链' },
 ]);
 // This exact public compressed source is the mother named by source-book/SKILL.md.
 // Its uncompressed digest is recorded in the same repository's MOTHER.source.txt.
