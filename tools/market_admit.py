@@ -11,6 +11,8 @@
   钉死    记下 40 位 commit 与工程书的 sha256（CRLF 换 LF 后算）
   许可    仓库根目录有 OSI 许可文件
 
+核验标记（只标不拒）：工程书 ::RUBRIC 里执行者自己能写能改的检查，条目的 verify.inferred 记它的编号，按正典 5.1.5 DNA-2 [VERIFY] 读作 inferred：check:count 或 check:scan 且没有 run 的；run 里指向工作区里一个脚本、而这个脚本没被 registry.json 按 sha256 钉住的。check:human 只计数。
+
 退出码: 0 ADMIT；1 REJECT（逐条原因）；2 网络或 git 出错。
 只用标准库与本机 git；绝不运行被检查仓库的任何代码；绝不写 registry.json，也不把书放进本仓库。
 ADMIT 之后由 owner 说收，才把这本书原样内置到 .dsh/books/<name>/BOOK.md 并登记。
@@ -105,6 +107,75 @@ def detect_license(root):
 def sha256_lf(path):
     with open(path, "rb") as f:
         return hashlib.sha256(f.read().replace(b"\r\n", b"\n")).hexdigest()
+
+
+SCRIPT_RE = re.compile(r"(?<![A-Za-z0-9_./-])((?:\./)?(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+\.(?:py|sh|ps1|js|mjs|cjs|ts|rb|pl))(?![A-Za-z0-9_./-])")
+
+
+def rubric_verify(text, pins):
+    """读工程书的 ::RUBRIC 行，返回 {"items": 项数, "human": check:human 项数, "inferred": [编号...]}。
+
+    编号按书里出现的先后；check:human 只计数；check:count 或 check:scan 且没有 run 的进 inferred；
+    有 run 的在 run 里找脚本路径（相对、不以斜杠开头、不是更长词的一部分、以脚本扩展名结尾，去掉 ./ 后），
+    只要有一个不在 pins 里就进 inferred。
+    """
+    pins = set(pins or [])
+    items = 0
+    human = 0
+    inferred = []
+    for raw in text.split("\n"):
+        s = raw.lstrip(" \t")
+        if not s.startswith("::RUBRIC{"):
+            continue
+        items += 1
+        m = re.match(r"::RUBRIC\{([^:]+)", s)
+        rid = m.group(1).strip() if m else ""
+        kind = ""
+        m = re.search(r"\|check:([a-z_]+)", s)
+        if m:
+            kind = m.group(1)
+        run = None
+        m = re.search(r"\|run:\"", s)
+        if m:
+            start = m.end()
+            i = start
+            while i < len(s):
+                c = s[i]
+                if c == "\\":
+                    i += 2
+                    continue
+                if c == '"':
+                    run = s[start:i]
+                    break
+                i += 1
+        if kind == "human":
+            human += 1
+            continue
+        if kind in ("count", "scan") and run is None:
+            inferred.append(rid)
+            continue
+        if run is not None:
+            paths = []
+            for tok in SCRIPT_RE.findall(run):
+                if tok.startswith("./"):
+                    tok = tok[2:]
+                paths.append(tok)
+            if any(p not in pins for p in paths):
+                inferred.append(rid)
+    return {"items": items, "human": human, "inferred": inferred}
+
+
+def registry_pins(reg=None):
+    """registry 里 kind 不是 plugin 且有 sha256_lf 的条目的 manifest 路径集合。
+
+    sha256_lf 只核 manifest，procedure 没有哈希，不算钉住。reg 为 None 时只读本仓库的
+    docs/market/registry.json，不写它。
+    """
+    if reg is None:
+        here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        reg = json.load(io.open(os.path.join(here, "docs", "market", "registry.json"), encoding="utf-8"))
+    return {e["manifest"] for e in reg.get("entries", [])
+            if e.get("kind") != "plugin" and e.get("sha256_lf")}
 
 
 def header_tag(text, key):
@@ -311,12 +382,17 @@ def main(argv=None):
             "get": "kit",
             "admitted_by": "@SUN",
             "admitted_on": datetime.date.today().isoformat(),
+            "verify": rubric_verify(text, registry_pins()),
         }
         if args.json:
             print(json.dumps(entry, ensure_ascii=False, indent=2))
             return 0
         print("ADMIT")
         print("commit=%s timestamp=%d" % (commit, ts))
+        verify = entry["verify"]
+        inferred_txt = (" " + " ".join(verify["inferred"])) if verify["inferred"] else ""
+        print("verify: items=%d human=%d inferred=%d%s" % (
+            verify["items"], verify["human"], len(verify["inferred"]), inferred_txt))
         print("下一步：owner 说收之后，把这本书原样放进 %s，补上 title、description、author、say，"
               "把条目加进 docs/market/registry.json，再跑 python -X utf8 tools/market_build.py" % entry["manifest"])
         print("entry:")

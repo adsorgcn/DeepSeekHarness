@@ -21,6 +21,9 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from market_admit import rubric_verify  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PY = sys.executable
 GIT = shutil.which("git") or shutil.which("git", path=r"C:\Program Files\Git\cmd") or "git"
@@ -292,6 +295,16 @@ BOOK_OK = """::ILANG::v5.0::ENGINEERING_BOOK
 ::ILANG::v5.0::ENGINEERING_BOOK
 """
 
+BOOK_VERIFY = BOOK_OK.replace(
+    "::RUBRIC{A1: it said hello|check:human}",
+    "::RUBRIC{A1: it said hello|check:human}\n"
+    '::RUBRIC{A2: a script in the tree|check:cmd|run:"python -X utf8 tools/selfcheck.py --quick"|expect:0}\n'
+    '::RUBRIC{A3: inline code only|check:cmd|run:"python -X utf8 -c \\"import sys;sys.exit(0)\\""|expect:0}\n'
+    '::RUBRIC{A4: a counted check|check:count}\n'
+    '::RUBRIC{A5: a scanned check|check:scan}\n'
+    '::RUBRIC{A6: an installed command|check:cmd|run:"git status -sb"|expect:0}'
+)
+
 
 def make_fixture(name, book=None, license_file=True):
     """建一个临时 git 仓库；book 为 None 则不写工程书。"""
@@ -343,6 +356,36 @@ def test_admit_fixtures():
     finally:
         for t in (tmp_a, tmp_b, tmp_c, tmp_d):
             shutil.rmtree(t, ignore_errors=True)
+
+
+def test_admit_verify():
+    exp = {"items": 6, "human": 1, "inferred": ["A2", "A4", "A5"]}
+    ok = rubric_verify(BOOK_VERIFY, set()) == exp \
+        and rubric_verify(BOOK_VERIFY, {"tools/selfcheck.py"})["inferred"] == ["A4", "A5"]
+
+    tmp = make_fixture("verify", book=BOOK_VERIFY)
+    try:
+        res = subprocess.run([PY, "-B", "-X", "utf8", os.path.join(ROOT, "tools", "market_admit.py"),
+                              tmp, "v1.0.0", "--json"], capture_output=True, text=True,
+                             encoding="utf-8", errors="replace", cwd=ROOT)
+        entry = json.loads(res.stdout) if res.returncode == 0 else {}
+        ok = ok and res.returncode == 0 and entry.get("verify") == exp
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "market_build", os.path.join(ROOT, "tools", "market_build.py"))
+    mb = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mb)
+    reg = load_json("docs/market/registry.json")
+    ok = ok and mb.verify_drift(reg) == []
+    reg2 = json.loads(json.dumps(reg))
+    for e in reg2["entries"]:
+        if e.get("name") == "adspilot-sem":
+            e["verify"]["inferred"] = []
+    ok = ok and mb.verify_drift(reg2) == ["adspilot-sem"]
+    check("admit_verify", ok)
 
 
 def test_shelf_rules_in_instructions():
@@ -400,6 +443,7 @@ def main():
     test_build_check()
     test_render_states()
     test_admit_fixtures()
+    test_admit_verify()
     test_shelf_rules_in_instructions()
     test_expert_package_pinned()
     failed = [n for n, ok, _ in RESULTS if not ok]

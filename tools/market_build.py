@@ -23,6 +23,9 @@ import re
 import subprocess
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import market_admit  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REGISTRY = os.path.join(ROOT, "docs", "market", "registry.json")
 INDEX_HTML = os.path.join(ROOT, "docs", "market", "index.html")
@@ -133,12 +136,26 @@ def sha_drift(reg):
     return bad
 
 
+def verify_drift(reg):
+    """登记的 verify 与算出的不一致的工程书条目名。"""
+    bad = []
+    pins = market_admit.registry_pins(reg)
+    for e in reg["entries"]:
+        if e.get("kind") != "book":
+            continue
+        text = io.open(os.path.join(ROOT, e["manifest"]), encoding="utf-8").read()
+        if e.get("verify") != market_admit.rubric_verify(text, pins):
+            bad.append(e["name"])
+    return bad
+
+
 def fill_meta(reg, write):
     """回写每条的 version、sha256_lf 与 validated；返回是否有变化。write=False 时不动磁盘上的清单副本。
 
     plugin 条目钉的是 npm 的 integrity 与 commit，不在此回写。"""
     changed = False
     today = datetime.date.today().isoformat()
+    pins = market_admit.registry_pins(reg)
     for e in reg["entries"]:
         if e["kind"] == "plugin":
             continue
@@ -154,6 +171,11 @@ def fill_meta(reg, write):
             marks = validate_book(e["manifest"])
             validated = {"tool": TOOL, "strict": True, "errors": 0, "warnings": 0,
                          "markers": marks, "at": today}
+            text = io.open(os.path.join(ROOT, e["manifest"]), encoding="utf-8").read()
+            verify = market_admit.rubric_verify(text, pins)
+            if e.get("verify") != verify:
+                e["verify"] = verify
+                changed = True
         if ver and e.get("version") != ver:
             e["version"] = ver
             changed = True
@@ -200,6 +222,12 @@ def entry_source(e):
         fields.append(meta_field("npm integrity", '<code>%s</code>' % escape(npm["integrity"])))
     elif e.get("sha256_lf"):
         fields.append(meta_field("SHA-256 · LF", '<code>%s</code>' % escape(e["sha256_lf"])))
+    v = e.get("verify")
+    if v:
+        text = "RUBRIC %d 项 · 人工 %d · inferred %d" % (v["items"], v["human"], len(v["inferred"]))
+        if v["inferred"]:
+            text += "（%s）" % "、".join(v["inferred"])
+        fields.append(meta_field("核验", escape(text)))
     return "\n".join(fields)
 
 
@@ -319,8 +347,11 @@ def main(argv=None):
     check_structure(reg)
     try:
         if args.check:
+            vdrift = verify_drift(reg)
             drift = sha_drift(reg)
             fill_meta(reg, write=False)
+            if vdrift:
+                fail("这些工程书的 verify 与 RUBRIC 不一致：%s（先跑 python tools/market_build.py 重新生成）" % ", ".join(vdrift))
             if drift:
                 fail("这些条目的 sha256 与登记不一致：%s（先跑 python tools/market_build.py 重新生成）" % ", ".join(drift))
             if render_page(reg) != io.open(INDEX_HTML, encoding="utf-8").read():
