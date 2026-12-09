@@ -42,7 +42,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "get": "kit"
     },
@@ -70,7 +70,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 4,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "get": "kit"
     },
@@ -102,7 +102,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "get": "kit"
     },
@@ -134,7 +134,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "get": "kit"
     },
@@ -162,7 +162,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "say": "AI全球自媒体",
       "get": "kit",
@@ -198,7 +198,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "say": "出片",
       "get": "kit",
@@ -236,7 +236,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "say": "云端分身",
       "get": "kit",
@@ -272,7 +272,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "say": "一稿多发",
       "get": "kit",
@@ -308,7 +308,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "say": "爆文公式",
       "get": "kit",
@@ -352,7 +352,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "say": "SEO 体检",
       "get": "kit",
@@ -388,7 +388,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "say": "本机出片",
       "get": "kit",
@@ -398,6 +398,45 @@
         "items": 8,
         "human": 3,
         "inferred": []
+      }
+    },
+    {
+      "kind": "book",
+      "name": "paper-chain",
+      "title": {
+        "zh": "论文链",
+        "en": "Paper Chain"
+      },
+      "description": {
+        "zh": "说一句「论文链」加论文文件：作者再加自己的一句话，它把这句话原样写成声明，和过程记录的哈希一起封进 PDF、docx 或 tex 的新文件，读回逐字节一致，你先封再签；审核方给文件，它只报五件事：链在不在、完整不完整、声明原文、可复现的计数与词典版本、模式，每项带刻度；无链不是过错，回去问作者；永不说谁是 AI 写的",
+        "en": "Say one phrase with the paper: the author adds one sentence of his own and it goes into a new PDF, docx or tex verbatim as the declaration, with the hash of his process record, read back byte for byte, sealed before he signs; a reviewer gives the file and gets five things only, chain present or absent, intact or broken, the declaration verbatim, reproducible counts with the lexicon version, the mode, each with its mark; no chain is a question for the author, never a fault; it never says who wrote with AI"
+      },
+      "version": "1.0",
+      "author": "iLang Inc.",
+      "license": "MIT",
+      "manifest": ".dsh/books/paper-chain/BOOK.md",
+      "procedure": ".dsh/books/paper-chain/BOOK.md",
+      "upstream": null,
+      "sha256_lf": "723dc90bda1da82284fb5a33bc2d762aef043bc60340f44d4c92c57c683430fe",
+      "validated": {
+        "tool": "tools/ilang_grammar_validator.py --lint --strict",
+        "strict": true,
+        "errors": 0,
+        "warnings": 0,
+        "markers": 2,
+        "at": "2026-12-09"
+      },
+      "say": "论文链",
+      "get": "kit",
+      "admitted_by": "@SUN",
+      "admitted_on": "2026-12-09",
+      "verify": {
+        "items": 8,
+        "human": 2,
+        "inferred": [
+          "P2",
+          "P3"
+        ]
       }
     },
     {
@@ -429,7 +468,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-08"
+        "at": "2026-12-09"
       },
       "say": "SEM",
       "get": "kit",
