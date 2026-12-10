@@ -81,7 +81,7 @@
   <link rel="stylesheet" href="landing.css?v=20261119.4">
   <link rel="stylesheet" href="platforms.css?v=20261118.1">
   <link rel="stylesheet" href="typography.css?v=20261119.1">
-  <link rel="stylesheet" href="redesign.css?v=20261208.2">
+  <link rel="stylesheet" href="redesign.css?v=20261209.1">
   <script src="landing.js?v=20261119.3" defer></script>
   <link rel="alternate" type="text/markdown" href="https://dsh.ilang.guide/llms-full.txt">
   <link rel="api-catalog" href="https://dsh.ilang.guide/.well-known/api-catalog">
@@ -112,7 +112,7 @@
     </div></header>
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <a class="release-note" href="market/#entry-tplcopy" target="_blank" rel="noopener"><span class="live-dot"></span> 新增「建站」：六套原创模板挑一套，改成你的站，发到你自己的 Cloudflare <span aria-hidden="true">↗</span></a>
+        <a class="release-note" href="market/#entry-paper-chain" target="_blank" rel="noopener"><span class="live-dot"></span> 新增「论文链」：一行声明和过程记录的哈希封进论文，谁拿到文件都能验 <span aria-hidden="true">↗</span></a>
         <h1 id="hero-title">让你的 AI，<br>接着把事做完。</h1>
         <p>给 DeepSeek Harness 装上记忆、技能和<span class="keep-phrase">内容工作流。</span><br>从电脑上的一个想法，到随时接续的<span class="keep-phrase">出海工作室。</span></p>
         <div class="hero-actions"><button class="button button-dark" type="button" data-copy-target="install-command"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>复制安装指令</span></button><a class="hero-secondary" href="#demo">看看它怎么工作 <span aria-hidden="true">↓</span></a></div>
@@ -145,7 +145,7 @@
       <div class="official-copy">
         <span class="feature-index">03 / 工具与技能</span>
         <h3>需要的能力，<br>接进同一个工作区。</h3>
-        <p>4 个内置技能、8 本工程书，装了工具包就有。五个官方插件从 npm 装，安装前逐项确认。</p>
+        <p>4 个内置技能、9 本工程书，装了工具包就有。五个官方插件从 npm 装，安装前逐项确认。</p>
         <div class="tool-inventory">
           <div><span>技能</span><ul><li>mem-forever</li><li>deai</li><li>source-book</li><li>site-design-engine</li></ul></div>
           <div><span>插件</span><ul><li>dsh-plugin-chuhai</li><li>adspilot</li><li>dsh-plugin-seo</li><li>dsh-plugin-media-timeline</li><li>tplcopy</li></ul></div>
@@ -283,6 +283,38 @@
               <li><b>下一版</b><span>按你的话提，点头才出</span><i class="v2">v2</i></li>
             </ul>
             <div class="clip-foot"><span class="live-dot"></span> 不要钥匙 · 不交给手 · 不发到任何平台</div>
+          </div>
+        </div>
+      </article>
+      <article class="story-card paperchain" id="paper-chain" aria-labelledby="paperchain-title">
+        <div class="story-copy">
+          <span class="command-tag">说「论文链」</span>
+          <h3 id="paperchain-title">一行写进论文，<br>谁拿到都能验。</h3>
+          <p>作者说一句自己写了什么、AI 做了什么，它一字不改写成声明，和过程记录的哈希一起封进 PDF、docx 或 tex 的新文件，读回逐字节一致，你先封再签。审核方给文件，它只报五件事：链在不在、完整不完整、声明原文、可复现的计数与词典版本、模式，每项带刻度。无链回去问作者，永不说谁是 AI 写的。</p>
+          <a class="link" href="market/#entry-paper-chain" target="_blank" rel="noopener">查看这本工程书 <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="chain-sheet" role="img" aria-label="论文链示意：论文末尾一行声明加判断块封进文件，作者的签名盖住它；验证器读回只报五件事，每项带刻度；无链回去问作者，永不说谁是 AI 写的">
+          <div class="chain-paper">
+            <div class="chain-paper-head"><span>paper-sealed.pdf</span><span class="chain-badge">XMP · ai.ilang:chain</span></div>
+            <div class="chain-lines" aria-hidden="true"><i></i><i></i><i class="short"></i><i></i><i class="short"></i></div>
+            <pre class="chain-code" aria-hidden="true">::FACT{key:authorship|by:@AUTHOR|words:"I wrote every section myself. An assistant corrected the grammar of sections 2 and 4…"|ai:edited_grammar|record:e08b7cf5…|conf:confirmed}
+::JUDGE{v5.0}
+V:[int=0.90,cap=0.85,…,ext=0.85]
+M:M2|conf:0.85
+R:author_declares_the_assistant's_part…</pre>
+            <div class="chain-sign"><span>先封</span><i></i><span>再签 · 签名盖住链</span></div>
+          </div>
+          <div class="chain-report">
+            <div class="chain-head"><span>验证器 · 报告</span><span>只验链，不判人</span></div>
+            <ul class="chain-facts">
+              <li><b>链</b><span>在 · 完整</span><i class="ok">verified</i></li>
+              <li><b>声明</b><span>原文，一字不改</span><i class="ok">verified</i></li>
+              <li><b>记录</b><span>哈希对上清单</span><i class="ok">0</i></li>
+              <li><b>计数</b><span>0 标记 · 词典 1.0.0</span><i class="ok">verified</i></li>
+              <li><b>模式</b><span>f_v5 算出</span><i class="mode">M1</i></li>
+              <li><b>谁用了 AI</b><span>没有检查器</span><i class="unk">unknown</i></li>
+            </ul>
+            <div class="chain-foot"><span class="live-dot"></span> 无链不是过错 · 回去问作者 · 永不说谁是 AI 写的</div>
           </div>
         </div>
       </article>

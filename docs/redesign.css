@@ -788,3 +788,114 @@ footer a:focus-visible {
   .site-ask span { white-space: normal; }
 }
 
+
+/* Paper chain: one declaration line and the hash of the author's record sealed into the paper; the verifier reports five things. Sits under the local clip card. */
+.paperchain {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 72px);
+  margin-top: 12px;
+  padding: clamp(26px, 4.2vw, 62px);
+  border: 1px solid #d3dde8;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #f3f6fa, #e8eef5);
+}
+.paperchain .story-copy { padding: 0; }
+.paperchain .command-tag { color: #3f5f7f; font-size: 13px; }
+.paperchain .story-copy h3 { font-size: clamp(29px, 3.2vw, 46px); line-height: 1.2; letter-spacing: -.045em; }
+.paperchain .story-copy p { max-width: 27em; text-wrap: balance; }
+.paperchain .story-copy .link { margin-top: 18px; min-height: 44px; color: var(--dsh-action); }
+.paperchain .story-copy .link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.chain-sheet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  gap: 18px;
+  width: 100%;
+  max-width: 560px;
+  justify-self: center;
+  padding: clamp(16px, 2vw, 22px);
+  background: #fff;
+  border: 1px solid #d4dde6;
+  border-radius: 14px;
+  box-shadow: 0 14px 34px #1f33491a;
+}
+.chain-paper {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 13px 12px;
+  border: 1px solid #e3dcc9;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #fffdf8, #f8f3e8);
+  box-shadow: inset 0 1px 0 #fff;
+}
+.chain-paper-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 10px; color: #6b655a; letter-spacing: .03em; }
+.chain-paper-head span:first-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chain-badge {
+  flex: none; padding: 2px 7px; border-radius: 999px;
+  background: #1d2a36; color: #f2b134;
+  font-size: 8px; font-weight: 700; letter-spacing: .04em; white-space: nowrap;
+}
+.chain-lines { display: grid; gap: 6px; }
+.chain-lines i { display: block; height: 4px; border-radius: 2px; background: #e1d9c7; }
+.chain-lines i.short { width: 62%; }
+.chain-code {
+  margin: 0;
+  padding: 9px 9px 8px;
+  border-left: 3px solid #f2b134;
+  border-radius: 0 6px 6px 0;
+  background: #1d2a36;
+  color: #dfe7ef;
+  font: 500 8.5px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chain-sign { display: flex; align-items: center; gap: 8px; font-size: 10px; color: #6b655a; }
+.chain-sign i { flex: 1; height: 0; border-top: 1px dashed #b9b09c; }
+.chain-sign span:last-child { color: #2f7a53; font-weight: 600; }
+.chain-report { display: grid; align-content: start; min-width: 0; }
+.chain-head {
+  display: flex; justify-content: space-between; gap: 12px;
+  padding-bottom: 10px; border-bottom: 1px solid #e6edf3;
+  font-size: 11px; letter-spacing: .04em; color: #5e7389;
+}
+.chain-facts { margin: 0; padding: 0; list-style: none; display: grid; }
+.chain-facts li {
+  display: grid; grid-template-columns: 4.4em minmax(0, 1fr) auto; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid #eef2f6; font-size: 12px;
+}
+.chain-facts li:last-child { border-bottom: 0; }
+.chain-facts b { font-weight: 600; color: #1d2a36; }
+.chain-facts span { color: #647a8f; line-height: 1.35; }
+.chain-facts i {
+  font-style: normal; font-size: 10px; font-weight: 600; min-width: 2.6em;
+  padding: 3px 7px; border-radius: 999px; text-align: center;
+}
+.chain-facts .ok { background: #e7f3ec; color: #2f7a53; }
+.chain-facts .mode { background: #1d2a36; color: #fff; }
+.chain-facts .unk { background: #eef2f6; color: #5e7389; }
+.chain-foot {
+  display: flex; align-items: center; gap: 7px;
+  margin-top: 10px; padding-top: 10px; border-top: 1px solid #e6edf3;
+  font-size: 11px; color: #5e7389;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .chain-sheet { transition: transform 200ms ease-out, box-shadow 200ms ease-out; }
+  .paperchain:hover .chain-sheet { transform: translateY(-3px); box-shadow: 0 20px 40px #1f334922; }
+  .chain-badge { animation: chain-seal 3.2s ease-in-out infinite; }
+  @keyframes chain-seal { 0%, 100% { box-shadow: 0 0 0 0 #f2b13400; } 50% { box-shadow: 0 0 0 4px #f2b13433; } }
+}
+@media (max-width: 850px) {
+  .paperchain { grid-template-columns: minmax(0, .7fr) minmax(0, 1fr); }
+}
+@media (max-width: 620px) {
+  .paperchain { grid-template-columns: 1fr; gap: 24px; margin-top: 0; padding: 26px 18px; border-radius: 18px; }
+  .paperchain .story-copy h3 { font-size: 29px; }
+  .chain-sheet { max-width: 100%; grid-template-columns: 1fr; gap: 14px; }
+  .chain-facts span { white-space: normal; }
+}
