@@ -10,7 +10,7 @@ import urllib.request
 API = "https://api.dataforseo.com/v3/"
 SANDBOX = "https://sandbox.dataforseo.com/v3/"
 
-# 2026-12-11 官网价目页与账号实价两处一致的兜底价目表：单价（每次）与（每条的加价）。
+# 2026-12-11 官网价目页与账号实价两处一致的兜底价目表：（每次价, 每条价）。
 TABLE = {
     "serp/google/organic/live/advanced": (0.002, 0.0),
     "serp/google/autocomplete/live/advanced": (0.002, 0.0),
@@ -22,7 +22,7 @@ TABLE = {
     "backlinks/summary/live": (0.024, 0.000036),
 }
 
-# 接口路径 -> price 块里的键路径。
+# 接口路径 -> user_data price 块里的键路径。
 PRICE_KEYS = {
     "serp/google/organic/live/advanced": ("serp", "live", "advanced"),
     "serp/google/autocomplete/live/advanced": ("serp", "live", "advanced"),
@@ -54,7 +54,17 @@ class Client:
         token = base64.b64encode((login + ":" + password).encode("utf-8")).decode("ascii")
         return "Basic " + token
 
-    def _record(self, path, data):
+    def call(self, path, payload):
+        if self.mock_dir:
+            with open(os.path.join(self.mock_dir, path.replace("/", "_") + ".json"), "r", encoding="utf-8") as f:
+                data = json.load(f)
+        else:
+            req = urllib.request.Request((SANDBOX if self.sandbox else API) + path,
+                                         data=json.dumps(payload).encode("utf-8"), method="POST")
+            req.add_header("Content-Type", "application/json")
+            req.add_header("Authorization", self._auth_header())
+            with urllib.request.urlopen(req, timeout=60) as r:
+                data = json.loads(r.read().decode("utf-8"))
         cost = float(data.get("cost") or 0.0)
         self.spent += cost
         self.calls.append({"path": path, "cost": cost, "tasks": len(data.get("tasks") or [])})
@@ -62,22 +72,17 @@ class Client:
         if sc != 20000:
             self.errors.append({"path": path, "status_code": sc,
                                 "status_message": data.get("status_message", "")})
-
-    def call(self, path, payload):
-        if self.mock_dir:
-            fname = path.replace("/", "_") + ".json"
-            with open(os.path.join(self.mock_dir, fname), "r", encoding="utf-8") as f:
-                data = json.load(f)
-            self._record(path, data)
-            return data
-        url = (SANDBOX if self.sandbox else API) + path
-        req = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="POST")
-        req.add_header("Content-Type", "application/json")
-        req.add_header("Authorization", self._auth_header())
-        with urllib.request.urlopen(req, timeout=60) as r:
-            data = json.loads(r.read().decode("utf-8"))
-        self._record(path, data)
         return data
+
+    def results(self, data):
+        try:
+            return data["tasks"][0].get("result") or []
+        except (KeyError, IndexError, TypeError):
+            return []
+
+    def items(self, data):
+        r = self.results(data)
+        return r[0].get("items") or [] if r else []
 
     def user_data(self):
         if self.mock_dir:
@@ -88,22 +93,24 @@ class Client:
         with urllib.request.urlopen(req, timeout=60) as r:
             return json.loads(r.read().decode("utf-8"))
 
+    def balance(self):
+        try:
+            return self.user_data()["tasks"][0]["result"][0]["money"]["balance"]
+        except (KeyError, IndexError, TypeError):
+            return None
+
     def prices(self):
         try:
-            data = self.user_data()
-            price = data["tasks"][0]["result"][0]["price"]
+            price = self.user_data()["tasks"][0]["result"][0]["price"]
             out = {}
             for path, keys in PRICE_KEYS.items():
                 node = price
-                ok = True
                 for k in keys:
-                    if not isinstance(node, dict) or k not in node:
-                        ok = False
-                        break
                     node = node[k]
-                if ok and isinstance(node, (int, float)):
-                    out[path] = (float(node), 0.0)
-            if out:
+                entries = node["priority_normal"]
+                out[path] = (sum(e["cost"] for e in entries if e["cost_type"] == "per_request"),
+                             sum(e["cost"] for e in entries if e["cost_type"] == "per_result"))
+            if len(out) == len(PRICE_KEYS):
                 self.prices_from = "user_data"
                 return out
         except (KeyError, IndexError, TypeError):
@@ -111,10 +118,20 @@ class Client:
         self.prices_from = "table"
         return dict(TABLE)
 
-    def free(self, name, url):
+    def free(self, name, url, data=None):
         if self.mock_dir:
             with open(os.path.join(self.mock_dir, "free_" + name + ".json"), "r", encoding="utf-8") as f:
                 return json.load(f)
-        req = urllib.request.Request(url, headers={"User-Agent": "DSH-niche-scout/1.0"})
-        with urllib.request.urlopen(req, timeout=30) as r:
-            return json.loads(r.read().decode("utf-8"))
+        req = urllib.request.Request(url, data=data, method="POST" if data is not None else "GET",
+                                     headers={"User-Agent": "DSH-niche-scout/1.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return {"__status__": 404}
+            self.errors.append({"source": name, "status_code": e.code, "status_message": str(e)})
+            return None
+        except Exception as e:  # noqa: BLE001
+            self.errors.append({"source": name, "status": "unknown"})
+            return None
