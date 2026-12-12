@@ -21,12 +21,12 @@ PY = sys.executable
 RESULTS = []
 
 PINNED = {
-    "prompt.md": "9b08d19829b54d78217207a391971e44e6d88f6960d53cdb524c0f1ba0d49f24",
-    "SKILL.md": "99cca3ca96535fefc84fe21534359f04182507a9e562e9dbba2bd20e368c73f6",
+    "prompt.md": "959c239e71706ecd5fbedfedc3862704072ab32db00feaca44c62aafa719d0ce",
+    "SKILL.md": "e470755893d225b33ad6cab49bd04de26552600df2d7f99631560391e235fd87",
     "sun-writing-v1.2-2026-11-06.ilang.md": "6be862ee42ea7e77691eb7a18558fb9cb45f2217258d499688a1dc85f03e7ee8",
     "references/profile-mode-v1.2-2026-11-06.ilang.md": "08acbf7cc81b1e862e96ca0b20966855d3e2e60d9ce14c1db66cb257fd35e421",
     "profiles/sun-v1.1-2026-10-03.ilang.md": "75c107bb6b27b8e61c9f9a0dc28803b3f3175c43556ae2db12a0197ecdb7dcbf",
-    "LICENSE": "997f280b0baa4b3f7bc2bd74eae9402d5bde7979ac8990b9939643d5303c24a2",
+    "LICENSE": "80f9e6d60d5aeef09ca72274b55c54133be5ee330ad42a8ac30e1ba6af38e0da",
 }
 
 
@@ -47,7 +47,7 @@ def test_manifest():
         check("manifest", False, str(e))
         return
     files = m.get("files", {})
-    ok = m.get("tag") == "v1.6.1" and len(files) == 11
+    ok = m.get("tag") == "v1.7.0" and len(files) == 11
     if ok:
         for p, v in files.items():
             fp = os.path.join(UP, p)
@@ -67,14 +67,14 @@ def test_pinned():
 def test_prompt():
     s = io.open(os.path.join(UP, "prompt.md"), encoding="utf-8").read()
     ok = s.startswith("::ILANG::v5.0") and all(k in s for k in (
-        "[VERSION:1.4.0]", "STEP_1B_READER_ESTIMATE", "STEP_5B_TONE", "Never propose profanity",
+        "[VERSION:1.5.0]", "STEP_1B_READER_ESTIMATE", "STEP_2B_CONVERGE", "收敛：删除N处，P轮到定点", "STEP_5B_TONE", "Never propose profanity",
         "Personal figures", "never estimate one")) and "add specific number" not in s
     check("prompt", ok)
 
 
 def test_manifest_skill():
     s = io.open(os.path.join(SKILL_DIR, "SKILL.md"), encoding="utf-8").read()
-    ok = "name: deai" in s and "version: 1.6.1" in s and "license: MIT" in s \
+    ok = "name: deai" in s and "version: 1.7.0" in s and "收敛清单" in s and "license: MIT" in s \
         and "upstream/prompt.md" in s and "profile=SUN" in s and "npx" not in s \
         and "public_figures_searched_with_source_and_date_or_left_as_written" in s \
         and "不往这块写" in s \
@@ -106,6 +106,7 @@ def test_gene():
     check("gene", "::GENE{dsh_deai" in s
           and "applying_the_SUN_profile_to_a_user_who_did_not_name_it" in s
           and "personal_figures_left_as_written_never_estimated" in s
+          and "lists_every_removal_for_the_user_to_restore" in s
           and "never_ask_the_user_to_fill_them" not in s)
 
 

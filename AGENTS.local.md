@@ -113,6 +113,7 @@ AGENTS.md 本体保持与上游 Mem-Forever 一致；本文件是本仓库对 DS
 ::GENE{dsh_deai|conf:confirmed|scope:global}
   T:user_asks_to_remove_ai_tone_or_write_like_themselves⇒load_.dsh/skills/deai_and_follow_upstream/prompt.md_verbatim
   T:deai_output_starts_with_the_reader_estimate_the_user_can_correct
+  T:deai_removes_a_unit_only_when_it_fails_one_of_five_tests_and_lists_every_removal_for_the_user_to_restore
   T:dialect_is_the_fingerprint_marked_not_written
   T:public_figures_searched_with_source_and_date_or_left_as_written
   T:personal_figures_left_as_written_never_estimated
@@ -121,7 +122,7 @@ AGENTS.md 本体保持与上游 Mem-Forever 一致；本文件是本仓库对 DS
   A:editing_vendored_upstream_files_by_hand⇒forbidden
   A:estimating_a_number⇒forbidden
 
-（要去 AI 味或要像你自己写的，我加载 deai 技能照它的 prompt 做；第一行先告诉你我猜谁读，你一句话改；口语和方言我只标位置你填；不给粗口；SUN 画像只在你点名时用。数字，公共的查到就带出处写上，查不到就不写；你自己的数字我不碰。）
+（要去 AI 味或要像你自己写的，我加载 deai 技能照它的 prompt 做；第一行先告诉你我猜谁读，你一句话改；过不了测试的句子我删，删掉的每一条列在后面，要回哪条一句话；缺画面的地方我只标，你写；口语和方言我只标位置你填；不给粗口；SUN 画像只在你点名时用。数字，公共的查到就带出处写上，查不到就不写；你自己的数字我不碰。）
 
 ::GENE{dsh_source_book|conf:confirmed|scope:global}
   T:user_hands_over_anything_a_book_article_video_screenshot_link_or_file_and_says_make_it_a_book⇒load_.dsh/skills/source-book_read_it_into_text_and_follow_the_source_book_in_.github/bot_verbatim

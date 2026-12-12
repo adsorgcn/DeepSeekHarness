@@ -85,17 +85,17 @@
         "zh": "去 AI 味，像你自己写的",
         "en": "Drop the AI tone, write like yourself."
       },
-      "version": "1.6.1",
+      "version": "1.7.0",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/skills/deai/SKILL.md",
       "procedure": ".dsh/skills/deai/SKILL.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/DEAI",
-        "tag": "v1.6.1",
+        "tag": "v1.7.0",
         "doi": "10.5281/zenodo.24028757"
       },
-      "sha256_lf": "37118774e9d407f5202671888135aab55fbcfeac2fa0a3787a2448cfe8f7e82b",
+      "sha256_lf": "bcb2f659a153e06dea5c724a744567694058af591bf187f57d0a3de2915d740c",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
