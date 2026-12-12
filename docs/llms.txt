@@ -34,6 +34,7 @@
 - [SEO 体检](https://dsh.ilang.guide/.dsh/books/seo/BOOK.md): 按 Google Search Central 当天的官方页逐条判六个维度，一页报告每条带证据和官方页地址；改法用户点头一条改一条，只改工作区里的站文件，部署由用户做；不批量产页、不做外链、不抓 Google 结果页
 - [本机出片](https://dsh.ilang.guide/.dsh/books/benji-chupian/BOOK.md): 一句话在用户自己的电脑上出一条十几秒的竖版短片，每个文件带请求与判决，系列文档过门禁；用户的判词原样进记录，下一版按他的话提、他点头才出；不要钥匙，不交给手，不发到任何平台
 - [论文链](https://dsh.ilang.guide/.dsh/books/paper-chain/BOOK.md): 作者的一句话原样写成声明，和过程记录的哈希一起封进 PDF、docx 或 tex，读回逐字节一致，先封再签；审核方只得五件事：链在不在、完整不完整、声明原文、可复现的计数与词典版本、模式，每项带刻度；无链回去问作者；永不说谁是 AI 写的
+- [找新词](https://dsh.ilang.guide/.dsh/books/niche-scout/BOOK.md): 先报价，你点头才花钱；扩词、月搜、美区前二十名、对标新站的真实流量词、外链真伪、域名与商店占用全部量出来，一页结论五维硬判，零过线首行劝退，过线最多押三个，域名你自己买；搜索数据只走 DataForSEO 官方接口，不直接抓搜索引擎
 - [一稿多发执行正文](https://dsh.ilang.guide/.dsh/books/yigaoduofa/bot-yigaoduofa-book.md): 给 Grok Bot 的书，到点照队列发，X 走官方接口，YouTube 先私密，公众号到草稿箱，发错的原样记一行
 - [安装指令全文（给 Agent）](https://ilang.cn/guide/dsh/install.md): 国际兜底 https://dsh.ilang.guide/install.md 是同一份。用户贴「帮我装 iLang DSH 工具包，照 https://ilang.cn/guide/dsh/install.md 做。」后，Agent 读这页一步一步装：先确认创造模式，取脚本，只检测，缺什么一样一样问，官方源装，问一次装不装插件，最后告诉用户怎么回来
 - [国内指导站](https://ilang.cn/guide/dsh/): 国内分享与阅读入口
