@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.90** · 2026-12-12 · 内置 DeAI 升 1.7.0（收敛算法）
+
+- 上游 adsorgcn/DEAI 1.7.0：MARK 1.5.0 在套话词表后加收敛一步，每个单元（修饰、比喻、细节、句、段）过五个测试（画面、唯一、增量、功能、不复述），过不了就删，一轮无删除为定点；删掉的逐条列在正文后的收敛清单，用户一句话可要回；缺画面处只标 [🎯 缺画面]，不替作者写。词表、破折号、句长计数与 PROFILE 1.2 不变。文件取自 1d8bee8（tag v1.7.0 加上记录它版本 DOI 的那行 README）：LICENSE（署名 iLang Inc.）、README.md、SKILL.md、prompt.md、prompt.iml.md 换新，三个 .ilang.md 与三个 .iml.md 逐字节不变
+- upstream.json 钉 tag v1.7.0、提交 1d8bee8、版本 DOI 10.5281/zenodo.25134851、LF 哈希；技能清单 SKILL.md 升 1.7.0（GENE 1.6 加收敛两条，怎么用加收敛一段）、AGENTS.local 的 dsh_deai GENE 加一条、tools/test_deai.py 跟到 1.7.0（钉新哈希、核 STEP_2B_CONVERGE 与收敛清单行）；货架 registry.json 上游标签与 index.html 行由 market_build 回写；docs/CITATIONS.md 的 DeAI 行与 ROADMAP 那行写 1.7.0
+- 来源：2026-12-12 owner「你负责对齐算了 一步到位」（DeAI 1.7.0 发完，DSH 这份副本跟上）
+
 **v1.1.89** · 2026-12-12 · 找新词修复三：沙盒的月缓存分到 niche-scout/cache.sandbox.sqlite，沙盒假数据不再当 live 的缓存命中；organic 行的 url 是 google.com/goto 转发而面包屑与站名都认不出主机时 domain 写 unknown，不查 RDAP 不查存档不参与竞争分；测试升 1.3 五十二项（DSH-NICHE-SCOUT-FIX3-F1-F3）
 
 - 真机复核 v1.1.88 查出的两处：沙盒与 live 共用 niche-scout/cache.sqlite，沙盒那轮把种子词按假数据写成 source none 进了缓存，live 那轮误当命中不再问 Google Ads；关键词 music notes 那页 27 行 organic 整页无面包屑、website_name 也不像主机名，脚本退到 domain 字段而 domain/url 都是 google.com/goto 转发，全写成 google.com
