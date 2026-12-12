@@ -273,6 +273,10 @@ def m3_serp(args, client, shortlist):
         ai_flags[word] = ("yes" if has_ai else "no") if wi < 4 else "na"
         for it in organic:
             host = domain_audit.host_of(it)
+            if not host:
+                serp_rows.append((word, str(it.get("rank_absolute")), "unknown", it.get("url") or "", it.get("title") or "",
+                                  "", "unknown", "unknown", "na", ai_flags[word]))
+                continue
             reg = domain_audit.registrable(host)
             if reg not in memo:
                 days = domain_audit.rdap(client, host)
@@ -473,7 +477,7 @@ def cmd_decide(args, client, balance_before=None, prices_from=None):
 def main(argv=None):
     p = argparse.ArgumentParser(
         prog="niche-scout",
-        description="找新词工具：子命令 cards quote run decide，通用参数 --direction --seeds --free --sandbox --mock --out --yes --cache。")
+        description="找新词工具：子命令 cards quote run decide，通用参数 --direction --seeds --free --sandbox --mock --out --yes --cache（默认 niche-scout/cache.sqlite --sandbox 时 niche-scout/cache.sandbox.sqlite）。")
     sub = p.add_subparsers(dest="cmd", required=True)
     for name in ("cards", "quote", "run", "decide"):
         sp = sub.add_parser(name)
@@ -484,8 +488,10 @@ def main(argv=None):
         sp.add_argument("--mock", default=None)
         sp.add_argument("--out", default=None)
         sp.add_argument("--yes", action="store_true")
-        sp.add_argument("--cache", default=os.path.join("niche-scout", "cache.sqlite"))
+        sp.add_argument("--cache", default=None)
     args = p.parse_args(argv)
+    if args.cache is None:
+        args.cache = "niche-scout/cache.sandbox.sqlite" if args.sandbox else "niche-scout/cache.sqlite"
 
     client = dfs_client.Client(args.mock, args.sandbox, args.free)
     if not (args.free or args.mock or client.has_key()):

@@ -35,7 +35,11 @@ def host_of(item):
         if re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", wn):
             host = wn
     if not host:
-        host = str(item.get("domain") or "").strip().lower()
+        u = urllib.parse.urlsplit(str(item.get("url") or ""))
+        uh = (u.hostname or "").lower()
+        uh = uh[4:] if uh.startswith("www.") else uh
+        if not (uh == "google.com" and u.path.startswith("/goto")):
+            host = str(item.get("domain") or "").strip().lower()
     return host[4:] if host.startswith("www.") else host
 
 
