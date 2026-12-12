@@ -96,10 +96,10 @@ def get_cache(args):
 
 
 def build_plan(seeds, prices, vol_tasks):
-    n = len(seeds)
+    m = min(3, len(seeds))
     steps = [
-        ("trends", P["trends"], max(1, math.ceil(n / 5)), 0),
-        ("suggestions", P["sugg"], min(3, n), 100 * min(3, n)),
+        ("trends", P["trends"], m, 0),
+        ("suggestions", P["sugg"], m, 100 * m),
         ("autocomplete", P["ac"], 12, 0),
         ("volume", P["vol"], vol_tasks, 0),
         ("serp", P["serp"], 28, 0),
@@ -176,10 +176,10 @@ def m1_expand(args, client, direction, seeds):
     trends_queries = []
     sugg_list = []
     if not args.free:
-        for i in range(0, len(seeds), 5):
-            data = client.call(P["trends"], [{"keywords": seeds[i:i + 5], "location_code": 2840, "language_code": "en",
+        for s in seeds[:3]:
+            data = client.call(P["trends"], [{"keywords": [s], "location_code": 2840, "language_code": "en",
                                               "type": "web", "time_range": "past_12_months",
-                                              "item_types": ["google_trends_queries_list", "google_trends_graph"]}])
+                                              "item_types": ["google_trends_queries_list"]}])
             for it in client.items(data):
                 if it.get("type") == "google_trends_queries_list":
                     dd = it.get("data") or {}
@@ -187,7 +187,7 @@ def m1_expand(args, client, direction, seeds):
                         for q in (dd.get(lst) or []):
                             trends_queries.append(q.get("query") if isinstance(q, dict) else q)
         for s in seeds[:3]:
-            data = client.call(P["sugg"], [{"keywords": [s], "location_code": 2840, "language_code": "en", "limit": 100}])
+            data = client.call(P["sugg"], [{"keyword": s, "location_code": 2840, "language_code": "en", "limit": 100}])
             for it in client.items(data):
                 sugg_list.append((it.get("keyword"), it.get("keyword_info") or {}))
     return trends_queries, sugg_list
@@ -245,7 +245,7 @@ def m2_signals(args, client, kept, vol, hn_titles, steam_names, tok):
     for k in probe:
         data = client.call(P["ac"], [{"keyword": k, "location_code": 2840, "language_code": "en"}])
         ac[k] = sum(1 for it in client.items(data) if it.get("type") == "autocomplete")
-        table, nyoung, days = domain_audit.tld_sweep(client, domain_audit.stem(k))
+        table, nyoung, days = domain_audit.tld_sweep(client, domain_audit.domain_name(k))
         tables[k] = table
         young[k] = nyoung
         tld_days[k] = days
@@ -257,11 +257,10 @@ def m2_signals(args, client, kept, vol, hn_titles, steam_names, tok):
 
 def m3_serp(args, client, shortlist):
     serp_rows = []
-    domain_days = {}
-    domain_archive = {}
-    domain_rd = {}
+    memo = {}
     paid_counts = {}
     ai_flags = {}
+    boot = domain_audit.bootstrap(client)
     for wi, word in enumerate(shortlist):
         payload = [{"keyword": word, "depth": 20, "location_code": 2840, "language_code": "en"}]
         if wi < 4:
@@ -273,20 +272,21 @@ def m3_serp(args, client, shortlist):
         paid_counts[word] = sum(1 for it in items if it.get("type") == "paid")
         ai_flags[word] = ("yes" if has_ai else "no") if wi < 4 else "na"
         for it in organic:
-            domain = it.get("domain") or ""
-            if domain not in domain_days:
-                d = domain_audit.rdap(client, domain)
-                domain_days[domain] = d
-                domain_archive[domain] = domain_audit.first_archive(client, domain)
-                if isinstance(d, int) and d <= 730:
-                    bl = client.call(P["bl"], [{"target": domain}])
+            host = domain_audit.host_of(it)
+            reg = domain_audit.registrable(host)
+            if reg not in memo:
+                days = domain_audit.rdap(client, host)
+                archive = domain_audit.first_archive(client, host)
+                rd = "na"
+                if isinstance(days, int) and days <= 730 and reg.rsplit(".", 1)[-1] in boot:
+                    bl = client.call(P["bl"], [{"target": reg}])
                     res = client.results(bl)
-                    domain_rd[domain] = str(res[0].get("referring_domains")) if res else "na"
-                else:
-                    domain_rd[domain] = "na"
-            reg = str(domain_days[domain]) if isinstance(domain_days[domain], int) else domain_days[domain]
-            serp_rows.append((word, str(it.get("rank_absolute")), domain, it.get("url") or "", it.get("title") or "",
-                              "", reg, domain_archive[domain], domain_rd[domain], ai_flags[word]))
+                    rd = str(res[0].get("referring_domains")) if res else "na"
+                memo[reg] = (days, archive, rd)
+            days, archive, rd = memo[reg]
+            reg_str = str(days) if isinstance(days, int) else days
+            serp_rows.append((word, str(it.get("rank_absolute")), host, it.get("url") or "", it.get("title") or "",
+                              "", reg_str, archive, rd, ai_flags[word]))
     return serp_rows, paid_counts
 
 
@@ -295,10 +295,19 @@ def cmd_run(args, client):
     out = resolve_out(args, direction)
     if not args.yes or not os.path.isfile(os.path.join(out, "00-quote.json")):
         return 3
-    open(os.path.join(out, "error.log"), "w", encoding="utf-8").close()
     os.makedirs(out, exist_ok=True)
+    open(os.path.join(out, "error.log"), "w", encoding="utf-8").close()
+    client.log_path = os.path.join(out, "calls.jsonl")
+    open(client.log_path, "w", encoding="utf-8").close()
     seeds = [direction] + [s.strip() for s in args.seeds.split(",") if s.strip()]
     con = get_cache(args)
+
+    balance_before = None
+    prices_from = "none"
+    if not args.free:
+        balance_before = client.balance()
+        client.prices()
+        prices_from = client.prices_from
 
     seed_rows, hn_titles, steam_names = m1_seeds(args, client, direction, seeds)
     write_tsv(os.path.join(out, "01-seeds.tsv"), ["seed", "source"], seed_rows)
@@ -326,7 +335,6 @@ def cmd_run(args, client):
         _, probe, ac, tables, young, tld_days, hos, new_words, shortlist = m2_signals(
             args, client, kept, vol, hn_titles, steam_names, gate_report.last_token(direction))
 
-    # 03-volume.tsv
     vol_rows = []
     for k in kept:
         v = vol[k]
@@ -337,30 +345,28 @@ def cmd_run(args, client):
         vol_rows.append(row)
     write_tsv(os.path.join(out, "03-volume.tsv"), VOLUME_COLS, vol_rows)
 
-    # M3 SERP
     serp_rows, paid_counts = m3_serp(args, client, shortlist)
     write_tsv(os.path.join(out, "04-serp-audit.tsv"), SERP_COLS, serp_rows)
 
-    # facts.json
     porkbun = domain_audit.porkbun_prices(client)
     facts = {}
     for k in shortlist:
-        names = domain_audit.store_names(client, domain_audit.stem(k))
+        steam_hits, itunes_hits = domain_audit.store_names(client, domain_audit.domain_name(k))
         v = vol[k]
         facts[k] = {
             "autocomplete_count": ac.get(k, 0), "new14": young.get(k, 0), "hn_or_steam": hos.get(k, "no"),
             "tld_table": tables.get(k, {}), "tld_days": tld_days.get(k, {}),
             "paid_count": paid_counts.get(k, 0),
-            "store": {"steam": names[0], "itunes": names[1], "hit": names[2]},
+            "store": {"steam": steam_hits, "itunes": itunes_hits, "hit": bool(steam_hits or itunes_hits), "hits": steam_hits + itunes_hits},
             "volume": v["volume"], "cpc": v["cpc"], "competition": v["competition"], "source": v["source"],
-            "months": v["months"], "extremely_new": "yes" if k in new_words else "no", "signals": "" if k not in probe else "autocomplete_count=%d;new_domains_14d=%d;hn_or_steam=%s" % (ac[k], young[k], hos[k]),
-            "porkbun": porkbun,
+            "months": v["months"], "extremely_new": "yes" if k in new_words else "no",
+            "signals": "" if k not in probe else "autocomplete_count=%d;new_domains_14d=%d;hn_or_steam=%s" % (ac[k], young[k], hos[k]),
+            "porkbun": porkbun, "archive_verdict": domain_audit.archive_verdict(client, domain_audit.domain_name(k)),
         }
     facts_doc = {"direction": direction, "mode": "free" if args.free else "paid",
                  "shortlist": shortlist, "new_words": new_words, "facts": facts}
     write_json(os.path.join(out, "facts.json"), facts_doc)
 
-    # watch.md
     watch_dir = os.path.join("niche-scout")
     os.makedirs(watch_dir, exist_ok=True)
     for k in new_words:
@@ -368,7 +374,7 @@ def cmd_run(args, client):
             f.write("%s\t%s\t%s\n" % (_today(), k, "autocomplete_count=%d;new_domains_14d=%d;hn_or_steam=%s" % (ac[k], young[k], hos[k])))
 
     con.close()
-    return cmd_decide(args, client, spend_reset=False)
+    return cmd_decide(args, client, balance_before, prices_from)
 
 
 def _true_sites(serp_rows):
@@ -389,7 +395,7 @@ def _true_sites(serp_rows):
     return sites
 
 
-def cmd_decide(args, client, spend_reset=True):
+def cmd_decide(args, client, balance_before=None, prices_from=None):
     direction = args.direction
     out = resolve_out(args, direction)
     if not os.path.isfile(os.path.join(out, "04-serp-audit.tsv")) or not os.path.isfile(os.path.join(out, "facts.json")):
@@ -404,19 +410,20 @@ def cmd_decide(args, client, spend_reset=True):
     if mode != "free" and serp_rows:
         sites = _true_sites(serp_rows)
         for domain in sites:
-            data = client.call(P["ranked"], [{"target": domain, "location_code": 2840, "language_code": "en", "limit": 100}])
+            reg = domain_audit.registrable(domain)
+            data = client.call(P["ranked"], [{"target": reg, "location_code": 2840, "language_code": "en", "limit": 100}])
             for it in client.items(data):
                 kd = it.get("keyword_data") or {}
                 si = (it.get("ranked_serp_element") or {}).get("serp_item") or {}
                 comp_rows.append((domain, "ranked", kd.get("keyword") or "", str(si.get("rank_absolute")), str(si.get("etv")), ""))
         for domain in sites[:1]:
-            data = client.call(P["comp"], [{"target": domain, "location_code": 2840, "language_code": "en", "limit": 20}])
+            reg = domain_audit.registrable(domain)
+            data = client.call(P["comp"], [{"target": reg, "location_code": 2840, "language_code": "en", "limit": 20}])
             for it in client.items(data):
                 etv = ((it.get("full_domain_metrics") or {}).get("organic") or {}).get("etv", "")
                 comp_rows.append((it.get("domain") or "", "competitors", "", "", str(etv), ""))
     write_tsv(os.path.join(out, "05-competitors.tsv"), COMP_COLS, comp_rows)
 
-    # score
     tool_rows = [r for r in serp_rows if r.get("kind") == "tool"]
     dims_map = {}
     for k in shortlist:
@@ -425,7 +432,6 @@ def cmd_decide(args, client, spend_reset=True):
         dims_map[k] = (d, total, ok)
     passed = sorted([k for k in shortlist if dims_map[k][2]], key=lambda k: (-dims_map[k][1], k))[:3]
 
-    write_tsv(os.path.join(out, "06-matrix.html"), ["html"], [])
     with open(os.path.join(out, "06-matrix.html"), "w", encoding="utf-8", newline="\n") as f:
         f.write(gate_report.matrix(shortlist, dims_map))
 
@@ -437,23 +443,26 @@ def cmd_decide(args, client, spend_reset=True):
     with open(os.path.join(out, "07-decision.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(gate_report.decision(direction, mode, shortlist, dims_map, passed, facts, porkbun))
 
-    # spend.json
     prev_calls = []
     prev_balance_before = None
+    prev_prices_from = "none"
     prev_spend_path = os.path.join(out, "spend.json")
     if os.path.isfile(prev_spend_path):
         prev = read_json(prev_spend_path)
         prev_calls = prev.get("calls") or []
         prev_balance_before = prev.get("balance_before")
+        prev_prices_from = prev.get("prices_from", "none")
     all_calls = prev_calls + client.calls
     actual = sum(float(c.get("cost") or 0) for c in all_calls)
-    balance_before = prev_balance_before if prev_balance_before is not None else (client.balance() if mode != "free" else None)
+    if balance_before is None:
+        balance_before = prev_balance_before if prev_balance_before is not None else (client.balance() if mode != "free" else None)
+    if prices_from is None:
+        prices_from = prev_prices_from if prev_prices_from != "none" else client.prices_from
     balance_after = client.balance() if mode != "free" else None
     spend = {"mode": mode, "actual_usd": actual, "balance_before": balance_before, "balance_after": balance_after,
-             "calls": all_calls, "prices_from": client.prices_from}
+             "calls": all_calls, "prices_from": prices_from}
     write_json(os.path.join(out, "spend.json"), spend)
 
-    # error.log
     if client.errors:
         with open(os.path.join(out, "error.log"), "a", encoding="utf-8", newline="\n") as f:
             for e in client.errors:

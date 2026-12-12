@@ -165,10 +165,13 @@ def decision(direction, mode, shortlist, dims_map, passed, facts, tld_prices):
             f = facts.get(k) or {}
             table = f.get("tld_table") or {}
             price = "/".join(str(tld_prices.get(t, "unknown")) for t in ("com", "io", "ai"))
+            store = f.get("store") or {}
+            steam_hits = "、".join(store.get("steam") or []) or "无"
+            itunes_hits = "、".join(store.get("itunes") or []) or "无"
+            archive = f.get("archive_verdict") or "无"
             lines.append("| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |" % (
                 k, table.get("com", ""), table.get("io", ""), table.get("ai", ""), table.get("app", ""),
-                table.get("co", ""), table.get("net", ""), table.get("org", ""), price, "none",
-                "是" if (f.get("store") or {}).get("steam") else "否", "是" if (f.get("store") or {}).get("itunes") else "否"))
+                table.get("co", ""), table.get("net", ""), table.get("org", ""), price, archive, steam_hits, itunes_hits))
     else:
         lines.append("没有过线词 不建议买任何域名")
     lines.append("")
