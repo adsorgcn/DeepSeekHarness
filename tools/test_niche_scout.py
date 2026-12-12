@@ -1,11 +1,14 @@
 # -*- coding: utf-8 -*-
-"""niche-scout 随书脚本的行为测试 1.2（纯标准库、零网络、零钥匙、夹具驱动）。
+"""niche-scout 随书脚本的行为测试 1.3（纯标准库、零网络、零钥匙、夹具驱动）。
 
-二十项契约（T01 到 T20）加三十项行为（T21 到 T50）。行为项的期望值全部从 scripts/fixtures/ 现算：
+二十项契约（T01 到 T20）加三十二项行为（T21 到 T52）。行为项的期望值全部从 scripts/fixtures/ 现算：
 脚本必须按内层书 M1 到 M5 的算法从同一份夹具得出同样的候选、月搜、入围、前排、五维分与首行。
 十七份夹具按 sha256 钉死：DataForSEO 沙盒与一份 live 的 organic 真响应（Google 现在把结果链接包成 google.com/goto，
 真实主机名在 breadcrumb 里）、IANA 的 RDAP 引导表、六个免钥源。脚本每一次出站都记进 <out>/calls.jsonl，
 测试据此核请求的字段名、任务数、RDAP 的服务器与可注册域名。
+1.3 加两项：--sandbox 用自己的月缓存文件 niche-scout/cache.sandbox.sqlite，沙盒的假数据不再污染 live 的缓存（T51）；
+organic 行的 url 是 google.com/goto 转发而 breadcrumb 与 website_name 都认不出主机时，domain 写 unknown，不查 RDAP 不查存档，
+不参与竞争分（T52）。
 
 用法: python -X utf8 tools/test_niche_scout.py （工作目录=仓库根）
 """
@@ -175,7 +178,11 @@ def host_of(item):
         if re.fullmatch(r"[a-z0-9.-]+\.[a-z]{2,}", wn):
             host = wn
     if not host:
-        host = str(item.get("domain") or "").strip().lower()
+        u = urllib.parse.urlsplit(str(item.get("url") or ""))
+        uh = (u.hostname or "").lower()
+        uh = uh[4:] if uh.startswith("www.") else uh
+        if not (uh == "google.com" and u.path.startswith("/goto")):
+            host = str(item.get("domain") or "").strip().lower()
     return host[4:] if host.startswith("www.") else host
 
 
@@ -278,7 +285,7 @@ class Expect:
         self.rd = fixture("backlinks_summary_live", fix_dir)["tasks"][0]["result"][0]["referring_domains"]
         og = fixture("serp_google_organic_live_advanced", fix_dir)["tasks"][0]["result"][0]["items"]
         self.organic = [it for it in og if it.get("type") == "organic"]
-        self.hosts = [host_of(it) for it in self.organic]
+        self.hosts = [host_of(it) or "unknown" for it in self.organic]
         self.ai = any(it.get("type") == "ai_overview" for it in og)
         self.paid = sum(1 for it in og if it.get("type") == "paid")
         self.ac = sum(1 for it in fixture("serp_google_autocomplete_live_advanced", fix_dir)["tasks"][0]["result"][0]["items"] if it.get("type") == "autocomplete")
@@ -343,10 +350,10 @@ class Expect:
         self.young_domains = sorted({registrable(h) for h in self.hosts if registrable(h).rsplit(".", 1)[-1] in self.boot and self.days <= 730})
 
     def host_days(self, host):
-        return str(self.days) if registrable(host).rsplit(".", 1)[-1] in self.boot else "unknown"
+        return str(self.days) if host != "unknown" and registrable(host).rsplit(".", 1)[-1] in self.boot else "unknown"
 
     def host_rd(self, host):
-        return str(self.rd) if (registrable(host).rsplit(".", 1)[-1] in self.boot and self.days <= 730) else "na"
+        return str(self.rd) if (host != "unknown" and registrable(host).rsplit(".", 1)[-1] in self.boot and self.days <= 730) else "na"
 
     def dims_for(self, k, tool_rows):
         v = self.vol[k]
@@ -565,9 +572,9 @@ try:
         exp_serp = []
         for i, k in enumerate(E.shortlist):
             for it, host in zip(E.organic, E.hosts):
-                exp_serp.append((k, str(it.get("rank_absolute")), host, E.host_days(host), E.archive, E.host_rd(host), ("yes" if E.ai else "no") if i < 4 else "na"))
+                exp_serp.append((k, str(it.get("rank_absolute")), host, E.host_days(host), "unknown" if host == "unknown" else E.archive, E.host_rd(host), ("yes" if E.ai else "no") if i < 4 else "na"))
         got_serp = [(x["keyword"], x["rank"], x["domain"], x["registered_days"], x["first_archive"], x["referring_domains"], x["ai_overview"]) for x in srows]
-        check("T26 04-serp-audit.tsv: organic rows only, for every shortlisted word in order; domain is the real host from breadcrumb; registered_days from the authoritative rdap (unknown when the suffix has no server); first_archive from the cdx; referring_domains for domains registered within two years; ai_overview yes/no for the first four words else na",
+        check("T26 04-serp-audit.tsv: organic rows only, for every shortlisted word in order; domain is the real host from breadcrumb (unknown for a goto row with no host); registered_days from the authoritative rdap (unknown when the suffix has no server or the host is unknown); first_archive from the cdx (unknown for an unknown host); referring_domains for domains registered within two years; ai_overview yes/no for the first four words else na",
               got_serp == exp_serp and all(x["kind"] == "" for x in srows), f"got={got_serp[:3]} n={len(got_serp)} exp={exp_serp[:3]} n={len(exp_serp)}")
         F = jl(os.path.join(out_paid, "facts.json")) if os.path.isfile(os.path.join(out_paid, "facts.json")) else {}
         fk = F.get("facts") or {}
@@ -684,7 +691,7 @@ try:
         ok43 = [c["payload"][0].get("keyword") for c in serp_calls] == E.shortlist and all(c["payload"][0].get("depth") == 20 and c["payload"][0].get("location_code") == 2840 for c in serp_calls) \
             and [bool(c["payload"][0].get("load_async_ai_overview")) for c in serp_calls] == [i < 4 for i in range(len(E.shortlist))]
         check("T43 organic SERP requests: one per shortlisted word in order, depth 20, load_async_ai_overview only on the first four", ok43, f"calls={json.dumps([c.get('payload') for c in serp_calls], ensure_ascii=False)[:400]}")
-        check("T44 04 domain column is the real host taken from breadcrumb, then website_name, then domain (google.com/goto links are not the site); never with www.; at least one real host recovered",
+        check("T44 04 domain column is the real host taken from breadcrumb, then website_name, then the domain field unless the url is a google.com/goto redirect (then unknown, never google.com); never with www.; at least one real host recovered",
               [x["domain"] for x in srows[:len(E.hosts)]] == E.hosts and all(not x["domain"].startswith("www.") for x in srows) and any(h != "google.com" for h in E.hosts), f"got={[x['domain'] for x in srows[:6]]} exp={E.hosts[:6]}")
         rdap_calls = [c for c in log if c.get("kind") == "free" and c.get("name") == "rdap_domain"]
         boot_calls = [c for c in log if c.get("kind") == "free" and c.get("name") == "rdap_bootstrap"]
@@ -746,6 +753,34 @@ try:
         check("T50 a co.uk host: the 04 domain is pizzapilgrims.co.uk (www stripped) and its RDAP request goes to the uk server with the three-label registrable domain",
               r.returncode == 0 and sD and sD[0]["domain"] == "pizzapilgrims.co.uk" and uk_calls and all(c["url"] == uk_base + "domain/pizzapilgrims.co.uk" for c in uk_calls) and sD[0]["registered_days"] == str(E.days),
               f"rc={r.returncode} dom={sD[0]['domain'] if sD else None} uk={[c.get('url') for c in uk_calls][:2]} base={uk_base}")
+        unk_idx = [i for i, h in enumerate(E.hosts) if h == "unknown"]
+        unk_rows = [x for x in srows if x["domain"] == "unknown"]
+        look_google = [c for c in log if c.get("kind") == "free" and c.get("name") in ("rdap_domain", "archive_cdx") and "google.com" in c.get("url", "")]
+        check("T51 an organic row whose url is a google.com/goto redirect and whose breadcrumb and website_name hold no host reads unknown in domain, registered_days and first_archive and na in referring_domains; nothing is looked up for google.com; no row is google.com; the fixture holds at least one such row",
+              unk_idx and len(unk_rows) == len(unk_idx) * len(E.shortlist) and all(x["registered_days"] == "unknown" and x["first_archive"] == "unknown" and x["referring_domains"] == "na" for x in unk_rows)
+              and not look_google and not any(x["domain"] == "google.com" for x in srows), f"unk_idx={unk_idx} rows={len(unk_rows)} google_lookups={[c.get('url') for c in look_google][:3]} domains={sorted(set(x['domain'] for x in srows))[:8]}")
+        con = sqlite3.connect(cache_p)
+        n_before = con.execute("select count(*) from volume_cache").fetchone()[0]
+        cached_dir = con.execute("select 1 from volume_cache where keyword=? and month=?", (DIRECTION.lower(), datetime.date.today().strftime("%Y-%m"))).fetchone() is not None
+        con.close()
+        outS = os.path.join(tmp, "paidS")
+        rq = run(["quote", "--direction", DIRECTION, "--seeds", SEEDS, "--sandbox", "--mock", FIX, "--out", outS], tmp)
+        qS = jl(os.path.join(outS, "00-quote.json")) if os.path.isfile(os.path.join(outS, "00-quote.json")) else {}
+        volS = [p for p in qS.get("plan", []) if p.get("step") == "volume"]
+        rS = run(["run", "--direction", DIRECTION, "--seeds", SEEDS, "--sandbox", "--mock", FIX, "--out", outS, "--yes"], tmp)
+        sS = jl(os.path.join(outS, "spend.json")) if os.path.isfile(os.path.join(outS, "spend.json")) else {}
+        sand_p = os.path.join(tmp, "niche-scout", "cache.sandbox.sqlite")
+        tablesS = []
+        if os.path.isfile(sand_p):
+            con = sqlite3.connect(sand_p)
+            tablesS = [x[0] for x in con.execute("select name from sqlite_master where type='table'")]
+            con.close()
+        con = sqlite3.connect(cache_p)
+        n_after = con.execute("select count(*) from volume_cache").fetchone()[0]
+        con.close()
+        check("T52 --sandbox keeps its own month cache niche-scout/cache.sandbox.sqlite: with the direction already cached in cache.sqlite the sandbox quote still prices the volume step at one task, the sandbox run still calls search_volume, cache.sqlite is left untouched and the sandbox file holds a volume_cache table",
+              cached_dir and rq.returncode == 0 and volS and volS[0].get("tasks") == 1 and rS.returncode == 0 and any(c["path"] == P["vol"] for c in sS.get("calls", [])) and n_after == n_before and "volume_cache" in tablesS,
+              f"cached_dir={cached_dir} rc={rq.returncode}/{rS.returncode} vol_step={volS} vol_calls={sum(1 for c in sS.get('calls', []) if c['path'] == P['vol'])} rows={n_before}->{n_after} sandbox_tables={tablesS} {rS.stderr[-300:]}")
 finally:
     shutil.rmtree(tmp, ignore_errors=True)
 
