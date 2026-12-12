@@ -6,6 +6,7 @@
 - 夹具换了一份（serp_google_organic_live_advanced 换成 live 真响应，domain/url 是 google.com/goto、breadcrumb 里才是站）加了一份（free_rdap_bootstrap，IANA 引导表）
 - 测试升 1.2 五十项，新增十项核请求本身：字段名、任务数、单词 item_types、RDAP 权威服务器与可注册域名、任务级失败进 error.log、余额先读、prices_from、co.uk 主机
 - 来源 2026-12-12 owner「先把书的事情处理掉」
+- 2026-12-12 货架钉官方插件 dsh-plugin-niche-scout 0.1.0（npm integrity、发包提交 7e6cb32、标签 v0.1.0 由 market_admit 核过，npm test 11/11，仓库 adsorgcn/dsh-plugin-niche-scout MIT，作者 iLang Inc.）：找新词的书、技能与四个标准库脚本随包带，与工具包 v1.1.88 一字不差；官方索引加 niche-scout 分类；市场页由 market_build 重生成，官方插件 6 个；落地页计数跟上。来源：2026-12-11 owner「过」
 
 **v1.1.87** · 2026-12-12 · 找新词修复：随书脚本在真响应上跑通，夹具换成 DataForSEO 沙盒与免钥源的真响应，测试升 1.1 四十项行为测试（DSH-NICHE-SCOUT-FIX-F1-F4）
 

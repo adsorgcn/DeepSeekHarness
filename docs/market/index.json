@@ -39,6 +39,12 @@
           "en": "Site templates",
           "zh": "建站模板"
         }
+      },
+      "niche-scout": {
+        "title": {
+          "en": "Niche Scout",
+          "zh": "找新词"
+        }
       }
     }
   },
@@ -82,7 +88,6 @@
             "dsh": ">=0.2.1-rc.5 <0.3.0"
           }
         },
-
         {
           "version": "0.3.10",
           "publishTimestamp": 1796447028,
@@ -334,7 +339,6 @@
             "dsh": ">=0.2.1-rc.5 <0.3.0"
           }
         },
-
         {
           "version": "0.1.0",
           "publishTimestamp": 1795605010,
@@ -386,7 +390,6 @@
             "dsh": ">=0.2.1-rc.5 <0.3.0"
           }
         },
-
         {
           "version": "0.1.3",
           "publishTimestamp": 1796375746,
@@ -462,6 +465,47 @@
         {
           "version": "1.0.0",
           "publishTimestamp": 1796718972,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-plugin-niche-scout",
+      "title": {
+        "en": "Niche Scout",
+        "zh": "找新词"
+      },
+      "description": {
+        "en": "Say one phrase: it quotes first and spends only after you nod, measures volume, the US top 20, young competitors and domain availability, then a hard five-dimension verdict; you buy the domain.",
+        "zh": "说一句「找新词」，先报价你点头才花钱，把月搜、前二十名、对标新站与域名占用量出来，五维硬判，零过线首行劝退；域名你自己买。"
+      },
+      "author": "iLang Inc.",
+      "homepage": "https://dsh.ilang.guide/",
+      "repository": {
+        "url": "https://github.com/adsorgcn/dsh-plugin-niche-scout"
+      },
+      "metadata": {
+        "category": "niche-scout",
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "dsh-plugin",
+          "ilang",
+          "niche",
+          "keyword-research",
+          "找新词",
+          "dataforseo"
+        ]
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1797051576,
           "source": {
             "type": "npm"
           },

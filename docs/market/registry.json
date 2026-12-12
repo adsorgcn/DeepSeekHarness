@@ -42,7 +42,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "get": "kit"
     },
@@ -70,7 +70,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 4,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "get": "kit"
     },
@@ -102,7 +102,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "get": "kit"
     },
@@ -134,7 +134,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "get": "kit"
     },
@@ -162,7 +162,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "AI全球自媒体",
       "get": "kit",
@@ -198,7 +198,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "出片",
       "get": "kit",
@@ -236,7 +236,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "云端分身",
       "get": "kit",
@@ -272,7 +272,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "一稿多发",
       "get": "kit",
@@ -308,7 +308,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "爆文公式",
       "get": "kit",
@@ -352,7 +352,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "SEO 体检",
       "get": "kit",
@@ -388,7 +388,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "本机出片",
       "get": "kit",
@@ -424,7 +424,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "论文链",
       "get": "kit",
@@ -463,7 +463,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "找新词",
       "get": "kit",
@@ -504,7 +504,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-11"
+        "at": "2026-12-12"
       },
       "say": "SEM",
       "get": "kit",
@@ -716,6 +716,45 @@
       "get": "npm",
       "admitted_by": "@SUN",
       "admitted_on": "2026-12-08"
+    },
+    {
+      "kind": "plugin",
+      "name": "dsh-plugin-niche-scout",
+      "title": {
+        "zh": "找新词",
+        "en": "Niche Scout"
+      },
+      "description": {
+        "zh": "说一句「找新词」或「找新站」，DSH 装上这本书、它的技能和四个标准库脚本：先报价，你点头才花钱；扩词、十二个月的月搜、美区前二十名、对标新站的真实流量词、外链真伪、域名与商店占用全部量出来，一页结论五维各两分，竞争不满两分或总分不满七分不押，零过线首行劝退，过线最多押三个，候选域名五检；域名你自己买。搜索数据只走 DataForSEO 官方接口，用你自己的钥匙；没钥匙先走探路档。",
+        "en": "Say one phrase and DeepSeek Harness gains the Niche Scout book, its skill and four standard-library scripts: it quotes first and spends only after you nod; it expands the seed, pulls twelve months of search volume, the clean US top 20, the real traffic keywords of the young sites already ranking, their backlink profile, and domain and store availability; a one-page verdict scores five dimensions two points each, names at most three bets or says plainly that nothing passed; you buy the domain. Search data comes only through the official DataForSEO API with your own key; without a key it runs a free scouting pass."
+      },
+      "version": "0.1.0",
+      "author": "iLang Inc.",
+      "license": "MIT",
+      "manifest": "skills/zhao-xinci/SKILL.md",
+      "procedure": "books/BOOK.md",
+      "upstream": {
+        "repo": "https://github.com/adsorgcn/dsh-plugin-niche-scout",
+        "commit": "7e6cb32ef8c38f2feab68590990781378e6401e9",
+        "tag": "v0.1.0"
+      },
+      "npm": {
+        "name": "dsh-plugin-niche-scout",
+        "version": "0.1.0",
+        "integrity": "sha512-YHvCrE6Q7im5NLsFYrdOpkEkynR/UaFz8x6SFVEeolXJQf0EYQpxtkYMNWTVkeevOXB9iVGYjTVI1JLNR2ReiA==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-niche-scout/-/dsh-plugin-niche-scout-0.1.0.tgz",
+        "publishedAt": "2026-12-12T04:59:36.106Z"
+      },
+      "validated": {
+        "tool": "npm test",
+        "tests": 11,
+        "failed": 0,
+        "at": "2026-12-12"
+      },
+      "say": "找新词",
+      "get": "npm",
+      "admitted_by": "@SUN",
+      "admitted_on": "2026-12-12"
     }
   ]
 }
