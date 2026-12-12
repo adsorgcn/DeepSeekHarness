@@ -1,5 +1,12 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.88** · 2026-12-12 · 找新词修复二：真机一轮查出的四处改掉，前排域名从 breadcrumb 取、RDAP 走 IANA 引导的权威服务器、扩词请求按接口文档、任务级错误进日志；测试升 1.2 五十项核请求本身（DSH-NICHE-SCOUT-FIX2-F1-F4）
+
+- 真机一轮（方向 pocket notebook，实花 0.112 美元）查出的四处：keyword_suggestions 要单数 keyword 字段、google_trends 的 queries_list 只给单词任务、Google 把 organic 链接包成 google.com/goto 所以真实站名在 breadcrumb、rdap.org 转发器会 429 且对 io/co 误判未注册
+- 夹具换了一份（serp_google_organic_live_advanced 换成 live 真响应，domain/url 是 google.com/goto、breadcrumb 里才是站）加了一份（free_rdap_bootstrap，IANA 引导表）
+- 测试升 1.2 五十项，新增十项核请求本身：字段名、任务数、单词 item_types、RDAP 权威服务器与可注册域名、任务级失败进 error.log、余额先读、prices_from、co.uk 主机
+- 来源 2026-12-12 owner「先把书的事情处理掉」
+
 **v1.1.87** · 2026-12-12 · 找新词修复：随书脚本在真响应上跑通，夹具换成 DataForSEO 沙盒与免钥源的真响应，测试升 1.1 四十项行为测试（DSH-NICHE-SCOUT-FIX-F1-F4）
 
 - 十六份夹具换成本书钉死的真响应（DataForSEO 沙盒 + 免钥源），只删脚本用不到的字段，键名数值一个字没改
