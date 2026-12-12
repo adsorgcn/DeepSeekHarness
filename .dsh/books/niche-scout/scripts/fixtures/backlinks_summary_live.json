@@ -1,40 +1,123 @@
 {
-  "version": "0.1.20240626",
-  "status_code": 20000,
-  "status_message": "Ok.",
-  "time": "0.0100 sec.",
-  "cost": 0.024,
-  "tasks_count": 1,
-  "tasks_error": 0,
-  "tasks": [
+ "version": "0.1.20261210",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "time": "0 sec.",
+ "cost": 0,
+ "tasks_count": 1,
+ "tasks_error": 0,
+ "tasks": [
+  {
+   "id": "12120233-2624-0265-2000-386d44423f3d",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "0 sec.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "backlinks",
+    "summary",
+    "live"
+   ],
+   "data": {
+    "api": "backlinks",
+    "function": "summary",
+    "target": "fieldnotesbrand.com"
+   },
+   "result": [
     {
-      "id": "fixture",
-      "status_code": 20000,
-      "status_message": "Ok.",
-      "time": "0.0100 sec.",
-      "cost": 0.024,
-      "result_count": 1,
-      "path": [
-        "backlinks",
-        "summary",
-        "live"
+     "target": "dataforseo.com",
+     "first_seen": "2019-01-15 23:54:14 +00:00",
+     "lost_date": null,
+     "rank": 60,
+     "backlinks": 102948,
+     "backlinks_spam_score": 23,
+     "crawled_pages": 257032,
+     "info": {
+      "server": "cloudflare",
+      "cms": "wordpress",
+      "platform_type": [
+       "organization"
       ],
-      "data": {
-        "api": "fixture"
-      },
-      "result": [
-        {
-          "target": "notebookcover.example",
-          "items_count": 1,
-          "items": [
-            {
-              "domain": "notebookcover.example",
-              "referring_links": 12,
-              "referring_domains": 4
-            }
-          ]
-        }
-      ]
+      "ip_address": "104.26.6.202",
+      "country": "US",
+      "is_ip": false,
+      "target_spam_score": 12
+     },
+     "internal_links_count": 3488501,
+     "external_links_count": 10613303,
+     "broken_backlinks": 2295,
+     "broken_pages": 192,
+     "referring_domains": 3954,
+     "referring_domains_nofollow": 0,
+     "referring_main_domains": 3773,
+     "referring_main_domains_nofollow": 0,
+     "referring_ips": 2897,
+     "referring_subnets": 1600,
+     "referring_pages": 94267,
+     "referring_pages_nofollow": 0,
+     "referring_links_tld": {
+      "de": 63964,
+      "com": 11062,
+      "jetzt": 6626,
+      "ai": 1653,
+      "net": 1604,
+      "io": 1179,
+      "dev": 1172,
+      "pl": 1130,
+      "org": 745,
+      "one": 642
+     },
+     "referring_links_types": {
+      "anchor": 73436,
+      "image": 12041,
+      "redirect": 8787,
+      "canonical": 3
+     },
+     "referring_links_attributes": {
+      "noopener": 9099,
+      "noreferrer": 5223,
+      "sponsored": 127,
+      "external": 60,
+      "bookmark": 3,
+      "ugc": 3
+     },
+     "referring_links_platform_types": {
+      "organization": 65785,
+      "unknown": 17543,
+      "blogs": 4976,
+      "cms": 4494,
+      "news": 1233,
+      "ecommerce": 1019,
+      "message-boards": 61
+     },
+     "referring_links_semantic_locations": {
+      "": 76718,
+      "article": 6584,
+      "section": 6540,
+      "main": 2501,
+      "footer": 529,
+      "header": 467,
+      "details": 325,
+      "aside": 294,
+      "figcaption": 213,
+      "figure": 86
+     },
+     "referring_links_countries": {
+      "DE": 64427,
+      "": 17532,
+      "US": 2848,
+      "AI": 1655,
+      "IO": 1606,
+      "WW": 1352,
+      "PL": 1272,
+      "UA": 1069,
+      "CC": 413,
+      "CA": 238
+     }
     }
-  ]
+   ]
+  }
+ ]
 }

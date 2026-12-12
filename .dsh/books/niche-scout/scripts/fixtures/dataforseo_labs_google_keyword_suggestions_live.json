@@ -1,176 +1,125 @@
 {
-  "version": "0.1.20240626",
-  "status_code": 20000,
-  "status_message": "Ok.",
-  "time": "0.0100 sec.",
-  "cost": 0.012,
-  "tasks_count": 1,
-  "tasks_error": 0,
-  "tasks": [
+ "version": "0.1.20261210",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "time": "0 sec.",
+ "cost": 0,
+ "tasks_count": 1,
+ "tasks_error": 0,
+ "tasks": [
+  {
+   "id": "12120233-2624-0399-2000-28b9a2cc85fd",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "0 sec.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "dataforseo_labs",
+    "google",
+    "keyword_suggestions",
+    "live"
+   ],
+   "data": {
+    "api": "dataforseo_labs",
+    "function": "keyword_suggestions",
+    "se_type": "google",
+    "keyword": "pocket notebook",
+    "location_code": 2840,
+    "language_code": "en",
+    "limit": 10
+   },
+   "result": [
     {
-      "id": "fixture",
-      "status_code": 20000,
-      "status_message": "Ok.",
-      "time": "0.0100 sec.",
-      "cost": 0.012,
-      "result_count": 1,
-      "path": [
-        "dataforseo_labs",
-        "google",
-        "keyword_suggestions",
-        "live"
-      ],
-      "data": {
-        "api": "fixture"
-      },
-      "result": [
-        {
-          "seed_keyword": "pocket notebook",
-          "items_count": 2,
-          "items": [
-            {
-              "keyword": "pocket notebook cover",
-              "keyword_info": {
-                "search_volume": 120,
-                "cpc": 1.5,
-                "competition": "LOW",
-                "monthly_searches": [
-                  {
-                    "year": 2026,
-                    "month": 1,
-                    "search_volume": 110
-                  },
-                  {
-                    "year": 2026,
-                    "month": 2,
-                    "search_volume": 120
-                  },
-                  {
-                    "year": 2026,
-                    "month": 3,
-                    "search_volume": 130
-                  },
-                  {
-                    "year": 2026,
-                    "month": 4,
-                    "search_volume": 140
-                  },
-                  {
-                    "year": 2026,
-                    "month": 5,
-                    "search_volume": 150
-                  },
-                  {
-                    "year": 2026,
-                    "month": 6,
-                    "search_volume": 160
-                  },
-                  {
-                    "year": 2026,
-                    "month": 7,
-                    "search_volume": 170
-                  },
-                  {
-                    "year": 2026,
-                    "month": 8,
-                    "search_volume": 180
-                  },
-                  {
-                    "year": 2026,
-                    "month": 9,
-                    "search_volume": 190
-                  },
-                  {
-                    "year": 2026,
-                    "month": 10,
-                    "search_volume": 200
-                  },
-                  {
-                    "year": 2026,
-                    "month": 11,
-                    "search_volume": 210
-                  },
-                  {
-                    "year": 2026,
-                    "month": 12,
-                    "search_volume": 220
-                  }
-                ]
-              }
-            },
-            {
-              "keyword": "pocket notebook with pen",
-              "keyword_info": {
-                "search_volume": 80,
-                "cpc": 1.2,
-                "competition": "LOW",
-                "monthly_searches": [
-                  {
-                    "year": 2026,
-                    "month": 1,
-                    "search_volume": 110
-                  },
-                  {
-                    "year": 2026,
-                    "month": 2,
-                    "search_volume": 120
-                  },
-                  {
-                    "year": 2026,
-                    "month": 3,
-                    "search_volume": 130
-                  },
-                  {
-                    "year": 2026,
-                    "month": 4,
-                    "search_volume": 140
-                  },
-                  {
-                    "year": 2026,
-                    "month": 5,
-                    "search_volume": 150
-                  },
-                  {
-                    "year": 2026,
-                    "month": 6,
-                    "search_volume": 160
-                  },
-                  {
-                    "year": 2026,
-                    "month": 7,
-                    "search_volume": 170
-                  },
-                  {
-                    "year": 2026,
-                    "month": 8,
-                    "search_volume": 180
-                  },
-                  {
-                    "year": 2026,
-                    "month": 9,
-                    "search_volume": 190
-                  },
-                  {
-                    "year": 2026,
-                    "month": 10,
-                    "search_volume": 200
-                  },
-                  {
-                    "year": 2026,
-                    "month": 11,
-                    "search_volume": 210
-                  },
-                  {
-                    "year": 2026,
-                    "month": 12,
-                    "search_volume": 220
-                  }
-                ]
-              }
-            }
-          ]
-        }
-      ]
+     "se_type": "google",
+     "seed_keyword": "seo tool",
+     "location_code": 2840,
+     "language_code": "en",
+     "total_count": 1102,
+     "items_count": 1,
+     "offset": 0,
+     "offset_token": "eyJDdXJyZW50T2Zmc2V0IjoxLCJSZXF1ZXN0RGF0YSI6eyJrZXl3b3JkIjoic2VvIHRvb2wiLCJpbmNsdWRlX3NlZWRfa2V5d29yZCI6ZmFsc2UsImZ1bGxfbWF0Y2giOmZhbHNlLCJsb2FkX3NlcnBfaW5mbyI6dHJ1ZSwic2VhcmNoX2FmdGVyX3Rva2VuIjpudWxsLCJpZ25vcmVfc3lub255bXMiOmZhbHNlLCJsYW5ndWFnZSI6ImVuIiwic2VhcmNoX2VuZ2luZSI6Imdvb2dsZSIsImxvY2F0aW9uIjoyODQwLCJ1c2VfbmV3X2NhdGVnb3JpZXMiOnRydWUsIm9yZGVyX2J5Ijp7Im9yZGVyX2ZpZWxkIjoia2V5d29yZF9pbmZvLnNlYXJjaF92b2x1bWUiLCJvcmRlcl90eXBlIjoiRGVzYyIsIm5leHQiOm51bGx9LCJsaW1pdCI6MSwib2Zmc2V0IjowLCJhaWQiOjEsInVzZV9jYWNoZSI6dHJ1ZSwidGFza19pZCI6IjEyMTAxNzE5LTAwMDEtMDM5OS0wMDAwLWY5MzQxODgyYmNmOSIsImZsYWdzIjpudWxsfSwiUmF3UXVlcnkiOnsiZmllbGQiOiJzZXJwX2luZm8uc2VfcmVzdWx0c19jb3VudCIsInR5cGUiOiJndCIsInZhbHVlIjowfSwiSWQiOiIzNDliNTE4Zi05ZDQ1LTQ5MjktYmMyMS1kOTNiNDNhYjU1MmIiLCJTZWFyY2hBZnRlckRhdGEiOlsxNjUwMDAsIjA0NzEyY2I1LTczNmYtZDMzYS05MWU4LTc3NjFkNTEyNWE1YiJdLCJFeGVjdXRvciI6LTkxODQ0MDU5NDA0NDQ1MTc2MzN9",
+     "items": [
+      {
+       "se_type": "google",
+       "keyword": "seo marketing tool",
+       "location_code": 2840,
+       "language_code": "en",
+       "keyword_info": {
+        "search_volume": 165000,
+        "cpc": 24.65,
+        "competition": 0.01,
+        "competition_level": "LOW",
+        "monthly_searches": [
+         {
+          "year": 2026,
+          "month": 10,
+          "search_volume": 246000
+         },
+         {
+          "year": 2026,
+          "month": 9,
+          "search_volume": 550000
+         },
+         {
+          "year": 2026,
+          "month": 8,
+          "search_volume": 135000
+         },
+         {
+          "year": 2026,
+          "month": 7,
+          "search_volume": 135000
+         },
+         {
+          "year": 2026,
+          "month": 6,
+          "search_volume": 201000
+         },
+         {
+          "year": 2026,
+          "month": 5,
+          "search_volume": 550000
+         },
+         {
+          "year": 2026,
+          "month": 4,
+          "search_volume": 90500
+         },
+         {
+          "year": 2026,
+          "month": 3,
+          "search_volume": 49500
+         },
+         {
+          "year": 2026,
+          "month": 2,
+          "search_volume": 33100
+         },
+         {
+          "year": 2026,
+          "month": 1,
+          "search_volume": 33100
+         },
+         {
+          "year": 2025,
+          "month": 12,
+          "search_volume": 27100
+         },
+         {
+          "year": 2025,
+          "month": 11,
+          "search_volume": 40500
+         }
+        ],
+        "low_top_of_page_bid": 5.88,
+        "high_top_of_page_bid": 32.87
+       }
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

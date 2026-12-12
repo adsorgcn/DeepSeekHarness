@@ -1,62 +1,222 @@
 {
-  "version": "0.1.20240626",
-  "status_code": 20000,
-  "status_message": "Ok.",
-  "time": "0.0100 sec.",
-  "cost": 0.002,
-  "tasks_count": 1,
-  "tasks_error": 0,
-  "tasks": [
+ "version": "0.1.20261210",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "time": "0 sec.",
+ "cost": 0,
+ "tasks_count": 1,
+ "tasks_error": 0,
+ "tasks": [
+  {
+   "id": "12120233-2624-0139-2000-d9b81766eaa4",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "0 sec.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "serp",
+    "google",
+    "organic",
+    "live",
+    "advanced"
+   ],
+   "data": {
+    "api": "serp",
+    "function": "live",
+    "se": "google",
+    "se_type": "organic",
+    "keyword": "pocket notebook",
+    "location_code": 2840,
+    "language_code": "en",
+    "depth": 20
+   },
+   "result": [
     {
-      "id": "fixture",
-      "status_code": 20000,
-      "status_message": "Ok.",
-      "time": "0.0100 sec.",
-      "cost": 0.002,
-      "result_count": 1,
-      "path": [
-        "serp",
-        "google",
-        "organic",
-        "live",
-        "advanced"
-      ],
-      "data": {
-        "api": "fixture"
+     "keyword": "pizza",
+     "type": "organic",
+     "se_domain": "google.com",
+     "location_code": 1006886,
+     "language_code": "en",
+     "check_url": "https://www.google.com/search?q=pizza&hl=en&gl=GB&ie=UTF-8&uule=w+CAIQIFISCXXeIa8LoNhHEZkq1d1aOpZS",
+     "datetime": "2026-12-10 12:20:48 +00:00",
+     "spell": null,
+     "refinement_chips": null,
+     "item_types": [
+      "ai_overview",
+      "find_results_on",
+      "local_pack",
+      "organic",
+      "people_also_ask",
+      "google_reviews",
+      "knowledge_graph"
+     ],
+     "se_results_count": 99,
+     "pages_count": 1,
+     "items_count": 18,
+     "items": [
+      {
+       "type": "find_results_on",
+       "rank_group": 1,
+       "rank_absolute": 1,
+       "position": "left"
       },
-      "result": [
-        {
-          "keyword": "pocket notebook cover",
-          "type": "advanced",
-          "items_count": 3,
-          "items": [
-            {
-              "type": "organic",
-              "rank_group": 1,
-              "rank_absolute": 1,
-              "domain": "notebookcover.example",
-              "url": "https://notebookcover.example/",
-              "title": "Pocket Notebook Covers"
-            },
-            {
-              "type": "organic",
-              "rank_group": 2,
-              "rank_absolute": 2,
-              "domain": "stationery.example",
-              "url": "https://stationery.example/notebook",
-              "title": "Best Pocket Notebooks"
-            },
-            {
-              "type": "organic",
-              "rank_group": 3,
-              "rank_absolute": 3,
-              "domain": "amazon.example",
-              "url": "https://amazon.example/notebook",
-              "title": "Pocket Notebook on Amazon"
-            }
-          ]
-        }
-      ]
+      {
+       "type": "local_pack",
+       "rank_group": 1,
+       "rank_absolute": 2,
+       "position": "left"
+      },
+      {
+       "type": "local_pack",
+       "rank_group": 2,
+       "rank_absolute": 3,
+       "position": "left"
+      },
+      {
+       "type": "local_pack",
+       "rank_group": 3,
+       "rank_absolute": 4,
+       "position": "left"
+      },
+      {
+       "type": "organic",
+       "rank_group": 1,
+       "rank_absolute": 5,
+       "position": "left",
+       "domain": "www.tripadvisor.co.uk",
+       "title": "THE 10 BEST Pizza Places in London (Updated 2026)",
+       "url": "https://www.tripadvisor.co.uk/Restaurants-g186338-c31-London_England.html",
+       "description": "Best Pizza in London, England: 1. Rudy's Pizza Napoletana ・ 3. Pizza Union Hoxton 4.9 ・ 4. Oi Vita Pizzeria 4.8. Pizza Union 4.8 8.  ...",
+       "breadcrumb": "https://www.tripadvisor.co.uk › ... › London Restaurants"
+      },
+      {
+       "type": "people_also_ask",
+       "rank_group": 1,
+       "rank_absolute": 6,
+       "position": "left"
+      },
+      {
+       "type": "organic",
+       "rank_group": 2,
+       "rank_absolute": 7,
+       "position": "left",
+       "domain": "www.pizzapilgrims.co.uk",
+       "title": "Pizza Pilgrims - Pizza Pilgrims",
+       "url": "https://www.pizzapilgrims.co.uk/",
+       "description": "Pilgrims serve slow proved Neapolitan pizza in our pizzerias, and at events across the UK. All our dough is made fresh, daily, sourcing the best ingredients ...",
+       "breadcrumb": "https://www.pizzapilgrims.co.uk"
+      },
+      {
+       "type": "organic",
+       "rank_group": 3,
+       "rank_absolute": 8,
+       "position": "left",
+       "domain": "en.wikipedia.org",
+       "title": "Pizza",
+       "url": "https://en.wikipedia.org/wiki/Pizza",
+       "description": "Pizza is an Italian dish typically consisting of a flat base of leavened wheat-based dough topped with tomato, cheese, and other ingredients, baked at a ... Read more",
+       "breadcrumb": "https://en.wikipedia.org › wiki › Pizza"
+      },
+      {
+       "type": "organic",
+       "rank_group": 4,
+       "rank_absolute": 9,
+       "position": "left",
+       "domain": "www.just-eat.co.uk",
+       "title": "Pizza Delivery & Takeaway Near Me in London",
+       "url": "https://www.just-eat.co.uk/takeaway/london/pizza",
+       "description": "Order Pizza for delivery near me in London from takeaways and restaurants. Whether you adore classics like Mushroom, Pepperoni, Ham or Margherita. Or modern ...",
+       "breadcrumb": "https://www.just-eat.co.uk › Locations › London"
+      },
+      {
+       "type": "organic",
+       "rank_group": 5,
+       "rank_absolute": 10,
+       "position": "left",
+       "domain": "www.bbcgoodfood.com",
+       "title": "30 best pizza restaurants in London 2026",
+       "url": "https://www.bbcgoodfood.com/travel/the-best-pizza-in-london",
+       "description": "12 Apr 2026 — From crispy, thin crusts to gooey deep-dish delights, we've tracked down London's best pizzas – just follow the trail of cheese pulls!",
+       "breadcrumb": "https://www.bbcgoodfood.com › Travel"
+      },
+      {
+       "type": "organic",
+       "rank_group": 6,
+       "rank_absolute": 11,
+       "position": "left",
+       "domain": "maps.google.com",
+       "title": "Pizza near London, UK",
+       "url": "https://maps.google.com/maps/search/pizza+near+london",
+       "description": "Trendy Italian restaurant dishing up Neapolitan-style pizzas, pasta dishes & desserts. Gracey's Pizza. Arcade Food Hall, 103-105 New Oxford St, London WC2H ... Read more",
+       "breadcrumb": "https://maps.google.com › maps › search › pizza+near+..."
+      },
+      {
+       "type": "organic",
+       "rank_group": 7,
+       "rank_absolute": 12,
+       "position": "left",
+       "domain": "www.ubereats.com",
+       "title": "Pizza Delivery and Takeaway in London",
+       "url": "https://www.ubereats.com/gb/category/london-eng/pizza?srsltid=AY6E960uIvgW2KarNxkps81rylX5EecRG6EEPueziJvO7v16lo6mtO9M",
+       "description": "Enjoy Pizza delivery and takeaway with Uber Eats near you. Address: 124 High Holborn, London. Pizza delivery is available with Uber Eats in London.",
+       "breadcrumb": "https://www.ubereats.com › ... › England › London"
+      },
+      {
+       "type": "organic",
+       "rank_group": 8,
+       "rank_absolute": 13,
+       "position": "left",
+       "domain": "www.francomanca.co.uk",
+       "title": "Franco Manca | Sourdough Pizza | As It Should Be - London",
+       "url": "https://www.francomanca.co.uk/",
+       "description": "Franco Manca have been pioneering sourdough pizza in the UK since 2008, made fresh on site every day with seasonal ingredients.",
+       "breadcrumb": "https://www.francomanca.co.uk"
+      },
+      {
+       "type": "organic",
+       "rank_group": 9,
+       "rank_absolute": 14,
+       "position": "left",
+       "domain": "www.pizzahut.co.uk",
+       "title": "Pizza Hut | Pizza Delivery",
+       "url": "https://www.pizzahut.co.uk/",
+       "description": "Start your order · Deliver · Collect · Dine-in. Delivery postcode. Delivery postcode. For example, SG5 3RD. View Deals. Use My Current Location. XS Tuesday GSC. Read more",
+       "breadcrumb": "https://www.pizzahut.co.uk"
+      },
+      {
+       "type": "organic",
+       "rank_group": 10,
+       "rank_absolute": 15,
+       "position": "left",
+       "domain": "www.tiktok.com",
+       "title": "Where does the best pizza in London? 🍕 ...",
+       "url": "https://www.tiktok.com/@harrisonwebb97/video/7717404594980211971",
+       "description": "The video presents pizza at Slicehaus in the West Village and describes it as some of the best pizza in NYC from a L'industrie alum. The clip ... Read more",
+       "breadcrumb": "8k+ views  ·  15 hours ago"
+      },
+      {
+       "type": "knowledge_graph",
+       "rank_group": 1,
+       "rank_absolute": 1,
+       "position": "right"
+      },
+      {
+       "type": "ai_overview",
+       "rank_group": 1,
+       "rank_absolute": 2,
+       "position": "right"
+      },
+      {
+       "type": "google_reviews",
+       "rank_group": 1,
+       "rank_absolute": 16,
+       "position": "left"
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

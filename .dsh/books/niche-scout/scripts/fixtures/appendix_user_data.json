@@ -1,67 +1,252 @@
 {
-  "version": "0.1.20240626",
-  "status_code": 20000,
-  "status_message": "Ok.",
-  "time": "0.0100 sec.",
-  "cost": 0.0,
-  "tasks_count": 1,
-  "tasks_error": 0,
-  "tasks": [
+ "version": "0.1.20261210",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "time": "0.1011 sec.",
+ "cost": 0,
+ "tasks_count": 1,
+ "tasks_error": 0,
+ "tasks": [
+  {
+   "id": "12120233-2624-0064-0000-016df67d8f48",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "0.0730 sec.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "appendix",
+    "user_data"
+   ],
+   "data": {
+    "api": "appendix",
+    "function": "user_data"
+   },
+   "result": [
     {
-      "id": "fixture",
-      "status_code": 20000,
-      "status_message": "Ok.",
-      "time": "0.0100 sec.",
-      "cost": 0.0,
-      "result_count": 1,
-      "path": [
-        "appendix",
-        "user_data"
-      ],
-      "data": {
-        "api": "fixture"
-      },
-      "result": [
-        {
-          "money": {
-            "balance": 1.0,
-            "currency": "USD"
-          },
-          "price": {
-            "serp": {
-              "live": {
-                "advanced": 0.002
-              }
-            },
-            "keywords_data": {
-              "explore": {
-                "live": 0.011
-              },
-              "google_ads": {
-                "search_volume": {
-                  "live": 0.09
-                }
-              }
-            },
-            "dataforseo_labs": {
-              "keyword_suggestions": {
-                "live": 0.012
-              },
-              "ranked_keywords": {
-                "live": 0.012
-              },
-              "competitors_domain": {
-                "live": 0.012
-              }
-            },
-            "backlinks": {
-              "summary": {
-                "live": 0.024
-              }
-            }
+     "login": "REDACTED",
+     "timezone": "America/Toronto",
+     "money": {
+      "total": 51,
+      "balance": 49.458021
+     },
+     "price": {
+      "serp": {
+       "live": {
+        "advanced": {
+         "priority_low": [
+          {
+           "cost_type": "per_request",
+           "cost": 0.002
           }
+         ],
+         "priority_normal": [
+          {
+           "cost_type": "per_request",
+           "cost": 0.002
+          }
+         ],
+         "priority_high": [
+          {
+           "cost_type": "per_request",
+           "cost": 0.002
+          }
+         ]
         }
-      ]
+       }
+      },
+      "keywords_data": {
+       "explore": {
+        "live": {
+         "priority_low": [
+          {
+           "cost_type": "per_request",
+           "cost": 0.011
+          }
+         ],
+         "priority_normal": [
+          {
+           "cost_type": "per_request",
+           "cost": 0.011
+          }
+         ],
+         "priority_high": [
+          {
+           "cost_type": "per_request",
+           "cost": 0.011
+          }
+         ]
+        }
+       },
+       "google_ads": {
+        "search_volume": {
+         "live": {
+          "priority_low": [
+           {
+            "cost_type": "per_request",
+            "cost": 0.09
+           }
+          ],
+          "priority_normal": [
+           {
+            "cost_type": "per_request",
+            "cost": 0.09
+           }
+          ],
+          "priority_high": [
+           {
+            "cost_type": "per_request",
+            "cost": 0.09
+           }
+          ]
+         }
+        }
+       }
+      },
+      "dataforseo_labs": {
+       "keyword_suggestions": {
+        "live": {
+         "priority_low": [
+          {
+           "cost_type": "per_result",
+           "cost": 0.00012
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.012
+          }
+         ],
+         "priority_normal": [
+          {
+           "cost_type": "per_result",
+           "cost": 0.00012
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.012
+          }
+         ],
+         "priority_high": [
+          {
+           "cost_type": "per_result",
+           "cost": 0.00012
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.012
+          }
+         ]
+        }
+       },
+       "ranked_keywords": {
+        "live": {
+         "priority_low": [
+          {
+           "cost_type": "per_result",
+           "cost": 0.00012
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.012
+          }
+         ],
+         "priority_normal": [
+          {
+           "cost_type": "per_result",
+           "cost": 0.00012
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.012
+          }
+         ],
+         "priority_high": [
+          {
+           "cost_type": "per_result",
+           "cost": 0.00012
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.012
+          }
+         ]
+        }
+       },
+       "competitors_domain": {
+        "live": {
+         "priority_low": [
+          {
+           "cost_type": "per_result",
+           "cost": 0.00012
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.012
+          }
+         ],
+         "priority_normal": [
+          {
+           "cost_type": "per_result",
+           "cost": 0.00012
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.012
+          }
+         ],
+         "priority_high": [
+          {
+           "cost_type": "per_result",
+           "cost": 0.00012
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.012
+          }
+         ]
+        }
+       }
+      },
+      "backlinks": {
+       "summary": {
+        "live": {
+         "priority_low": [
+          {
+           "cost_type": "per_result",
+           "cost": 3.6e-05
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.024
+          }
+         ],
+         "priority_normal": [
+          {
+           "cost_type": "per_result",
+           "cost": 3.6e-05
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.024
+          }
+         ],
+         "priority_high": [
+          {
+           "cost_type": "per_result",
+           "cost": 3.6e-05
+          },
+          {
+           "cost_type": "per_request",
+           "cost": 0.024
+          }
+         ]
+        }
+       }
+      }
+     }
     }
-  ]
+   ]
+  }
+ ]
 }

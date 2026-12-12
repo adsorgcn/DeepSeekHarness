@@ -1,46 +1,122 @@
 {
-  "version": "0.1.20240626",
-  "status_code": 20000,
-  "status_message": "Ok.",
-  "time": "0.0100 sec.",
-  "cost": 0.012,
-  "tasks_count": 1,
-  "tasks_error": 0,
-  "tasks": [
+ "version": "0.1.20261210",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "time": "0 sec.",
+ "cost": 0,
+ "tasks_count": 1,
+ "tasks_error": 0,
+ "tasks": [
+  {
+   "id": "12120233-2624-0386-2000-fb8a592beb8b",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "0 sec.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "dataforseo_labs",
+    "google",
+    "competitors_domain",
+    "live"
+   ],
+   "data": {
+    "api": "dataforseo_labs",
+    "function": "competitors_domain",
+    "se_type": "google",
+    "target": "fieldnotesbrand.com",
+    "location_code": 2840,
+    "language_code": "en",
+    "limit": 5
+   },
+   "result": [
     {
-      "id": "fixture",
-      "status_code": 20000,
-      "status_message": "Ok.",
-      "time": "0.0100 sec.",
-      "cost": 0.012,
-      "result_count": 1,
-      "path": [
-        "dataforseo_labs",
-        "google",
-        "competitors_domain",
-        "live"
-      ],
-      "data": {
-        "api": "fixture"
-      },
-      "result": [
-        {
-          "target": "notebookcover.example",
-          "items_count": 2,
-          "items": [
-            {
-              "domain": "stationery.example",
-              "rank": 2,
-              "etv": 30
-            },
-            {
-              "domain": "journaling.example",
-              "rank": 4,
-              "etv": 20
-            }
-          ]
+     "se_type": "google",
+     "target": "newmouth.com",
+     "location_code": 2840,
+     "language_code": "en",
+     "total_count": 992,
+     "items_count": 3,
+     "items": [
+      {
+       "se_type": "google",
+       "domain": "trysnow.com",
+       "avg_position": 47.76923076923077,
+       "sum_position": 5589,
+       "intersections": 117,
+       "full_domain_metrics": {
+        "organic": {
+         "pos_1": 114,
+         "pos_2_3": 239,
+         "pos_4_10": 824,
+         "etv": 5882.9525116111545,
+         "count": 19189
         }
-      ]
+       },
+       "metrics": {
+        "organic": {
+         "pos_1": 0,
+         "pos_2_3": 0,
+         "pos_4_10": 0,
+         "etv": 31.095699979836354,
+         "count": 117
+        }
+       }
+      },
+      {
+       "se_type": "google",
+       "domain": "health.com",
+       "avg_position": 11.042735042735043,
+       "sum_position": 1292,
+       "intersections": 117,
+       "full_domain_metrics": {
+        "organic": {
+         "pos_1": 9553,
+         "pos_2_3": 29966,
+         "pos_4_10": 129274,
+         "etv": 1505854.933785123,
+         "count": 1142260
+        }
+       },
+       "metrics": {
+        "organic": {
+         "pos_1": 0,
+         "pos_2_3": 0,
+         "pos_4_10": 0,
+         "etv": 31.095699979836354,
+         "count": 117
+        }
+       }
+      },
+      {
+       "se_type": "google",
+       "domain": "newmouth.com",
+       "avg_position": 75.74358974358974,
+       "sum_position": 8862,
+       "intersections": 117,
+       "full_domain_metrics": {
+        "organic": {
+         "pos_1": 4,
+         "pos_2_3": 15,
+         "pos_4_10": 170,
+         "etv": 3855.3928804260577,
+         "count": 25757
+        }
+       },
+       "metrics": {
+        "organic": {
+         "pos_1": 0,
+         "pos_2_3": 0,
+         "pos_4_10": 0,
+         "etv": 31.095699979836354,
+         "count": 117
+        }
+       }
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

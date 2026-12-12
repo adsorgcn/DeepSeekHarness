@@ -1,58 +1,317 @@
 {
-  "version": "0.1.20240626",
-  "status_code": 20000,
-  "status_message": "Ok.",
-  "time": "0.0100 sec.",
-  "cost": 0.012,
-  "tasks_count": 1,
-  "tasks_error": 0,
-  "tasks": [
+ "version": "0.1.20261210",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "time": "0 sec.",
+ "cost": 0,
+ "tasks_count": 1,
+ "tasks_error": 0,
+ "tasks": [
+  {
+   "id": "12120233-2624-0381-2000-08f0e1c51151",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "0 sec.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "dataforseo_labs",
+    "google",
+    "ranked_keywords",
+    "live"
+   ],
+   "data": {
+    "api": "dataforseo_labs",
+    "function": "ranked_keywords",
+    "se_type": "google",
+    "target": "fieldnotesbrand.com",
+    "location_code": 2840,
+    "language_code": "en",
+    "limit": 10
+   },
+   "result": [
     {
-      "id": "fixture",
-      "status_code": 20000,
-      "status_message": "Ok.",
-      "time": "0.0100 sec.",
-      "cost": 0.012,
-      "result_count": 1,
-      "path": [
-        "dataforseo_labs",
-        "google",
-        "ranked_keywords",
-        "live"
-      ],
-      "data": {
-        "api": "fixture"
-      },
-      "result": [
-        {
-          "target": "notebookcover.example",
-          "items_count": 2,
-          "items": [
-            {
-              "keyword_data": {
-                "keyword": "pocket notebook cover",
-                "search_volume": 120
-              },
-              "ranked_serp_element": {
-                "serp_item": {
-                  "domain": "notebookcover.example"
-                }
-              }
-            },
-            {
-              "keyword_data": {
-                "keyword": "leather pocket notebook",
-                "search_volume": 60
-              },
-              "ranked_serp_element": {
-                "serp_item": {
-                  "domain": "notebookcover.example"
-                }
-              }
-            }
-          ]
+     "se_type": "google",
+     "target": "dataforseo.com",
+     "location_code": 2840,
+     "language_code": "en",
+     "total_count": 7219,
+     "items_count": 3,
+     "items": [
+      {
+       "se_type": "google",
+       "keyword_data": {
+        "se_type": "google",
+        "keyword": "alternatives to google trends",
+        "location_code": 2840,
+        "language_code": "en",
+        "keyword_info": {
+         "search_volume": 20,
+         "cpc": 5.46999979019165,
+         "competition": 0.3199999928474426,
+         "competition_level": "LOW",
+         "monthly_searches": [
+          {
+           "year": 2026,
+           "month": 10,
+           "search_volume": 30
+          },
+          {
+           "year": 2026,
+           "month": 9,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 8,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 7,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 6,
+           "search_volume": 10
+          },
+          {
+           "year": 2026,
+           "month": 5,
+           "search_volume": 30
+          },
+          {
+           "year": 2026,
+           "month": 4,
+           "search_volume": 30
+          },
+          {
+           "year": 2026,
+           "month": 3,
+           "search_volume": 40
+          },
+          {
+           "year": 2026,
+           "month": 2,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 1,
+           "search_volume": 40
+          },
+          {
+           "year": 2025,
+           "month": 12,
+           "search_volume": 20
+          },
+          {
+           "year": 2025,
+           "month": 11,
+           "search_volume": 20
+          }
+         ]
         }
-      ]
+       },
+       "ranked_serp_element": {
+        "se_type": "google",
+        "serp_item": {
+         "type": "organic",
+         "rank_group": 1,
+         "rank_absolute": 2,
+         "domain": "trends.dataforseo.com",
+         "url": "https://trends.dataforseo.com/",
+         "title": "DataForSEO Trends",
+         "etv": 0.21546153724193573,
+         "estimated_paid_traffic_cost": 1.178574562072754
+        }
+       }
+      },
+      {
+       "se_type": "google",
+       "keyword_data": {
+        "se_type": "google",
+        "keyword": "amazon search volume api",
+        "location_code": 2840,
+        "language_code": "en",
+        "keyword_info": {
+         "search_volume": 20,
+         "cpc": null,
+         "competition": 0.019999999552965164,
+         "competition_level": "LOW",
+         "monthly_searches": [
+          {
+           "year": 2026,
+           "month": 10,
+           "search_volume": 10
+          },
+          {
+           "year": 2026,
+           "month": 9,
+           "search_volume": 10
+          },
+          {
+           "year": 2026,
+           "month": 8,
+           "search_volume": 10
+          },
+          {
+           "year": 2026,
+           "month": 7,
+           "search_volume": 10
+          },
+          {
+           "year": 2026,
+           "month": 6,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 5,
+           "search_volume": 70
+          },
+          {
+           "year": 2026,
+           "month": 4,
+           "search_volume": 50
+          },
+          {
+           "year": 2026,
+           "month": 3,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 2,
+           "search_volume": 30
+          },
+          {
+           "year": 2026,
+           "month": 1,
+           "search_volume": 20
+          },
+          {
+           "year": 2025,
+           "month": 12,
+           "search_volume": 10
+          },
+          {
+           "year": 2025,
+           "month": 11,
+           "search_volume": 10
+          }
+         ]
+        }
+       },
+       "ranked_serp_element": {
+        "se_type": "google",
+        "serp_item": {
+         "type": "organic",
+         "rank_group": 1,
+         "rank_absolute": 2,
+         "domain": "dataforseo.com",
+         "url": "https://dataforseo.com/help-center/get-keyword-search-volume-data-for-amazon",
+         "title": "How to get keyword search volume data for Amazon?",
+         "etv": 10.559175491333008,
+         "estimated_paid_traffic_cost": null
+        }
+       }
+      },
+      {
+       "se_type": "google",
+       "keyword_data": {
+        "se_type": "google",
+        "keyword": "api for seo software projects",
+        "location_code": 2840,
+        "language_code": "en",
+        "keyword_info": {
+         "search_volume": 30,
+         "cpc": null,
+         "competition": 0.019999999552965164,
+         "competition_level": "LOW",
+         "monthly_searches": [
+          {
+           "year": 2026,
+           "month": 10,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 9,
+           "search_volume": 10
+          },
+          {
+           "year": 2026,
+           "month": 8,
+           "search_volume": 10
+          },
+          {
+           "year": 2026,
+           "month": 7,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 6,
+           "search_volume": 10
+          },
+          {
+           "year": 2026,
+           "month": 5,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 4,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 3,
+           "search_volume": 20
+          },
+          {
+           "year": 2026,
+           "month": 2,
+           "search_volume": 40
+          },
+          {
+           "year": 2026,
+           "month": 1,
+           "search_volume": 30
+          },
+          {
+           "year": 2025,
+           "month": 12,
+           "search_volume": 90
+          },
+          {
+           "year": 2025,
+           "month": 11,
+           "search_volume": 70
+          }
+         ]
+        }
+       },
+       "ranked_serp_element": {
+        "se_type": "google",
+        "serp_item": {
+         "type": "organic",
+         "rank_group": 1,
+         "rank_absolute": 2,
+         "domain": "dataforseo.com",
+         "url": "https://dataforseo.com/",
+         "title": "DataForSEO: Powerful API Stack For Data-Driven SEO Tools",
+         "etv": 0.4450797140598297,
+         "estimated_paid_traffic_cost": null
+        }
+       }
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

@@ -1,54 +1,95 @@
 {
-  "version": "0.1.20240626",
-  "status_code": 20000,
-  "status_message": "Ok.",
-  "time": "0.0100 sec.",
-  "cost": 0.011,
-  "tasks_count": 1,
-  "tasks_error": 0,
-  "tasks": [
+ "version": "0.1.20261210",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "time": "0 sec.",
+ "cost": 0,
+ "tasks_count": 1,
+ "tasks_error": 0,
+ "tasks": [
+  {
+   "id": "12120239-2624-0173-2000-88de8c0da9d5",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "0 sec.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "keywords_data",
+    "google_trends",
+    "explore",
+    "live"
+   ],
+   "data": {
+    "api": "keywords_data",
+    "function": "explore",
+    "se": "google_trends",
+    "keywords": [
+     "pocket notebook"
+    ],
+    "location_code": 2840,
+    "language_code": "en",
+    "type": "web",
+    "time_range": "past_12_months",
+    "item_types": [
+     "google_trends_queries_list",
+     "google_trends_graph"
+    ]
+   },
+   "result": [
     {
-      "id": "fixture",
-      "status_code": 20000,
-      "status_message": "Ok.",
-      "time": "0.0100 sec.",
-      "cost": 0.011,
-      "result_count": 1,
-      "path": [
-        "keywords_data",
-        "google_trends",
-        "explore",
-        "live"
-      ],
-      "data": {
-        "api": "fixture"
-      },
-      "result": [
+     "keywords": [
+      "seo tools"
+     ],
+     "type": "trends",
+     "location_code": 2840,
+     "language_code": "en",
+     "check_url": "https://trends.google.com/trends/explore?hl=en&geo=US&date=2025-12-11%202026-12-11&q=seo%20tools",
+     "datetime": "2026-12-11 03:44:44 +00:00",
+     "items_count": 1,
+     "items": [
+      {
+       "position": 1,
+       "type": "google_trends_graph",
+       "title": null,
+       "keywords": [
+        "seo tools"
+       ],
+       "data": [
         {
-          "keywords": [
-            "pocket notebook"
-          ],
-          "type": "explore",
-          "items_count": 3,
-          "items": [
-            {
-              "query": "pocket notebook cover",
-              "type": "rising",
-              "value": 120
-            },
-            {
-              "query": "pocket notebook with pen",
-              "type": "rising",
-              "value": 90
-            },
-            {
-              "query": "leather pocket notebook",
-              "type": "top",
-              "value": 60
-            }
-          ]
+         "date_from": "2025-12-07",
+         "date_to": "2025-12-13",
+         "timestamp": 1765065600,
+         "missing_data": false,
+         "values": [
+          26
+         ]
+        },
+        {
+         "date_from": "2025-12-14",
+         "date_to": "2025-12-20",
+         "timestamp": 1765670400,
+         "missing_data": false,
+         "values": [
+          22
+         ]
+        },
+        {
+         "date_from": "2025-12-21",
+         "date_to": "2025-12-27",
+         "timestamp": 1766275200,
+         "missing_data": false,
+         "values": [
+          21
+         ]
         }
-      ]
+       ],
+       "averages": []
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }

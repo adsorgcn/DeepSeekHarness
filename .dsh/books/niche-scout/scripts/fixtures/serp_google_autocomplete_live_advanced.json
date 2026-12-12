@@ -1,50 +1,176 @@
 {
-  "version": "0.1.20240626",
-  "status_code": 20000,
-  "status_message": "Ok.",
-  "time": "0.0100 sec.",
-  "cost": 0.002,
-  "tasks_count": 1,
-  "tasks_error": 0,
-  "tasks": [
+ "version": "0.1.20261210",
+ "status_code": 20000,
+ "status_message": "Ok.",
+ "time": "0 sec.",
+ "cost": 0,
+ "tasks_count": 1,
+ "tasks_error": 0,
+ "tasks": [
+  {
+   "id": "12120233-2624-0139-2000-d5e84a00dec4",
+   "status_code": 20000,
+   "status_message": "Ok.",
+   "time": "0 sec.",
+   "cost": 0,
+   "result_count": 1,
+   "path": [
+    "v3",
+    "serp",
+    "google",
+    "autocomplete",
+    "live",
+    "advanced"
+   ],
+   "data": {
+    "api": "serp",
+    "function": "live",
+    "se": "google",
+    "se_type": "suggestions",
+    "keyword": "pocket notebook",
+    "location_code": 2840,
+    "language_code": "en"
+   },
+   "result": [
     {
-      "id": "fixture",
-      "status_code": 20000,
-      "status_message": "Ok.",
-      "time": "0.0100 sec.",
-      "cost": 0.002,
-      "result_count": 1,
-      "path": [
-        "serp",
-        "google",
-        "autocomplete",
-        "live",
-        "advanced"
-      ],
-      "data": {
-        "api": "fixture"
+     "keyword": "pizza",
+     "type": "autocomplete",
+     "se_domain": "google.com",
+     "location_code": 1006886,
+     "language_code": "en",
+     "check_url": "https://www.google.com/search?q=pizza&hl=en&gl=GB&uule=w+CAIQIFISCXXeIa8LoNhHEZkq1d1aOpZS",
+     "datetime": "2026-12-09 00:43:05 +00:00",
+     "spell": null,
+     "refinement_chips": null,
+     "item_types": [
+      "autocomplete"
+     ],
+     "se_results_count": 0,
+     "items_count": 15,
+     "items": [
+      {
+       "type": "autocomplete",
+       "rank_group": 1,
+       "rank_absolute": 1,
+       "relevance": 601,
+       "suggestion": "pizza london",
+       "suggestion_type": "QUERY"
       },
-      "result": [
-        {
-          "keyword": "pocket notebook",
-          "type": "advanced",
-          "items_count": 3,
-          "items": [
-            {
-              "suggestion": "pocket notebook cover",
-              "type": "suggested"
-            },
-            {
-              "suggestion": "pocket notebook with pen",
-              "type": "suggested"
-            },
-            {
-              "suggestion": "pocket notebook refill",
-              "type": "suggested"
-            }
-          ]
-        }
-      ]
+      {
+       "type": "autocomplete",
+       "rank_group": 2,
+       "rank_absolute": 2,
+       "relevance": 600,
+       "suggestion": "pizza stratford",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 3,
+       "rank_absolute": 3,
+       "relevance": 562,
+       "suggestion": "pizza hut",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 4,
+       "rank_absolute": 4,
+       "relevance": 561,
+       "suggestion": "pizza express",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 5,
+       "rank_absolute": 5,
+       "relevance": 560,
+       "suggestion": "pizza near me",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 6,
+       "rank_absolute": 6,
+       "relevance": 559,
+       "suggestion": "pizza gogo",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 7,
+       "rank_absolute": 7,
+       "relevance": 558,
+       "suggestion": "pizza pilgrims",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 8,
+       "rank_absolute": 8,
+       "relevance": 557,
+       "suggestion": "pizza express menu",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 9,
+       "rank_absolute": 9,
+       "relevance": 556,
+       "suggestion": "pizza dough recipe",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 10,
+       "rank_absolute": 10,
+       "relevance": 555,
+       "suggestion": "pizza union",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 11,
+       "rank_absolute": 11,
+       "relevance": 554,
+       "suggestion": "pizza hut near me",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 12,
+       "rank_absolute": 12,
+       "relevance": 553,
+       "suggestion": "pizza oven",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 13,
+       "rank_absolute": 13,
+       "relevance": 552,
+       "suggestion": "pizza express near me",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 14,
+       "rank_absolute": 14,
+       "relevance": 551,
+       "suggestion": "pizza shop near me",
+       "suggestion_type": "QUERY"
+      },
+      {
+       "type": "autocomplete",
+       "rank_group": 15,
+       "rank_absolute": 15,
+       "relevance": 550,
+       "suggestion": "pizza pilgrims menu",
+       "suggestion_type": "QUERY"
+      }
+     ]
     }
-  ]
+   ]
+  }
+ ]
 }
