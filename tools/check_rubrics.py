@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""DSH-FIX-A1-A9 的 RUBRIC 检查器：R1-R9、R11、R12、R13 与 R14（R6 已撤回，R10 由 @SUN 人工走）。
+"""DSH-FIX-A1-A9 的 RUBRIC 检查器：R1-R9、R11、R12、R13、R14 与 R15（R6 已撤回，R10 由 @SUN 人工走）。
 
 用法: python -X utf8 tools/check_rubrics.py
 每项打印「R<n> PASS/FAIL + 命令输出原文」。
@@ -235,6 +235,33 @@ paper_agents_ok = "T:the_trigger_phrase_of_.dsh/books/paper-chain/BOOK.md_is_wri
 ok14 = paper_book_ok and paper_registry_ok and paper_agents_ok
 results["R14"] = ok14
 print(f"[R14] {'PASS' if ok14 else 'FAIL'} (book={paper_book_ok}, registry={paper_registry_ok}, agents={paper_agents_ok})")
+print("-" * 60)
+
+# R15：找新词书钉在书、货架、入口三处，四条边界都在
+scout_book_path = ".dsh/books/niche-scout/BOOK.md"
+scout_book_ok = _os12.path.isfile(scout_book_path)
+if scout_book_ok:
+    scout_book_t = io.open(scout_book_path, encoding="utf-8").read()
+    scout_book_ok = scout_book_t.startswith("::ILANG::v5.0::ENGINEERING_BOOK") \
+        and scout_book_t.rstrip().endswith("::ILANG::v5.0::ENGINEERING_BOOK") \
+        and "[ID:DSH-NICHE-SCOUT]" in scout_book_t \
+        and all(s in scout_book_t for s in (
+            "never:fetch_or_scrape_a_search_engine_result_page_or_autocomplete_directly",
+            "never:spend_a_cent_before_the_quote_is_on_screen",
+            "never:print_a_key_a_password_a_basic_auth_header",
+            "never:buy_a_domain_register_an_account_top_up_or_pay_anything"))
+scout_reg = json.loads(seo_reg_t)
+scout_entries = [e for e in scout_reg["entries"] if e.get("name") == "niche-scout"]
+scout_registry_ok = len(scout_entries) == 1 \
+    and scout_entries[0].get("kind") == "book" \
+    and scout_entries[0].get("say") == "找新词" \
+    and scout_entries[0].get("admitted_by") == "@SUN" \
+    and scout_entries[0].get("manifest") == ".dsh/books/niche-scout/BOOK.md"
+scout_agents_ok = "T:the_trigger_phrase_of_.dsh/books/niche-scout/BOOK.md_is_written_in_the_note_below" in seo_agents_t \
+    and "找新词" in seo_agents_t
+ok15 = scout_book_ok and scout_registry_ok and scout_agents_ok
+results["R15"] = ok15
+print(f"[R15] {'PASS' if ok15 else 'FAIL'} (book={scout_book_ok}, registry={scout_registry_ok}, agents={scout_agents_ok})")
 print("-" * 60)
 
 failed = [k for k, v in results.items() if not v]
