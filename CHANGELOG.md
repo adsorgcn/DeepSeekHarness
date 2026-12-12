@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.89** · 2026-12-12 · 找新词修复三：沙盒的月缓存分到 niche-scout/cache.sandbox.sqlite，沙盒假数据不再当 live 的缓存命中；organic 行的 url 是 google.com/goto 转发而面包屑与站名都认不出主机时 domain 写 unknown，不查 RDAP 不查存档不参与竞争分；测试升 1.3 五十二项（DSH-NICHE-SCOUT-FIX3-F1-F3）
+
+- 真机复核 v1.1.88 查出的两处：沙盒与 live 共用 niche-scout/cache.sqlite，沙盒那轮把种子词按假数据写成 source none 进了缓存，live 那轮误当命中不再问 Google Ads；关键词 music notes 那页 27 行 organic 整页无面包屑、website_name 也不像主机名，脚本退到 domain 字段而 domain/url 都是 google.com/goto 转发，全写成 google.com
+- 夹具不变，测试新增两项（T51、T52）核：goto 行无主机读 unknown、不对 google.com 发任何查询、没有一行 domain 是 google.com；--sandbox 用 niche-scout/cache.sandbox.sqlite，方向词已在 cache.sqlite 里时沙盒报价 volume 仍是 1 个任务、沙盒 run 仍调 search_volume
+- 来源 2026-12-12 owner「你先修第二个 收银台不慌 先把这个弄完之后 再搞教练的事情」
+
 **v1.1.88** · 2026-12-12 · 找新词修复二：真机一轮查出的四处改掉，前排域名从 breadcrumb 取、RDAP 走 IANA 引导的权威服务器、扩词请求按接口文档、任务级错误进日志；测试升 1.2 五十项核请求本身（DSH-NICHE-SCOUT-FIX2-F1-F4）
 
 - 真机一轮（方向 pocket notebook，实花 0.112 美元）查出的四处：keyword_suggestions 要单数 keyword 字段、google_trends 的 queries_list 只给单词任务、Google 把 organic 链接包成 google.com/goto 所以真实站名在 breadcrumb、rdap.org 转发器会 429 且对 io/co 误判未注册
