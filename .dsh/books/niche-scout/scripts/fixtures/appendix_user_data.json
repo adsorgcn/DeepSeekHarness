@@ -1,0 +1,67 @@
+{
+  "version": "0.1.20240626",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0100 sec.",
+  "cost": 0.0,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "fixture",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "0.0100 sec.",
+      "cost": 0.0,
+      "result_count": 1,
+      "path": [
+        "appendix",
+        "user_data"
+      ],
+      "data": {
+        "api": "fixture"
+      },
+      "result": [
+        {
+          "money": {
+            "balance": 1.0,
+            "currency": "USD"
+          },
+          "price": {
+            "serp": {
+              "live": {
+                "advanced": 0.002
+              }
+            },
+            "keywords_data": {
+              "explore": {
+                "live": 0.011
+              },
+              "google_ads": {
+                "search_volume": {
+                  "live": 0.09
+                }
+              }
+            },
+            "dataforseo_labs": {
+              "keyword_suggestions": {
+                "live": 0.012
+              },
+              "ranked_keywords": {
+                "live": 0.012
+              },
+              "competitors_domain": {
+                "live": 0.012
+              }
+            },
+            "backlinks": {
+              "summary": {
+                "live": 0.024
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

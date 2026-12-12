@@ -1,0 +1,58 @@
+{
+  "version": "0.1.20240626",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0100 sec.",
+  "cost": 0.012,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "fixture",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "0.0100 sec.",
+      "cost": 0.012,
+      "result_count": 1,
+      "path": [
+        "dataforseo_labs",
+        "google",
+        "ranked_keywords",
+        "live"
+      ],
+      "data": {
+        "api": "fixture"
+      },
+      "result": [
+        {
+          "target": "notebookcover.example",
+          "items_count": 2,
+          "items": [
+            {
+              "keyword_data": {
+                "keyword": "pocket notebook cover",
+                "search_volume": 120
+              },
+              "ranked_serp_element": {
+                "serp_item": {
+                  "domain": "notebookcover.example"
+                }
+              }
+            },
+            {
+              "keyword_data": {
+                "keyword": "leather pocket notebook",
+                "search_volume": 60
+              },
+              "ranked_serp_element": {
+                "serp_item": {
+                  "domain": "notebookcover.example"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": "0.1.20240626",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0100 sec.",
+  "cost": 0.011,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "fixture",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "0.0100 sec.",
+      "cost": 0.011,
+      "result_count": 1,
+      "path": [
+        "keywords_data",
+        "google_trends",
+        "explore",
+        "live"
+      ],
+      "data": {
+        "api": "fixture"
+      },
+      "result": [
+        {
+          "keywords": [
+            "pocket notebook"
+          ],
+          "type": "explore",
+          "items_count": 3,
+          "items": [
+            {
+              "query": "pocket notebook cover",
+              "type": "rising",
+              "value": 120
+            },
+            {
+              "query": "pocket notebook with pen",
+              "type": "rising",
+              "value": 90
+            },
+            {
+              "query": "leather pocket notebook",
+              "type": "top",
+              "value": 60
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

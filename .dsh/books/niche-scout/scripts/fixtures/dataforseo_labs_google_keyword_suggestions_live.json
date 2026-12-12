@@ -1,0 +1,176 @@
+{
+  "version": "0.1.20240626",
+  "status_code": 20000,
+  "status_message": "Ok.",
+  "time": "0.0100 sec.",
+  "cost": 0.012,
+  "tasks_count": 1,
+  "tasks_error": 0,
+  "tasks": [
+    {
+      "id": "fixture",
+      "status_code": 20000,
+      "status_message": "Ok.",
+      "time": "0.0100 sec.",
+      "cost": 0.012,
+      "result_count": 1,
+      "path": [
+        "dataforseo_labs",
+        "google",
+        "keyword_suggestions",
+        "live"
+      ],
+      "data": {
+        "api": "fixture"
+      },
+      "result": [
+        {
+          "seed_keyword": "pocket notebook",
+          "items_count": 2,
+          "items": [
+            {
+              "keyword": "pocket notebook cover",
+              "keyword_info": {
+                "search_volume": 120,
+                "cpc": 1.5,
+                "competition": "LOW",
+                "monthly_searches": [
+                  {
+                    "year": 2026,
+                    "month": 1,
+                    "search_volume": 110
+                  },
+                  {
+                    "year": 2026,
+                    "month": 2,
+                    "search_volume": 120
+                  },
+                  {
+                    "year": 2026,
+                    "month": 3,
+                    "search_volume": 130
+                  },
+                  {
+                    "year": 2026,
+                    "month": 4,
+                    "search_volume": 140
+                  },
+                  {
+                    "year": 2026,
+                    "month": 5,
+                    "search_volume": 150
+                  },
+                  {
+                    "year": 2026,
+                    "month": 6,
+                    "search_volume": 160
+                  },
+                  {
+                    "year": 2026,
+                    "month": 7,
+                    "search_volume": 170
+                  },
+                  {
+                    "year": 2026,
+                    "month": 8,
+                    "search_volume": 180
+                  },
+                  {
+                    "year": 2026,
+                    "month": 9,
+                    "search_volume": 190
+                  },
+                  {
+                    "year": 2026,
+                    "month": 10,
+                    "search_volume": 200
+                  },
+                  {
+                    "year": 2026,
+                    "month": 11,
+                    "search_volume": 210
+                  },
+                  {
+                    "year": 2026,
+                    "month": 12,
+                    "search_volume": 220
+                  }
+                ]
+              }
+            },
+            {
+              "keyword": "pocket notebook with pen",
+              "keyword_info": {
+                "search_volume": 80,
+                "cpc": 1.2,
+                "competition": "LOW",
+                "monthly_searches": [
+                  {
+                    "year": 2026,
+                    "month": 1,
+                    "search_volume": 110
+                  },
+                  {
+                    "year": 2026,
+                    "month": 2,
+                    "search_volume": 120
+                  },
+                  {
+                    "year": 2026,
+                    "month": 3,
+                    "search_volume": 130
+                  },
+                  {
+                    "year": 2026,
+                    "month": 4,
+                    "search_volume": 140
+                  },
+                  {
+                    "year": 2026,
+                    "month": 5,
+                    "search_volume": 150
+                  },
+                  {
+                    "year": 2026,
+                    "month": 6,
+                    "search_volume": 160
+                  },
+                  {
+                    "year": 2026,
+                    "month": 7,
+                    "search_volume": 170
+                  },
+                  {
+                    "year": 2026,
+                    "month": 8,
+                    "search_volume": 180
+                  },
+                  {
+                    "year": 2026,
+                    "month": 9,
+                    "search_volume": 190
+                  },
+                  {
+                    "year": 2026,
+                    "month": 10,
+                    "search_volume": 200
+                  },
+                  {
+                    "year": 2026,
+                    "month": 11,
+                    "search_volume": 210
+                  },
+                  {
+                    "year": 2026,
+                    "month": 12,
+                    "search_volume": 220
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
