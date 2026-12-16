@@ -1,5 +1,10 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.91** · 2026-12-16 · 货架钉官方插件 railcheckout 1.0.2（收款）
+
+- 2026-12-16 货架钉官方插件 railcheckout 1.0.2（npm integrity、发包提交 ec451f3、标签 v1.0.2 由 market_admit 核过，npm test 9/9，starter 自检 7/7，两本工程书与安装协议块校验器 0 错 0 警，仓库 adsorgcn/railcheckout MIT，作者 Eastsoft Inc.）：说一句「收款」，三轨收银台（Creem 美元卡、支付宝人民币、自托管 USDT）发上用户自己的 Cloudflare，密钥只在用户终端录；官方索引加 checkout 分类；市场页由 market_build 重生成；AGENTS.local 加口令一段；落地页插件清单与新增一行跟上。
+- 来源：2026-12-16 owner「钉」
+
 **v1.1.90** · 2026-12-12 · 内置 DeAI 升 1.7.0（收敛算法）
 
 - 上游 adsorgcn/DEAI 1.7.0：MARK 1.5.0 在套话词表后加收敛一步，每个单元（修饰、比喻、细节、句、段）过五个测试（画面、唯一、增量、功能、不复述），过不了就删，一轮无删除为定点；删掉的逐条列在正文后的收敛清单，用户一句话可要回；缺画面处只标 [🎯 缺画面]，不替作者写。词表、破折号、句长计数与 PROFILE 1.2 不变。文件取自 1d8bee8（tag v1.7.0 加上记录它版本 DOI 的那行 README）：LICENSE（署名 iLang Inc.）、README.md、SKILL.md、prompt.md、prompt.iml.md 换新，三个 .ilang.md 与三个 .iml.md 逐字节不变
