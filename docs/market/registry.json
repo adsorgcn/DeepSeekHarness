@@ -650,28 +650,28 @@
         "zh": "说一句「本机出片」加你的一句话，DSH 装上这本书和它的技能：在你这台电脑上出一条十几秒的竖版短片，人声、字卡、字幕按说出来的词切，每个文件带着请求和判决，系列文档过门禁；你一句判词原样进记录，它按你的话提下一版，你点头才出；不要任何钥匙，不交给任何手，不发到任何平台。",
         "en": "Say one phrase with your sentence and DeepSeek Harness gains the local clip book and skill: a vertical clip of a dozen seconds rendered on your own machine, voice, cards and captions cut on the spoken words, every file carrying its request and its judgment and the series passing the gate; your verdict enters the record as typed, the next version is proposed from your words and rendered only when you nod; no key, no bot, nothing published."
       },
-      "version": "0.1.4",
+      "version": "0.1.5",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/benji-chupian/SKILL.md",
       "procedure": "skills/benji-chupian/SKILL.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-media-timeline",
-        "commit": "79b48626c88c9b8f846d2be44a61f4fe9a4ee09f",
-        "tag": "v0.1.4"
+        "commit": "1feda098fb3264a47e13fee8b604e5b9978a8d4b",
+        "tag": "v0.1.5"
       },
       "npm": {
         "name": "dsh-plugin-media-timeline",
-        "version": "0.1.4",
-        "integrity": "sha512-PPTThf3B6zrMIF4coNvDIye4XXFm+sMfoEDwlHOx42MF+m9/8YNWByVMb856yxTw9HHbai1bJC/vZyntYQsH0A==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-media-timeline/-/dsh-plugin-media-timeline-0.1.4.tgz",
-        "publishedAt": "2026-12-06T14:26:01.352Z"
+        "version": "0.1.5",
+        "integrity": "sha512-5f4aTXojiT79SIkfWSA9i7eBjvAD4dKSZtAIsX/ztNk47FLvIa1fOZs5TfST/mE38/0eUuig86giMh3Q/jzMug==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-media-timeline/-/dsh-plugin-media-timeline-0.1.5.tgz",
+        "publishedAt": "2026-12-16T10:20:35.699Z"
       },
       "validated": {
         "tool": "npm test",
         "tests": null,
         "failed": 0,
-        "at": "2026-12-04"
+        "at": "2026-12-16"
       },
       "say": "本机出片",
       "get": "npm",
