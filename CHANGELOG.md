@@ -1,5 +1,10 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.92** · 2026-12-16 · 货架上的官方插件 railcheckout 跟到 1.1.0
+
+- railcheckout 1.1.0：收银核心按行为规格重写，路由、环境变量、D1 表名全部换新，回调统一在 /hooks/ 前缀下；npm integrity、发包提交 b59158f、标签 v1.1.0 由 market_admit 核过，npm test 9/9；index.json 列 1.1.0，市场页由 market_build 重生成。
+- 来源：2026-12-16 owner「你帮他修复算了 然后那边仓库发一版 这边接进来」
+
 **v1.1.91** · 2026-12-16 · 货架钉官方插件 railcheckout 1.0.2（收款）
 
 - 2026-12-16 货架钉官方插件 railcheckout 1.0.2（npm integrity、发包提交 ec451f3、标签 v1.0.2 由 market_admit 核过，npm test 9/9，starter 自检 7/7，两本工程书与安装协议块校验器 0 错 0 警，仓库 adsorgcn/railcheckout MIT，作者 Eastsoft Inc.）：说一句「收款」，三轨收银台（Creem 美元卡、支付宝人民币、自托管 USDT）发上用户自己的 Cloudflare，密钥只在用户终端录；官方索引加 checkout 分类；市场页由 market_build 重生成；AGENTS.local 加口令一段；落地页插件清单与新增一行跟上。
