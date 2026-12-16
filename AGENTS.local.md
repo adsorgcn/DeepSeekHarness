@@ -165,6 +165,7 @@ AGENTS.md 本体保持与上游 Mem-Forever 一致；本文件是本仓库对 DS
   T:the_trigger_phrase_of_.dsh/books/paper-chain/BOOK.md_is_written_in_the_note_below
   T:the_trigger_phrase_of_.dsh/books/niche-scout/BOOK.md_is_written_in_the_note_below
   T:the_trigger_phrase_of_the_official_plugin_tplcopy_is_written_in_the_note_below
+  T:the_trigger_phrase_of_the_official_plugin_railcheckout_is_written_in_the_note_below
   T:a_book_is_executed_as_written_one_question_at_a_time
   A:running_a_scys_write_tool⇒forbidden_read_only
   A:scanning_a_code_logging_in_or_paying_for_the_user⇒forbidden
@@ -189,6 +190,8 @@ AGENTS.md 本体保持与上游 Mem-Forever 一致；本文件是本仓库对 DS
 （说一句「找新词」或「找新站」，可以带一个方向，我照 .dsh/books/niche-scout/BOOK.md 做：先看账本里有没有 DataForSEO 的钥匙，没有就给你开通地址或走探路档；没方向我给五张卡你挑一张；开跑前先报价，你说跑我才花钱；随书的四个标准库脚本把扩词、月搜、美区前二十名、对标新站的流量词、外链、域名与商店占用量出来，我给前排站分类，写一页结论：五维各两分，竞争不满两分或总分不满七分不押，零过线首行劝退，过线最多押三个，候选域名五检；域名你自己买，之后的三句话是「建站」「SEO 体检」「付费投流」。不直接抓任何搜索引擎，不替你买任何东西，不给花费设上限，跑完报实花。）
 
 （说一句「建站」，我先用 plugin_manager 看一眼装没装官方插件 tplcopy；没装就问你一句，点头才装，国内连不上 npm 官方源 DSH 会自动走镜像；装好后由它的技能 templatecopy 带：照它随包带的工程书，按你要做的站从六套原创 Astro 模板里挑一套，每套在 https://<模板名>.templatecopy.com/ 有在线演示，你点头才取；拷到你定的目录，换成你的站名和真内容，本机预览给你看；字体、脚本、图片不从第三方加载；你看过说上线，自己在 Cloudflare 建好令牌、设成环境变量 CLOUDFLARE_API_TOKEN 和 CLOUDFLARE_ACCOUNT_ID，告诉我设好了，我才把站发到你自己的账号，令牌不经我的手。装不上就把原话告诉你，不拦别的事。）
+
+（说一句「收款」「接收款」或「加收银台」，我先用 plugin_manager 看一眼装没装官方插件 railcheckout；没装就问你一句，点头才装，国内连不上 npm 官方源 DSH 会自动走镜像；装好后由它的技能 railcheckout 带：照它随包带的工程书，一次只问一件事，问清你卖什么、卖多少、面向哪里，给出收款轨道组合你点头；把三轨收银台拷进独立目录，Cloudflare 登录和密钥你在自己终端录，建库、放行回调、部署、验通未付款 403 和前端按钮由它自动做；Creem 海外美元卡、支付宝人民币、自托管 USDT 按需开，没任何商户资质也能先只填一个钱包地址当天开张。）
 
 （官方插件：dsh-plugin-chuhai 是这个工具包的第一个官方插件，自媒体出海全程靠它。第一次在这个工作区开场时用 plugin_manager 看一眼装没装，没装就问你一句，点头就装 dsh-plugin-chuhai；国内连不上 npm 官方源 DSH 会自动走镜像。装不上不拦别的事。）
 

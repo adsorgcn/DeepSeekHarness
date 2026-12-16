@@ -45,6 +45,12 @@
           "en": "Niche Scout",
           "zh": "找新词"
         }
+      },
+      "checkout": {
+        "title": {
+          "en": "Checkout",
+          "zh": "收款"
+        }
       }
     }
   },
@@ -516,6 +522,50 @@
         {
           "version": "0.1.0",
           "publishTimestamp": 1797051576,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        }
+      ]
+    },
+    {
+      "name": "railcheckout",
+      "title": {
+        "en": "RailCheckout",
+        "zh": "收款"
+      },
+      "description": {
+        "en": "Say one phrase: it asks what you sell and the price, then deploys a three-rail checkout (Creem USD cards, Alipay CNY, self-custody USDT) on your own Cloudflare; secrets stay in your terminal.",
+        "zh": "说一句「收款」，问清你卖什么卖多少，把三轨收银台（Creem 美元卡、支付宝人民币、自托管 USDT）发上你自己的 Cloudflare；密钥只在你终端录。"
+      },
+      "author": "Eastsoft Inc.",
+      "homepage": "https://railcheckout.com",
+      "repository": {
+        "url": "https://github.com/adsorgcn/railcheckout"
+      },
+      "metadata": {
+        "category": "checkout",
+        "keywords": [
+          "dsh",
+          "deepseek-harness",
+          "dsh-plugin",
+          "ilang",
+          "checkout",
+          "payments",
+          "cloudflare-workers",
+          "creem",
+          "alipay",
+          "usdt",
+          "收款"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.0.2",
+          "publishTimestamp": 1797396680,
           "source": {
             "type": "npm"
           },
