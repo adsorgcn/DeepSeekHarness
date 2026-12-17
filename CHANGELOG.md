@@ -1,5 +1,10 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.96** · 2026-12-17 · 变工程书母版升到 2.12（正典 5.2.5）：被质疑时按证据判断，成立就坚持、不确定再看、错了点出具体错处并改；从母版写出的书带这条
+
+- 随仓库分发的母版换成 METHOD-TO-BOOK-MOTHER v2.12（.github/bot/MOTHER-v2.12.ilang.md.gz，解压后 SHA256 见 MOTHER.source.txt，与 ilang.ai/source-book/ 和正典 products/source-book 逐字节同）：只加一条 ::RULE{pushback}，其余一字不动；客服机器人、MCP 文档表（Worker 1.3.10）、llms 两份、引用表跟上。
+- 来源：2026-12-17 owner「发 然后对齐所有的下游产品」（正典 5.2.5，版本 DOI 10.5281/zenodo.25313932）
+
 **v1.1.95** · 2026-12-16 · 货架上的官方插件 dsh-plugin-media-timeline 跟到 0.1.5（随带书 1.3）
 
 - 插件 0.1.5 随带的书与工具包 v1.1.93 里的 DSH-BENJI-CHUPIAN 1.3 同哈希（引擎 0.3.2：画面可见性，字出框就拒绝、不裁不缩）；registry 条目的 npm integrity、发包提交、标签由 market_admit 核过，npm test 10/10；index.json 列 0.1.5，市场页由 market_build 重生成；server/README 的服务版本跟到 1.3.9。
