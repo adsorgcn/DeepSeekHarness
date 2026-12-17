@@ -1,5 +1,10 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.97** · 2026-12-17 · 变工程书母版升到 2.13（正典 5.2.6）：WRITE 第 6 步自检多一句「书带 pushback 规则」，写出的书自己带上被质疑时按证据判断这条
+
+- 随仓库分发的母版换成 METHOD-TO-BOOK-MOTHER v2.13（.github/bot/MOTHER-v2.13.ilang.md.gz，解压后 SHA256 见 MOTHER.source.txt，与 ilang.ai/source-book/ 和正典 products/source-book 逐字节同）：只在 WRITE 第 6 步加一个短语，其余一字不动；客服机器人、MCP 文档表（Worker 1.3.11）、llms 两份、引用表跟上。
+- 来源：2026-12-17 owner「过 加」（正典 5.2.6，版本 DOI 10.5281/zenodo.25317249）；起因是 2.12 的 B6/B7 真机跑出的书没带那条规则
+
 **v1.1.96** · 2026-12-17 · 变工程书母版升到 2.12（正典 5.2.5）：被质疑时按证据判断，成立就坚持、不确定再看、错了点出具体错处并改；从母版写出的书带这条
 
 - 随仓库分发的母版换成 METHOD-TO-BOOK-MOTHER v2.12（.github/bot/MOTHER-v2.12.ilang.md.gz，解压后 SHA256 见 MOTHER.source.txt，与 ilang.ai/source-book/ 和正典 products/source-book 逐字节同）：只加一条 ::RULE{pushback}，其余一字不动；客服机器人、MCP 文档表（Worker 1.3.10）、llms 两份、引用表跟上。

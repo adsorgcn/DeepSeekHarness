@@ -2,7 +2,7 @@
 export const SITE_URL = 'https://dsh.ilang.guide';
 export const REPOSITORY = 'https://github.com/adsorgcn/DeepSeekHarness';
 export const RAW_ROOT = 'https://raw.githubusercontent.com/adsorgcn/DeepSeekHarness/main/';
-export const SERVER_VERSION = '1.3.10';
+export const SERVER_VERSION = '1.3.11';
 export const SUPPORTED_PROTOCOLS = Object.freeze(['2026-07-28', '2025-11-25', '2025-06-18']);
 export const DOCUMENTS = Object.freeze([
   { path: 'README.md', title: 'iLang DSH 工具包：概览与安装' },
@@ -16,7 +16,7 @@ export const DOCUMENTS = Object.freeze([
   { path: '.dsh/skills/deai/SKILL.md', title: 'deai 写作技能' },
   { path: '.dsh/skills/source-book/SKILL.md', title: '万物皆可结果：把书、文章、视频、截图、链接变成可执行工程书（变工程书）' },
   { path: '.github/bot/MOTHER.source.txt', title: '变工程书母版：来源与原文校验值' },
-  { path: '.github/bot/MOTHER-v2.12.ilang.md.gz', title: '变工程书母版 v2.12：完整原文（解压读取）' },
+  { path: '.github/bot/MOTHER-v2.13.ilang.md.gz', title: '变工程书母版 v2.13：完整原文（解压读取）' },
   { path: '.dsh/books/ai-global-media/BOOK.md', title: 'AI 全球自媒体工程书' },
   { path: '.dsh/books/chupian/BOOK.md', title: '出片：交给 Grok Bot 或 Muse 的图像与视频工作流' },
   { path: '.dsh/books/chupian/bot-chupian-book.md', title: '出片：Grok Bot / Muse 完整执行正文' },
@@ -37,7 +37,7 @@ export const DOCUMENTS = Object.freeze([
 // This exact public compressed source is the mother named by source-book/SKILL.md.
 // Its uncompressed digest is recorded in the same repository's MOTHER.source.txt.
 const COMPRESSED_SOURCE_HASHES = Object.freeze({
-  '.github/bot/MOTHER-v2.12.ilang.md.gz': 'df5ab42534253a6113945b90ec7a3ff06a0297ff6a816a04c86cc9a1592373e8',
+  '.github/bot/MOTHER-v2.13.ilang.md.gz': '40ab1e097ec8a92b5bc7126e33a04a3a199071797163bccaab58ba8ade4d5ee7',
 });
 const readOnly = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
 const schema = (properties = {}, required = []) => ({ type: 'object', properties, required, additionalProperties: false });
