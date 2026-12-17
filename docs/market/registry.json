@@ -42,7 +42,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "get": "kit"
     },
@@ -70,7 +70,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 4,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "get": "kit"
     },
@@ -102,7 +102,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "get": "kit"
     },
@@ -134,7 +134,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "get": "kit"
     },
@@ -162,7 +162,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "AI全球自媒体",
       "get": "kit",
@@ -198,7 +198,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "出片",
       "get": "kit",
@@ -236,7 +236,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "云端分身",
       "get": "kit",
@@ -272,7 +272,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "一稿多发",
       "get": "kit",
@@ -308,7 +308,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "爆文公式",
       "get": "kit",
@@ -352,7 +352,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "SEO 体检",
       "get": "kit",
@@ -388,7 +388,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "本机出片",
       "get": "kit",
@@ -424,7 +424,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "论文链",
       "get": "kit",
@@ -463,7 +463,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "找新词",
       "get": "kit",
@@ -504,7 +504,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-16"
+        "at": "2026-12-17"
       },
       "say": "SEM",
       "get": "kit",
@@ -520,6 +520,42 @@
           "S4",
           "S5"
         ]
+      }
+    },
+    {
+      "kind": "book",
+      "name": "dodo-payments",
+      "title": {
+        "zh": "海外收款",
+        "en": "Global checkout (Dodo Payments)"
+      },
+      "description": {
+        "zh": "说一句「海外收款」，用 Dodo Payments 当 Merchant of Record 把 AI 工具、SaaS、数字产品卖给全球：它当法定卖家，税、欺诈、拒付它扛，中国身份证件可开个人户。它先说三行，对一遍你的产品碰不碰 Dodo 的禁区和证件国名单，装 Dodo 官方技能和 MCP，在 test mode 建产品、出收款链接、在你自己的 Cloudflare 发回调 Worker、用测试卡付一笔、验签落库，替你起草问打款路线的英文信，给你八项上线清单；注册、提交证件、绑银行、说上线你自己做，钥匙只进账本或环境变量，不进聊天。要收国内人民币或 USDT 说「收款」走 railcheckout，Dodo 和它的 Creem 轨并列，不替换。",
+        "en": "Say one phrase and sell your AI tool, SaaS or digital product worldwide through Dodo Payments as merchant of record: it is the legal seller and carries tax, fraud and chargebacks, and a Chinese identity document can open an individual account. The agent opens with three lines, screens your product against the acceptance policy and the eligible-country list, installs the official Dodo skill and MCP, and in test mode builds the product, the payment link and a webhook Worker on your own Cloudflare, pays once with a test card, verifies the signature and stores the event, drafts the payout-route email and hands you an eight-item go-live checklist; registration, identity, bank and go-live stay with you, and keys live in the ledger or the environment, never in chat. For CNY or USDT say 收款 for railcheckout; Dodo sits beside its Creem rail."
+      },
+      "version": "1.0",
+      "author": "iLang Inc.",
+      "license": "MIT",
+      "manifest": ".dsh/books/dodo-payments/BOOK.md",
+      "procedure": ".dsh/books/dodo-payments/BOOK.md",
+      "upstream": null,
+      "sha256_lf": "4db283aad4e03cb79a225474186f568fdb70367c407de65485091d7ec73d6b1e",
+      "validated": {
+        "tool": "tools/ilang_grammar_validator.py --lint --strict",
+        "strict": true,
+        "errors": 0,
+        "warnings": 0,
+        "markers": 2,
+        "at": "2026-12-17"
+      },
+      "say": "海外收款",
+      "get": "kit",
+      "admitted_by": "@SUN",
+      "admitted_on": "2026-12-17",
+      "verify": {
+        "items": 8,
+        "human": 2,
+        "inferred": []
       }
     },
     {

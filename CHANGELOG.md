@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.98** · 2026-12-17 · 货架新书「海外收款」（Dodo Payments 当 Merchant of Record 卖全球）
+
+- 内置 .dsh/books/dodo-payments/BOOK.md（DSH-DODO-PAYMENTS 1.0，校验器 0 错 0 警，8 个验收项 2 个人验，带正典 2.13 的 pushback 规则）：说一句「海外收款」，AI 先说三行，对一遍产品碰不碰 Dodo 的禁区和证件国名单（中国身份证件可开个人户），装 Dodo 官方技能和 MCP，在 test mode 建产品、出收款链接、在用户自己的 Cloudflare 发回调 Worker（Standard Webhooks 验签、webhook-id 去重、落 D1）、用测试卡付一笔，替用户起草问打款路线的英文信，给八项上线清单；注册、证件、绑银行、说上线用户自己做，钥匙只进账本或环境变量。书里的数字全是 2026-12-17 读的官方页，对不上以官方页为准。Dodo 与 railcheckout 的 Creem 轨并列，不替换。
+- registry 登一条 kind book；AGENTS.local 加口令一段；MCP 文档表（Worker 1.3.12，29 项）、server-card、openapi、agents 页、llms.txt 跟上；市场页由 market_build 重生成；落地页新增一行。
+- 来源：2026-12-17 owner「做」→「书」（内置成书，不新开仓库不发 npm）
+
 **v1.1.97** · 2026-12-17 · 变工程书母版升到 2.13（正典 5.2.6）：WRITE 第 6 步自检多一句「书带 pushback 规则」，写出的书自己带上被质疑时按证据判断这条
 
 - 随仓库分发的母版换成 METHOD-TO-BOOK-MOTHER v2.13（.github/bot/MOTHER-v2.13.ilang.md.gz，解压后 SHA256 见 MOTHER.source.txt，与 ilang.ai/source-book/ 和正典 products/source-book 逐字节同）：只在 WRITE 第 6 步加一个短语，其余一字不动；客服机器人、MCP 文档表（Worker 1.3.11）、llms 两份、引用表跟上。

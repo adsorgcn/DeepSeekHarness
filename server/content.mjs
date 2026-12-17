@@ -2,7 +2,7 @@
 export const SITE_URL = 'https://dsh.ilang.guide';
 export const REPOSITORY = 'https://github.com/adsorgcn/DeepSeekHarness';
 export const RAW_ROOT = 'https://raw.githubusercontent.com/adsorgcn/DeepSeekHarness/main/';
-export const SERVER_VERSION = '1.3.11';
+export const SERVER_VERSION = '1.3.12';
 export const SUPPORTED_PROTOCOLS = Object.freeze(['2026-07-28', '2025-11-25', '2025-06-18']);
 export const DOCUMENTS = Object.freeze([
   { path: 'README.md', title: 'iLang DSH 工具包：概览与安装' },
@@ -33,6 +33,7 @@ export const DOCUMENTS = Object.freeze([
   { path: '.dsh/books/benji-chupian/BOOK.md', title: '本机出片：一句话在本机出一条竖版短片，每个文件带请求与判决，一句判词出下一版' },
   { path: '.dsh/books/paper-chain/BOOK.md', title: '论文链：作者的一句话和过程记录的哈希封进论文，谁拿到文件都能读回验证，不判人只验链' },
   { path: '.dsh/books/niche-scout/BOOK.md', title: '找新词：先报价再花钱，把月搜、前二十名、对标新站与域名占用量出来，五维硬判，零过线首行劝退' },
+  { path: '.dsh/books/dodo-payments/BOOK.md', title: '海外收款：用 Dodo Payments 当 Merchant of Record 卖全球，对禁区、装官方技能、test mode 跑通回调、上线清单；注册证件银行上线用户自己做' },
 ]);
 // This exact public compressed source is the mother named by source-book/SKILL.md.
 // Its uncompressed digest is recorded in the same repository's MOTHER.source.txt.
