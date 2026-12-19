@@ -37,7 +37,7 @@ deepseekharness.market {
 		file_server
 	}
 
-	@pages path / /index.html /market/ /market/index.html /agents/ /agents/index.html /robots.txt /sitemap.xml /_build.json
+	@pages path / /index.html /install/ /install/index.html /market/ /market/index.html /agents/ /agents/index.html /robots.txt /sitemap.xml /_build.json
 	header @pages Cache-Control "public, max-age=300"
 	header /ag/* Cache-Control "public, max-age=86400"
 	header / Vary Accept

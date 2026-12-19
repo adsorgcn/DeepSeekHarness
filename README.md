@@ -13,7 +13,7 @@ iLang 开发、面向 DeepSeek Harness 用户的开源工具包，提供本地�
 
 你只做三件事：选创造模式、粘贴、点头。
 
-在线门面：https://dsh.ilang.guide/ （微信、QQ 里分享用下面的指导站地址）
+在线门面：https://deepseekharness.market/ （安装教程 https://deepseekharness.market/install/ ；同一份内容也在 https://dsh.ilang.guide/ ；微信、QQ 里分享用下面的指导站地址）
 
 指导站：https://ilang.cn/guide/dsh/ ——一页讲清贴哪句、会发生什么、怎么验收，Agent 可读的孪生在同一页；微信、QQ 里分享用这个地址。
 

@@ -1,0 +1,181 @@
+<!--meta{"title":"DeepSeek Harness 安装教程与常见问题｜一键满配","description":"手把手装 DeepSeek Harness 和 iLang DSH 工具包：官方下载、选创造模式贴一句话、重开窗口验收。装到一半报错、看不了图、国内连不上 GitHub、怎么更新、怎么换电脑，答案都在这一页。"}-->
+<!doctype html>
+<html lang="zh-CN">
+<head>
+{{HEAD}}
+</head>
+<body>
+<a class="skip" href="#s1">跳到安装步骤</a>
+{{SPRITE}}
+{{HEADER}}
+
+<main>
+<section class="hero short" aria-labelledby="hero-title">
+  <canvas class="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="kicker"><img src="/ag/img/icon.svg" alt="" width="26" height="26">安装教程</p>
+    <h1 id="hero-title">照这页点<span class="pe">，</span><br>DeepSeek Harness 就满配了</h1>
+    <p class="sub">官方下载，选创造模式贴一句话，重开窗口看它汇报。记忆体、新手教程、技能库一次装进去。你不用会编程，它要装什么都先问你。</p>
+    <div class="stats">
+      <a href="#s1"><b>3</b><span>步</span></a>
+      <a href="#s2"><b>1</b><span>句话</span></a>
+      <a href="#manual"><b>0</b><span>行要敲的命令</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="ready-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">开始之前</span><h2 id="ready-title">准备这两样就够</h2><p>一台电脑，一个 DeepSeek 账号。Git、Python 这些不用提前装，缺什么它会问你，你点头它才装。</p></div>
+    <div class="grid">
+      <article class="tile rv"><div class="k">电脑</div><h3>Windows 或 Mac</h3><p>Windows 10 及以上（64 位）；macOS 13 及以上，Apple 芯片。工具包本身也支持 Linux，DeepSeek Harness 其他系统的版本以<a href="https://www.deepseek.com/harness/" target="_blank" rel="noopener">官方下载页</a>为准。</p></article>
+      <article class="tile rv"><div class="k b2">账号</div><h3>DeepSeek 账号</h3><p>打开 DeepSeek Harness 按提示登录。工具包自己不设任何门：没有登录墙、不限次数、不看你在哪。</p></article>
+      <article class="tile rv"><div class="k b3">网络</div><h3>国内连不上 GitHub 也行</h3><p>工具包会自动改走 gitee 国内镜像，和 GitHub 同源；iLang 官方资料走 ilang.cn。你不用做任何设置。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec line" aria-labelledby="steps-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">三步装好</span><h2 id="steps-title">下载，贴一句，重开</h2><p>每一步都有按钮。它要装什么，都会先问你，你点头才装；软件只从官方来源下载。</p></div>
+    <div class="row" id="s1">
+      <div class="txt rv">
+        <span class="num">01</span>
+        <h3>下载并打开 DeepSeek Harness</h3>
+        <p>这是 DeepSeek 官方的桌面软件，按钮直接从官方地址下载。装好打开，按提示<b>登录 DeepSeek 账号</b>。</p>
+        <div class="btns" data-os-pair>
+          <a class="btn btn-primary" data-os="win" href="{{DL_WIN}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-win"/></svg>Windows 版</a>
+          <a class="btn btn-secondary" data-os="mac" href="{{DL_MAC}}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-mac"/></svg>macOS 版</a>
+        </div>
+        <p class="req" data-mobile-note hidden>你现在是在手机上看。DeepSeek Harness 是电脑软件，请在电脑上打开 deepseekharness.market/install/。</p>
+      </div>
+      <figure class="media rv">{{IMG:step-download}}</figure>
+    </div>
+    <div class="row" id="s2">
+      <div class="txt rv">
+        <span class="num">02</span>
+        <h3>新建任务，选「创造模式」，贴这一句</h3>
+        <p>一定先选<b>创造模式</b>再粘贴：只有它手里有装插件的工具，装不上东西时它能自己修。贴完它会先检测环境，缺什么列出来一样一样问你，你点头它才装。</p>
+        <div class="quote"><q id="s-install">{{INSTALL_SENTENCE}}</q><div class="foot"><span class="mode"><i></i>创造模式</span><button class="btn btn-primary btn-sm copy" type="button" data-copy="s-install"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制这句</span></button></div></div>
+        <p class="req">这一句的全文在 <a href="/install.md" target="_blank" rel="noopener">install.md</a>，是写给它看的安装说明；你只管贴这一句。</p>
+      </div>
+      <figure class="media rv">{{IMG:step-paste}}</figure>
+    </div>
+    <div class="row" id="s3">
+      <div class="txt rv">
+        <span class="num">03</span>
+        <h3>关掉窗口，重开，贴一句</h3>
+        <p>新开一个任务，把它装好的文件夹（默认叫 <b class="nb">dsh-memory</b>）选成工作区，贴这一句。它的第一句话就是汇报上次做到哪。<b>看到了，就是装好了。</b></p>
+        <div class="quote"><q id="s-back">进我的记忆体目录，看看上次到哪了。</q><div class="foot"><span class="mode"><i></i>工作区 dsh-memory</span><button class="btn btn-primary btn-sm copy" type="button" data-copy="s-back"><svg aria-hidden="true"><use href="#i-copy"/></svg><span>复制这句</span></button></div></div>
+      </div>
+      <figure class="media rv">{{IMG:step-continue}}</figure>
+    </div>
+    <span class="sr" aria-live="polite" id="live"></span>
+  </div>
+</section>
+
+<section class="sec line" id="what" aria-labelledby="what-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">贴完那一句之后</span><h2 id="what-title">哪些它自己做，哪些要问你</h2><p>规矩只有一条：不动你系统的事它自己做，动系统的事先问你。软件只从官方源装。</p></div>
+    <div class="grid">
+      <article class="tile rv"><div class="k">自动 · 零改动</div><h3>检测环境</h3><p>看 Git、Python 有没有，只看不改，把缺的列给你。</p></article>
+      <article class="tile rv"><div class="k">自动</div><h3>放好全套</h3><p>克隆工具包到本机，注入 AGENTS 规则，发现内置技能，默认走国内镜像。</p></article>
+      <article class="tile rv"><div class="k">自动</div><h3>自检与建档</h3><p>跑 <code>brain.py check</code> 验收到 0 错，建好你的档案，写第一张交接单。</p></article>
+      <article class="tile rv"><div class="k b2">问你</div><h3>装 Git</h3><p>缺的话问一次，点头才从官方源装（winget 官方包 Git.Git；没有 winget 就给官方下载链接）。</p></article>
+      <article class="tile rv"><div class="k b2">问你</div><h3>装 Python 3.12</h3><p>同上，python.org 官方版，你点头才装。</p></article>
+      <article class="tile rv"><div class="k b2">问你</div><h3>官方插件「自媒体出海」</h3><p>问一次要不要装 <code>dsh-plugin-chuhai</code>，点头才装；装不上不拦别的事，以后在侧栏「插件」里也能装。</p></article>
+      <article class="tile rv"><div class="k b2">问你</div><h3>其他一切动系统的事</h3><p>一律先问。它不会替你注册账号，不上传任何东西，不把钥匙写进文件。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec line" id="check" aria-labelledby="check-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">怎么算装好</span><h2 id="check-title">它回你四行，再问你三件小事</h2><p>装完它不会长篇大论。先回四行汇报，再花一分钟认识你，然后就是真正的验收。</p></div>
+    <div class="grid">
+      <article class="tile rv"><div class="k">第一行</div><h3>装了什么，没装什么</h3><p>每一样软件和插件，装没装、为什么。</p></article>
+      <article class="tile rv"><div class="k">第二行</div><h3>工作区在哪</h3><p>文件夹路径，和 <code>brain.py check</code> 的结果，应该是 0 错。</p></article>
+      <article class="tile rv"><div class="k">第三行</div><h3>插件装了没</h3><p>你点头的才装；没装也写明。</p></article>
+      <article class="tile rv"><div class="k">第四行</div><h3>以后怎么回来</h3><p>就是上面第三步那一句。</p></article>
+    </div>
+    <div class="row" style="margin-top:clamp(40px,6vw,72px)">
+      <div class="txt rv">
+        <span class="eyebrow">认识你</span>
+        <h3>三个小问题，一次只问一个</h3>
+        <p>怎么称呼你、平时主要做什么、装好后想先做哪件事。答「暂时还没有」也行。它把这些记进工作区的 <b class="nb">MEMORY.md</b>，以后按你的习惯干活。</p>
+        <p>然后关掉窗口，重开一个，把 <b class="nb">dsh-memory</b> 选成工作区，贴「进我的记忆体目录，看看上次到哪了。」它第一句汇报上次做到哪，就是装好了。再贴一张截图问它「这是什么」，答得出，看图也配好了。</p>
+      </div>
+      <figure class="media rv">{{IMG:feat-memory}}</figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec line" id="memory" aria-labelledby="memory-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">记忆存在哪</span><h2 id="memory-title">在你电脑上，默认什么都不上传</h2></div>
+    <div class="grid">
+      <article class="tile rv"><div class="k">本机模式</div><h3>一个文件夹</h3><p>记忆体就是 <code>dsh-memory</code> 这个文件夹，你能打开、编辑、删除。推送地址默认关着，私人记忆被钩子拦在本地。</p></article>
+      <article class="tile rv"><div class="k b2">换电脑</div><h3>带走记忆</h3><p>想换台电脑或服务器接着用，再对它说一句「把我的记忆体备份到我自己的私有仓库」。那时才需要 GitHub 账号和一个空的私有仓库。</p></article>
+      <article class="tile rv"><div class="k b3">卸载</div><h3>删掉文件夹就全没了</h3><p>DSH 里把工作区换掉即可。它装过的只有你点过头的 Git 和 Python，留着不碍事，要删按官方方式删。</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec tight" id="manual" aria-labelledby="manual-title" style="padding-top:clamp(64px,8vw,112px)">
+  <div class="wrap wide">
+    <div class="night-panel split rv">
+      <canvas class="night" aria-hidden="true"></canvas>
+      <div>
+        <span class="eyebrow">不想贴那句</span>
+        <h2 id="manual-title">也可以自己跑脚本</h2>
+        <p class="lead">脚本在仓库根目录：Windows 用 <code>bootstrap.ps1</code>，macOS 和 Linux 用 <code>bootstrap.sh</code>。默认只检测并打印计划，一个字节都不改；看过计划再加 <code>-Install -Yes</code> 执行。</p>
+        <p class="lead">连不上 GitHub 就用第二条，走 gitee 国内镜像，两边同源。</p>
+      </div>
+      <div class="term">
+        <div class="row1"><span>Windows · GitHub</span><button class="btn btn-glass btn-sm copy" type="button" data-copy="cmd-gh"><span>复制</span></button></div>
+        <pre id="cmd-gh">powershell -ExecutionPolicy Bypass -Command "Invoke-WebRequest https://raw.githubusercontent.com/adsorgcn/DeepSeekHarness/main/bootstrap.ps1 -OutFile $env:TEMP\bootstrap.ps1; &amp; $env:TEMP\bootstrap.ps1"</pre>
+        <div class="row1" style="margin-top:14px"><span>Windows · 国内镜像</span><button class="btn btn-glass btn-sm copy" type="button" data-copy="cmd-gitee"><span>复制</span></button></div>
+        <pre id="cmd-gitee">powershell -ExecutionPolicy Bypass -Command "Invoke-WebRequest https://gitee.com/monetize/DeepSeekHarness/raw/main/bootstrap.ps1 -OutFile $env:TEMP\bootstrap.ps1; &amp; $env:TEMP\bootstrap.ps1 -Source gitee"</pre>
+        <div class="row1" style="margin-top:14px"><span>macOS · Linux</span><button class="btn btn-glass btn-sm copy" type="button" data-copy="cmd-sh"><span>复制</span></button></div>
+        <pre id="cmd-sh">curl -fsSL https://gitee.com/monetize/DeepSeekHarness/raw/main/bootstrap.sh -o bootstrap.sh &amp;&amp; bash bootstrap.sh</pre>
+        <p style="margin-top:14px">看过计划，确认后执行：Windows 加 <code>-Install -Yes</code>，macOS 和 Linux 跑 <code>bash bootstrap.sh -Install -Yes</code>。在 DSH 里贴那一句时，这些由它逐项问过你再跑。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow">常见问题</span><h2 id="faq-title">装的时候<br>容易碰到的</h2><p style="margin-top:18px">没找到你的问题？把屏幕上的字原样贴给它，它会读官方文档再告诉你下一步。</p></div>
+    <div class="list rv">
+      <details><summary>贴了那句话它没动，或者说装不了？</summary><p>多半不是创造模式。新开一个任务，模式选「创造模式」，再把那句话贴一遍。别的模式手里没有装插件的工具，贴了也装不了。</p></details>
+      <details><summary>国内连不上 GitHub 怎么办？</summary><p>什么都不用做。工具包按实际可达性探测，GitHub 不通就自动走 gitee 国内镜像（和 GitHub 同源，每次推送自动同步），iLang 官方资料走 ilang.cn。安装说明那一页国内也有一份，一字不差。</p></details>
+      <details><summary>装到一半报错、卡住了？</summary><p>把屏幕上的字原样贴回给它，它会看报错自己修，修好接着跑；被系统权限拦住时它会向你申请一次放行，不绕过。修不好它会把报错原样给你，不编。你不用自己改任何文件。</p></details>
+      <details><summary>它说看不了图片？</summary><p>设置里把模型切到 <span class="nb">deepseek-flash</span>，Flash 原生能读图，截图直接贴进输入框就行。Pro 不能看图，贴图会被退回；开发者用 Pro 时截图后不贴、只说「看截图，加你的问题」，第一次它会问你开「子代理模型选择」，说好就行。</p></details>
+      <details><summary>它说额度用完、限流、请先登录、地区不支持？</summary><p>这是模型那边的门，不是工具包的。工具包自己不设门：没有登录墙、不限次数、不看你在哪。它会把对方的原话原样给你，下一句就是另一条路：设置里换一家模型或换一条线路，或者等它说的那个时间。</p></details>
+      <details><summary>要不要装官方插件「自媒体出海」？</summary><p>装工具包时它会问你一次，点头才装；不装不影响别的。以后想装，在 DSH 侧栏「插件」里加 <span class="nb">dsh-plugin-chuhai</span>，或者去<a href="/market/">插件市场</a>看它会做什么。国内连不上 npm 官方源，它会自动走镜像。</p></details>
+      <details><summary>装完它为什么问我三个问题？</summary><p>怎么称呼你、平时做什么、想先做哪件事。这是认识你，记进工作区的 <span class="nb">MEMORY.md</span>，以后每个新窗口都按你的习惯干活。答不上来就说「暂时还没有」，随时能改。</p></details>
+      <details><summary>以后怎么更新工具包？</summary><p>对它说：把 DeepSeekHarness 的引擎更新到最新，不要动我的记忆，更新完跑一次 <span class="nb">tools/brain.py init .</span>。它只更新工具包，永远不碰你的记忆文件。</p></details>
+      <details><summary>换电脑或换到服务器上，记忆怎么带走？</summary><p>先在老电脑上说「把我的记忆体备份到我自己的私有仓库」，那时需要你的 GitHub 账号和一个空的私有仓库。新电脑装好工具包后，把那个仓库拉下来选成工作区，贴「进我的记忆体目录，看看上次到哪了」，就接上了。</p></details>
+      <details><summary>2026 年 11 月前装过、用过旧密钥库的老用户怎么办？</summary><p>贴一句「把我的旧密钥库迁进账本」。它会跑迁移，要你的 age 私钥，迁完逐扇门验证还开不开。新装的用户没有这一步。</p></details>
+      <details><summary>工具包和 DeepSeek Harness 是什么关系？收费吗？</summary><p>DeepSeek Harness 是 DeepSeek 官方的桌面 Agent 软件。iLang DSH 工具包是 iLang 为它做的开源工具包，MIT 协议，免费；模型调用和第三方服务按你选的服务结算。说明和源码在 <a href="{{OLD}}/" target="_blank" rel="noopener">dsh.ilang.guide</a> 与 <a href="https://github.com/adsorgcn/DeepSeekHarness" target="_blank" rel="noopener">GitHub</a>。</p></details>
+      <details><summary>装好之后能做什么？</summary><p>先说一句「自媒体出海」，它一步一步带你。{{N_SKILLS}} 个内置技能、{{N_BOOKS}} 本工程书装了就有，每一本都是一句口令，<a href="/market/">插件市场</a>写着怎么说、版本和来源。</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-label="开始">
+  <div class="wrap wide">
+    <div class="stip">
+      <div class="pair">
+        <div class="rv"><small>还没装</small><h2>从第一步开始<br><span>点下载</span></h2><a class="btn btn-primary" href="/#download">下载 DeepSeek Harness</a></div>
+        <div class="rv"><small>装好了</small><h2>每个新窗口<br><span>贴一句接着干</span></h2><a class="btn btn-secondary" href="#s3">复制那一句</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+{{FOOTER}}
+</body>
+</html>
