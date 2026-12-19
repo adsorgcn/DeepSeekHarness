@@ -26,6 +26,8 @@ const DL_MAC = 'https://download.deepseek.com/desktop/dsh-latest-macos-arm64.dmg
 const HUMAN = new Set(['/index.html', '/install/index.html', '/market/index.html', '/agents/index.html', '/sitemap.xml', '/robots.txt', '/CNAME']);
 // IndexNow: /<key>.txt on the host proves the host; the key is public by design, the file is the proof.
 const INDEXNOW_KEY = 'c9390061719f45641fd3025db173d6aa';
+// Google Search Console: the URL-prefix property https://deepseekharness.market/ is verified by this file; keep it.
+const GSC_FILE = 'google1f18e2b026e70ecc.html';
 
 const content = await import(pathToFileURL(path.join(ROOT, 'server', 'content.mjs')).href);
 const worker = await import(pathToFileURL(path.join(ROOT, 'server', 'worker.mjs')).href);
@@ -337,6 +339,7 @@ write('/favicon.ico', fs.readFileSync(path.join(HERE, 'assets', 'img', 'favicon.
 write('/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.entries(PAGES).map(([k, p]) => `  <url><loc>${SITE}${p}</loc>${MODIFIED[k] ? `<lastmod>${MODIFIED[k]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write(`/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
+write(`/${GSC_FILE}`, `google-site-verification: ${GSC_FILE}`);
 const record = { site: SITE, source: 'https://github.com/adsorgcn/DeepSeekHarness', commit, files: paths.size + 10, pages: Object.values(PAGES), indexnow_key: INDEXNOW_KEY, modified: MODIFIED, machine_files_from: 'server/worker.mjs createHandler over this checkout', install_sentence: sentence, types };
 write('/_build.json', JSON.stringify(record, null, 1) + '\n');
 if (SNIPPET) {
