@@ -28,9 +28,9 @@ const HUMAN = new Set(['/index.html', '/install/index.html', '/market/index.html
 const INDEXNOW_KEY = 'c9390061719f45641fd3025db173d6aa';
 // Google Search Console: the URL-prefix property https://deepseekharness.market/ is verified by this file; keep it.
 const GSC_FILE = 'google1f18e2b026e70ecc.html';
-// 百度搜索资源平台: the site https://deepseekharness.market is verified by this file (its content is the platform's token); keep it.
+// 百度搜索资源平台: the site https://deepseekharness.market is verified by this file; its body is the platform's public proof string, not a credential. Keep it.
 const BAIDU_FILE = 'baidu_verify_codeva-pHeeSKBtIp.html';
-const BAIDU_TOKEN = '279452457352d96591204c924fa21063';
+const BAIDU_FILE_BODY = '279452457352d96591204c924fa21063';
 
 const content = await import(pathToFileURL(path.join(ROOT, 'server', 'content.mjs')).href);
 const worker = await import(pathToFileURL(path.join(ROOT, 'server', 'worker.mjs')).href);
@@ -344,7 +344,7 @@ write('/robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 write('/sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${Object.entries(PAGES).map(([k, p]) => `  <url><loc>${SITE}${p}</loc>${MODIFIED[k] ? `<lastmod>${MODIFIED[k]}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write(`/${INDEXNOW_KEY}.txt`, INDEXNOW_KEY);
 write(`/${GSC_FILE}`, `google-site-verification: ${GSC_FILE}`);
-write(`/${BAIDU_FILE}`, BAIDU_TOKEN);
+write(`/${BAIDU_FILE}`, BAIDU_FILE_BODY);
 const record = { site: SITE, source: 'https://github.com/adsorgcn/DeepSeekHarness', commit, files: paths.size + 10, pages: Object.values(PAGES), indexnow_key: INDEXNOW_KEY, modified: MODIFIED, machine_files_from: 'server/worker.mjs createHandler over this checkout', install_sentence: sentence, types };
 write('/_build.json', JSON.stringify(record, null, 1) + '\n');
 if (SNIPPET) {
