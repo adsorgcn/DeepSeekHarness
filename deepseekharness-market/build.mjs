@@ -170,6 +170,7 @@ const head = (title, desc, canon) => `<meta charset="utf-8">
 <link rel="icon" href="/ag/img/icon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/ag/img/icon-180.png">
 <meta name="theme-color" content="#ffffff">
+<meta name="baidu-site-verification" content="codeva-pHeeSKBtIp">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(desc)}">
