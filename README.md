@@ -2,6 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23998664.svg)](https://doi.org/10.5281/zenodo.23998664)
 [![Agent Ready 100/100 · 查看实测结果](docs/assets/agent-ready-100.svg)](https://isitagentready.com/dsh.ilang.guide)
+[![iLang in use](https://ilang.ai/api/pulse-badge)](https://ilang.ai/pulse/)
 
 # iLang DSH 工具包
 

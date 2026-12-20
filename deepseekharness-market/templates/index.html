@@ -21,6 +21,12 @@
       <a class="btn btn-primary btn-lg" id="hero-dl" href="#download"><span>下载</span><svg aria-hidden="true"><use href="#i-dl"/></svg></a>
     </div>
     <p class="fine"><span class="nb">DeepSeek 官方下载地址</span><i>·</i><span class="nb">开源工具包，MIT</span><i>·</i><span class="nb">默认什么都不上传</span></p>
+    <p class="fine" id="pulse-line" hidden><span class="nb">iLang 服务器累计调用 <b data-pulse="total">·</b> 次</span><i>·</i><span class="nb">还在增加</span><i>·</i><a href="https://ilang.cn/pulse/" target="_blank" rel="noopener">看板</a></p>
+    <script>
+    // 累计调用数来自 ilang.cn/api/pulse（国内镜像，十分钟一同步），取不到再试 ilang.ai；取不到就不显示这一行。
+    (function(){var p=document.getElementById('pulse-line');if(!p||!window.fetch)return;function show(d){if(!d||d.total==null)return;p.querySelector('[data-pulse]').textContent=Number(d.total).toLocaleString('en-US');p.hidden=false;}
+    fetch('https://ilang.cn/api/pulse',{headers:{accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d&&d.total!=null)return show(d);return fetch('https://ilang.ai/api/pulse',{headers:{accept:'application/json'}}).then(function(r){return r.ok?r.json():null;}).then(show);}).catch(function(){});})();
+    </script>
   </div>
 </section>
 
