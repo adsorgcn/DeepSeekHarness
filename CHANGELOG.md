@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.100** · 2026-12-22 · 货架上的官方插件 tplcopy 跟到 1.2.1（复审修正）
+
+- 官方插件 tplcopy 1.2.1：1.2.0 发版后的复审修正，cipher、compass、launchpad、roster 四套九处标题和标签把字面量 `&amp;` 当属性传进组件、页面显示成实体，改回 & 号；36 套跨引擎（WebKit、Firefox，电脑与手机宽度）480 项检查 0 败；npm test 32 项全过
+- registry 条目的 npm integrity、发包提交 ecc0299 与 tag v1.2.1 跟到 1.2.1，由 market_admit 核过；官方索引 index.json 在 versions 最前面加 1.2.1；市场页行区由 market_build 回写
+- 来源：2026-12-22 owner「审下 同时收个尾」
+
 **v1.1.99** · 2026-12-22 · 货架上的官方插件 tplcopy 跟到 1.2.0（三十六套模板、积木与离线 MCP）
 
 - 官方插件 tplcopy 1.2.0：模板库从六套扩到三十六套（新增律所、工厂、诊所、健身房、酒店、餐厅、房产、租车、装修、修车、旅行社、美术馆、播客、新闻站、大学、设计系统、公益组织、个人简历等三十套），36 套的 458 个组件都带标准化 `@block` 积木注解，命令行多了 `npx tplcopy blocks`、`npx tplcopy dna <模板名>`、`npx tplcopy block <积木ID> [目录]`，`npx tplcopy mcp` 起一个零依赖的离线 Stdio MCP 服务；36 套在线演示 https://<模板名>.templatecopy.com/ 全部在线；随包的技能 `templatecopy` 与工程书 TEMPLATECOPY 的措辞跟到三十六套；npm test 32 项全过

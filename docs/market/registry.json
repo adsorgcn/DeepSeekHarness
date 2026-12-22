@@ -725,22 +725,22 @@
         "zh": "说一句「建站」，DSH 装上 Template Copy 的技能和工程书：按你那句话从三十六套原创 Astro 模板里挑一套，说清选哪套和为什么，附上在线演示，你点头才取；三十六套从 AI 工具导航站、SaaS 官网、博客杂志、网课、产品文档、卖货独立站，到律所、工厂、诊所、健身房、酒店、餐厅、房产、租车、装修、旅行社、美术馆、播客、新闻站、大学、设计系统、公益组织和个人简历，每套都是能拆的积木，命令行能列积木、看设计基因、单拷一块，也能当离线 MCP 服务给 AI 用；拷到你定的目录，照那套自带的工程书换成你的站名、定位和真内容，示例里虚构的人名、数字、评价上线前换掉或删掉，本机预览给你看；字体、脚本、图片不从第三方加载；你看过预览说上线，自己在 Cloudflare 建好令牌、设成环境变量后，由它发布到你自己的账号，令牌不经它的手。",
         "en": "Say 建站 and DeepSeek Harness gains the Template Copy skill and book: from your one line it picks one of thirty-six original Astro templates (from AI tools directory, SaaS site, blog and magazine, online courses, product docs and storefront to law firm, factory, clinic, gym, hotel, restaurant, real estate, car rental, renovation, travel agency, museum, podcast, news wire, university, design system, nonprofit and personal CV; every one is annotated building blocks the CLI can list, inspect and graft, and `npx tplcopy mcp` serves them offline as an MCP server), tells you which and why with its live demo, and copies it into the folder you choose only when you nod; following that template's own book it swaps in your site name, positioning and real content, replaces or removes every fictional sample name, number and review before launch, and previews the site locally; fonts, scripts and images never load from third parties; after you have seen the preview, said go and set your own Cloudflare token as environment variables, it publishes to your own account, and the token never passes through it."
       },
-      "version": "1.2.0",
+      "version": "1.2.1",
       "author": "Eastsoft Inc.",
       "license": "MIT",
       "manifest": "skills/templatecopy/SKILL.md",
       "procedure": "books/BOOK.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/templatecopy",
-        "commit": "a66b4bec5f91cda02766c208215ebdb9a64792d5",
-        "tag": "v1.2.0"
+        "commit": "ecc029972b264d5daa09078befd826a191a69648",
+        "tag": "v1.2.1"
       },
       "npm": {
         "name": "tplcopy",
-        "version": "1.2.0",
-        "integrity": "sha512-Ych83tNtMifyZpZNfv1ajkPdjti/oVJ3xSUDxvDb84Ab3ls4dA5AksO5f5Mimf5YJlhJtEtdt8F/TTLnzPrmZg==",
-        "tarball": "https://registry.npmjs.org/tplcopy/-/tplcopy-1.2.0.tgz",
-        "publishedAt": "2026-12-22T19:32:46.782Z"
+        "version": "1.2.1",
+        "integrity": "sha512-mmszQRpoU52XV/xnk9KVVWvPdsoQt0UgYErFpVki9sPiz4d16ADLW3Iff9sJV3edL06fEx1fqGB++wVqCVhXbw==",
+        "tarball": "https://registry.npmjs.org/tplcopy/-/tplcopy-1.2.1.tgz",
+        "publishedAt": "2026-12-22T21:08:09.456Z"
       },
       "validated": {
         "tool": "npm test",
