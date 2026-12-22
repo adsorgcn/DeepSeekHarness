@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.99** · 2026-12-22 · 货架上的官方插件 tplcopy 跟到 1.2.0（三十六套模板、积木与离线 MCP）
+
+- 官方插件 tplcopy 1.2.0：模板库从六套扩到三十六套（新增律所、工厂、诊所、健身房、酒店、餐厅、房产、租车、装修、修车、旅行社、美术馆、播客、新闻站、大学、设计系统、公益组织、个人简历等三十套），36 套的 458 个组件都带标准化 `@block` 积木注解，命令行多了 `npx tplcopy blocks`、`npx tplcopy dna <模板名>`、`npx tplcopy block <积木ID> [目录]`，`npx tplcopy mcp` 起一个零依赖的离线 Stdio MCP 服务；36 套在线演示 https://<模板名>.templatecopy.com/ 全部在线；随包的技能 `templatecopy` 与工程书 TEMPLATECOPY 的措辞跟到三十六套；npm test 32 项全过
+- registry 条目的 npm integrity、发包提交 a66b4be 与 tag v1.2.0 跟到 1.2.0，由 market_admit 核过；官方索引 index.json 在 versions 最前面加 1.2.0；市场页行区由 market_build 回写；落地页、市场公告、AGENTS.local 口令说明和九语 README 里的「六套」改成「三十六套」
+- 来源：2026-12-22 owner「你现在上去对齐 仓库更新了 以仓库为标的 然后发包」
+
 **v1.1.98** · 2026-12-17 · 货架新书「海外收款」（Dodo Payments 当 Merchant of Record 卖全球）
 
 - 内置 .dsh/books/dodo-payments/BOOK.md（DSH-DODO-PAYMENTS 1.0，校验器 0 错 0 警，8 个验收项 2 个人验，带正典 2.13 的 pushback 规则）：说一句「海外收款」，AI 先说三行，对一遍产品碰不碰 Dodo 的禁区和证件国名单（中国身份证件可开个人户），装 Dodo 官方技能和 MCP，在 test mode 建产品、出收款链接、在用户自己的 Cloudflare 发回调 Worker（Standard Webhooks 验签、webhook-id 去重、落 D1）、用测试卡付一笔，替用户起草问打款路线的英文信，给八项上线清单；注册、证件、绑银行、说上线用户自己做，钥匙只进账本或环境变量。书里的数字全是 2026-12-17 读的官方页，对不上以官方页为准。Dodo 与 railcheckout 的 Creem 轨并列，不替换。

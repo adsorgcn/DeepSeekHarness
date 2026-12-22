@@ -445,8 +445,8 @@
         "zh": "Template Copy（建站）"
       },
       "description": {
-        "en": "Say 建站: one of six original Astro templates picked from your one line, each with a live demo, copied only when you nod; your site name and real content swapped in, previewed locally; nothing loads from third parties; you create the Cloudflare token and it publishes to your own account.",
-        "zh": "说一句「建站」，按你的话从六套原创 Astro 模板里挑一套，每套有在线演示，你点头才取；换成你的站名和真内容，本机预览；字体、脚本、图片不从第三方加载；你建好 Cloudflare 令牌后由它发布到你自己的账号。"
+        "en": "Say 建站: one of thirty-six original Astro templates picked from your one line, each with a live demo, copied only when you nod; your site name and real content swapped in, previewed locally; nothing loads from third parties; you create the Cloudflare token and it publishes to your own account.",
+        "zh": "说一句「建站」，按你的话从三十六套原创 Astro 模板里挑一套，每套有在线演示，你点头才取；换成你的站名和真内容，本机预览；字体、脚本、图片不从第三方加载；你建好 Cloudflare 令牌后由它发布到你自己的账号。"
       },
       "author": "Eastsoft Inc.",
       "homepage": "https://templatecopy.com/",
@@ -468,6 +468,16 @@
         ]
       },
       "versions": [
+        {
+          "version": "1.2.0",
+          "publishTimestamp": 1797967966,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5 <0.3.0"
+          }
+        },
         {
           "version": "1.0.1",
           "publishTimestamp": 1796729085,

@@ -17,12 +17,12 @@ authors:
 repository-code: "https://github.com/adsorgcn/DeepSeekHarness"
 url: "https://github.com/adsorgcn/DeepSeekHarness"
 license: MIT
-version: "1.1.98"
+version: "1.1.99"
 identifiers:
   - type: doi
     value: 10.5281/zenodo.23998664
     description: Concept DOI, covers all versions
-date-released: "2026-12-17"
+date-released: "2026-12-22"
 keywords:
   - DeepSeek Harness
   - iLang

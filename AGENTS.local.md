@@ -192,7 +192,7 @@ AGENTS.md 本体保持与上游 Mem-Forever 一致；本文件是本仓库对 DS
 
 （说一句「海外收款」或「Dodo 收款」，我照 .dsh/books/dodo-payments/BOOK.md 做：先说三行，对一遍你的产品碰不碰 Dodo Payments 的禁区和证件国名单，装 Dodo 的官方技能和 MCP，在 test mode 建产品、出收款链接、在你自己的 Cloudflare 发回调 Worker、用测试卡付一笔、验签落库，替你起草问打款路线的英文信，给你八项上线清单；注册、提交证件、绑银行、说「上线」你自己做，钥匙只进账本或环境变量，不进聊天。要收国内人民币或 USDT 说「收款」走 railcheckout，Dodo 和它的 Creem 轨并列。）
 
-（说一句「建站」，我先用 plugin_manager 看一眼装没装官方插件 tplcopy；没装就问你一句，点头才装，国内连不上 npm 官方源 DSH 会自动走镜像；装好后由它的技能 templatecopy 带：照它随包带的工程书，按你要做的站从六套原创 Astro 模板里挑一套，每套在 https://<模板名>.templatecopy.com/ 有在线演示，你点头才取；拷到你定的目录，换成你的站名和真内容，本机预览给你看；字体、脚本、图片不从第三方加载；你看过说上线，自己在 Cloudflare 建好令牌、设成环境变量 CLOUDFLARE_API_TOKEN 和 CLOUDFLARE_ACCOUNT_ID，告诉我设好了，我才把站发到你自己的账号，令牌不经我的手。装不上就把原话告诉你，不拦别的事。）
+（说一句「建站」，我先用 plugin_manager 看一眼装没装官方插件 tplcopy；没装就问你一句，点头才装，国内连不上 npm 官方源 DSH 会自动走镜像；装好后由它的技能 templatecopy 带：照它随包带的工程书，按你要做的站从三十六套原创 Astro 模板里挑一套，每套在 https://<模板名>.templatecopy.com/ 有在线演示，你点头才取；拷到你定的目录，换成你的站名和真内容，本机预览给你看；字体、脚本、图片不从第三方加载；你看过说上线，自己在 Cloudflare 建好令牌、设成环境变量 CLOUDFLARE_API_TOKEN 和 CLOUDFLARE_ACCOUNT_ID，告诉我设好了，我才把站发到你自己的账号，令牌不经我的手。装不上就把原话告诉你，不拦别的事。）
 
 （说一句「收款」「接收款」或「加收银台」，我先用 plugin_manager 看一眼装没装官方插件 railcheckout；没装就问你一句，点头才装，国内连不上 npm 官方源 DSH 会自动走镜像；装好后由它的技能 railcheckout 带：照它随包带的工程书，一次只问一件事，问清你卖什么、卖多少、面向哪里，给出收款轨道组合你点头；把三轨收银台拷进独立目录，Cloudflare 登录和密钥你在自己终端录，建库、放行回调、部署、验通未付款 403 和前端按钮由它自动做；Creem 海外美元卡、支付宝人民币、自托管 USDT 按需开，没任何商户资质也能先只填一个钱包地址当天开张。）
 
