@@ -569,33 +569,33 @@
         "zh": "说一句「自媒体出海」，DSH 从装好工具包一直带到海外平台：写作人格、内容源、知识库、出文章、公众号走通，再到海外服务器、你的设备、注册 X、开蓝 V、装 Grok Bot 并把第一本书交给它，再给它配手脚（邮箱、Gmail、InstaBox 免费云主机、Muse、Railway、家宽 IP、YouTube 频道）。",
         "en": "Say one phrase and DeepSeek Harness walks you from an installed toolkit to overseas platforms: writing persona, sources, library, articles, first post, then a server abroad, your devices, an X account, Premium, and Grok Bot with its first book and its hands (a mailbox, Gmail, an InstaBox machine, Muse, Railway, a home IP, a YouTube channel)."
       },
-      "version": "0.3.11",
+      "version": "0.3.12",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/zimeiti-chuhai.md",
       "procedure": "skills/zimeiti-chuhai.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-chuhai",
-        "commit": "1976e78f8d6f153c696628eb93febc8b4ad28bb7",
-        "tag": "v0.3.11"
+        "commit": "fdf1bab9df8e09b8b5d29ff7771074e652d5d69e",
+        "tag": "v0.3.12"
       },
       "npm": {
         "name": "dsh-plugin-chuhai",
-        "version": "0.3.11",
-        "integrity": "sha512-p5oWDjCXh9MAfhdOa7y4bEfGl+NoxHPh1esnFft0cHKjPkkVx8TfAwTzWgwifgSB4hsJej8My38bBbVXXgPjDQ==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-chuhai/-/dsh-plugin-chuhai-0.3.11.tgz",
-        "publishedAt": "2026-12-06T14:26:45.821Z"
+        "version": "0.3.12",
+        "integrity": "sha512-C8PN7MFOkjtg9we5qXMHj2aoE0ciahiY7CAxP89y/b86gJnGXPy86+vwMPbW5lTGP8RfEzq9zjUk1gGrNqx4Yw==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-chuhai/-/dsh-plugin-chuhai-0.3.12.tgz",
+        "publishedAt": "2026-12-28T20:04:36.481Z"
       },
       "validated": {
         "tool": "npm test",
         "tests": 22,
         "failed": 0,
-        "at": "2026-12-05"
+        "at": "2026-12-28"
       },
       "say": "自媒体出海",
       "get": "npm",
       "admitted_by": "@SUN",
-      "admitted_on": "2026-11-17"
+      "admitted_on": "2026-12-28"
     },
     {
       "kind": "plugin",
@@ -608,33 +608,33 @@
         "zh": "说一句「SEM」或「付费投流」，DSH 装上 sem 技能和 adspilot_book 分页读书工具，带你从环境自检、凭据账本、Cloudflare 落地位、选品第一条、Google Ads 系列上线做到无人值守日循环与 7 天校准；对接你本机克隆的 AdsPilot 仓和它的 39 个 MCP/CLI 接口，全程在你自己账号和机器上跑，默认 dry-run。",
         "en": "Say SEM or Paid Traffic: DSH gains the sem skill and the adspilot_book reader, and walks you from self-check, credential vault, Cloudflare landing hub, Offer Rule #1 and Google Ads launch to an unattended daily loop and 7-day calibration; it drives your local AdsPilot clone through its 39 MCP/CLI interfaces, on your own accounts and machine, dry-run by default."
       },
-      "version": "2.2.0",
+      "version": "2.2.4",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/sem.md",
       "procedure": "skills/sem.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/AdsPilot",
-        "commit": "04536fe5970713074d7fd353c62317652a625e17",
-        "tag": "v2.2.0"
+        "commit": "a04df925c4f542cd7ed77e893a4de324692d5f00",
+        "tag": "v2.2.4"
       },
       "npm": {
         "name": "adspilot",
-        "version": "2.2.0",
-        "integrity": "sha512-I4oTjgyxmkvq/w+637BUh+4imBZserFZ/nn4o+SUHtBYEMDcMMis1jqF8x4ao7sT5P5ytHQ7ZU8lh3juBJrbRA==",
-        "tarball": "https://registry.npmjs.org/adspilot/-/adspilot-2.2.0.tgz",
-        "publishedAt": "2026-11-19T03:07:44.879Z"
+        "version": "2.2.4",
+        "integrity": "sha512-W0Jm2R94NkJnSitaOWesaY+EJkDnehmYJptyNGI9dv5dlvargbWuC1E4FZkE9W3U4WCou4aMyKywx2NLePi5LA==",
+        "tarball": "https://registry.npmjs.org/adspilot/-/adspilot-2.2.4.tgz",
+        "publishedAt": "2026-12-28T19:59:12.859Z"
       },
       "validated": {
         "tool": "npm test",
         "tests": 16,
         "failed": 0,
-        "at": "2026-11-18"
+        "at": "2026-12-28"
       },
       "say": "SEM / 付费投流",
       "get": "npm",
       "admitted_by": "@SUN",
-      "admitted_on": "2026-11-18"
+      "admitted_on": "2026-12-28"
     },
     {
       "kind": "plugin",
@@ -647,33 +647,33 @@
         "zh": "说一句「SEO 体检」并给网址，DSH 装上这本书和它的技能：按 Google Search Central 当天的官方页逐条判六个维度，一页报告每条带证据和官方页地址，改法你点头一条它改一条，只改工作区里的站文件，部署是你做；不批量产页、不做外链、不抓 Google 结果页、不承诺排名。",
         "en": "Say one phrase with your URL and DeepSeek Harness gains the SEO checkup book and skill: six dimensions judged against the current Google Search Central pages only, a one-page report where every finding carries its evidence and the official page, edits to workspace site files only after you approve each line; you deploy. No bulk pages, no link building, no scraping of Google results, no ranking promises."
       },
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/seo-tijian/SKILL.md",
       "procedure": "books/BOOK.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-seo",
-        "commit": "28b5116e5b97a9ceaaac1b5484beb2a30e16f2b7",
-        "tag": "v0.1.1"
+        "commit": "592f1ac64c15dc878909188d7168d0c591b9e2b7",
+        "tag": "v0.1.2"
       },
       "npm": {
         "name": "dsh-plugin-seo",
-        "version": "0.1.1",
-        "integrity": "sha512-ACBij+CBEHvXvAlb4rAGI2BwxqTqtwD1QMjHa4hzJ0OnpIRDhU/AImrLNPp1ysthCui+h7wN7qMVgzG3YoVpzg==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-seo/-/dsh-plugin-seo-0.1.1.tgz",
-        "publishedAt": "2026-12-06T14:26:07.771Z"
+        "version": "0.1.2",
+        "integrity": "sha512-O+1SlZqnlhiE87x/FQKTkpb9Lp2k/tBWYsKW1CXgzXtv/jBpEpzUYzkADD0fGWwoBt89hT/vwVbkVdYy3IEmRA==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-seo/-/dsh-plugin-seo-0.1.2.tgz",
+        "publishedAt": "2026-12-28T20:01:56.252Z"
       },
       "validated": {
         "tool": "npm test",
         "tests": 10,
         "failed": 0,
-        "at": "2026-11-25"
+        "at": "2026-12-28"
       },
       "say": "SEO 体检",
       "get": "npm",
       "admitted_by": "@SUN",
-      "admitted_on": "2026-11-25"
+      "admitted_on": "2026-12-28"
     },
     {
       "kind": "plugin",
@@ -686,33 +686,33 @@
         "zh": "说一句「本机出片」加你的一句话，DSH 装上这本书和它的技能：在你这台电脑上出一条十几秒的竖版短片，人声、字卡、字幕按说出来的词切，每个文件带着请求和判决，系列文档过门禁；你一句判词原样进记录，它按你的话提下一版，你点头才出；不要任何钥匙，不交给任何手，不发到任何平台。",
         "en": "Say one phrase with your sentence and DeepSeek Harness gains the local clip book and skill: a vertical clip of a dozen seconds rendered on your own machine, voice, cards and captions cut on the spoken words, every file carrying its request and its judgment and the series passing the gate; your verdict enters the record as typed, the next version is proposed from your words and rendered only when you nod; no key, no bot, nothing published."
       },
-      "version": "0.1.5",
+      "version": "0.1.6",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/benji-chupian/SKILL.md",
       "procedure": "skills/benji-chupian/SKILL.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-media-timeline",
-        "commit": "1feda098fb3264a47e13fee8b604e5b9978a8d4b",
-        "tag": "v0.1.5"
+        "commit": "fa64908b17b07ae48efe5199030d7f44f7cebf34",
+        "tag": "v0.1.6"
       },
       "npm": {
         "name": "dsh-plugin-media-timeline",
-        "version": "0.1.5",
-        "integrity": "sha512-5f4aTXojiT79SIkfWSA9i7eBjvAD4dKSZtAIsX/ztNk47FLvIa1fOZs5TfST/mE38/0eUuig86giMh3Q/jzMug==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-media-timeline/-/dsh-plugin-media-timeline-0.1.5.tgz",
-        "publishedAt": "2026-12-16T10:20:35.699Z"
+        "version": "0.1.6",
+        "integrity": "sha512-MWGkVjmJFIQV6FnLY/pc6YKAU1sSGP3vZLtwNRUyoC1eCWeWYDjno2yUW6inE8hLBDn6X/BMH2KykwMYXnRDhw==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-media-timeline/-/dsh-plugin-media-timeline-0.1.6.tgz",
+        "publishedAt": "2026-12-28T20:01:22.742Z"
       },
       "validated": {
         "tool": "npm test",
-        "tests": null,
+        "tests": 10,
         "failed": 0,
-        "at": "2026-12-16"
+        "at": "2026-12-28"
       },
       "say": "本机出片",
       "get": "npm",
       "admitted_by": "@SUN",
-      "admitted_on": "2026-12-04"
+      "admitted_on": "2026-12-28"
     },
     {
       "kind": "plugin",
@@ -725,33 +725,33 @@
         "zh": "说一句「建站」，DSH 装上 Template Copy 的技能和工程书：按你那句话从三十六套原创 Astro 模板里挑一套，说清选哪套和为什么，附上在线演示，你点头才取；三十六套从 AI 工具导航站、SaaS 官网、博客杂志、网课、产品文档、卖货独立站，到律所、工厂、诊所、健身房、酒店、餐厅、房产、租车、装修、旅行社、美术馆、播客、新闻站、大学、设计系统、公益组织和个人简历，每套都是能拆的积木，命令行能列积木、看设计基因、单拷一块，也能当离线 MCP 服务给 AI 用；拷到你定的目录，照那套自带的工程书换成你的站名、定位和真内容，示例里虚构的人名、数字、评价上线前换掉或删掉，本机预览给你看；字体、脚本、图片不从第三方加载；你看过预览说上线，自己在 Cloudflare 建好令牌、设成环境变量后，由它发布到你自己的账号，令牌不经它的手。",
         "en": "Say 建站 and DeepSeek Harness gains the Template Copy skill and book: from your one line it picks one of thirty-six original Astro templates (from AI tools directory, SaaS site, blog and magazine, online courses, product docs and storefront to law firm, factory, clinic, gym, hotel, restaurant, real estate, car rental, renovation, travel agency, museum, podcast, news wire, university, design system, nonprofit and personal CV; every one is annotated building blocks the CLI can list, inspect and graft, and `npx tplcopy mcp` serves them offline as an MCP server), tells you which and why with its live demo, and copies it into the folder you choose only when you nod; following that template's own book it swaps in your site name, positioning and real content, replaces or removes every fictional sample name, number and review before launch, and previews the site locally; fonts, scripts and images never load from third parties; after you have seen the preview, said go and set your own Cloudflare token as environment variables, it publishes to your own account, and the token never passes through it."
       },
-      "version": "1.2.1",
+      "version": "1.3.1",
       "author": "Eastsoft Inc.",
       "license": "MIT",
       "manifest": "skills/templatecopy/SKILL.md",
       "procedure": "books/BOOK.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/templatecopy",
-        "commit": "ecc029972b264d5daa09078befd826a191a69648",
-        "tag": "v1.2.1"
+        "commit": "17597da5734146c4932f09eeb3fe4978ec982ab5",
+        "tag": "v1.3.1"
       },
       "npm": {
         "name": "tplcopy",
-        "version": "1.2.1",
-        "integrity": "sha512-mmszQRpoU52XV/xnk9KVVWvPdsoQt0UgYErFpVki9sPiz4d16ADLW3Iff9sJV3edL06fEx1fqGB++wVqCVhXbw==",
-        "tarball": "https://registry.npmjs.org/tplcopy/-/tplcopy-1.2.1.tgz",
-        "publishedAt": "2026-12-22T21:08:09.456Z"
+        "version": "1.3.1",
+        "integrity": "sha512-nhBbaD2byB7u2aVZxI45pUWYsgvQ/wLx2JjS7IBvUQ7y8R7vfqcHSqxyzouaryAHnVeEm181qLeaAvCmlzondw==",
+        "tarball": "https://registry.npmjs.org/tplcopy/-/tplcopy-1.3.1.tgz",
+        "publishedAt": "2026-12-28T20:05:12.132Z"
       },
       "validated": {
         "tool": "npm test",
         "tests": 32,
         "failed": 0,
-        "at": "2026-12-22"
+        "at": "2026-12-28"
       },
       "say": "建站",
       "get": "npm",
       "admitted_by": "@SUN",
-      "admitted_on": "2026-12-08"
+      "admitted_on": "2026-12-28"
     },
     {
       "kind": "plugin",
@@ -764,33 +764,33 @@
         "zh": "说一句「找新词」或「找新站」，DSH 装上这本书、它的技能和四个标准库脚本：先报价，你点头才花钱；扩词、十二个月的月搜、美区前二十名、对标新站的真实流量词、外链真伪、域名与商店占用全部量出来，一页结论五维各两分，竞争不满两分或总分不满七分不押，零过线首行劝退，过线最多押三个，候选域名五检；域名你自己买。搜索数据只走 DataForSEO 官方接口，用你自己的钥匙；没钥匙先走探路档。",
         "en": "Say one phrase and DeepSeek Harness gains the Niche Scout book, its skill and four standard-library scripts: it quotes first and spends only after you nod; it expands the seed, pulls twelve months of search volume, the clean US top 20, the real traffic keywords of the young sites already ranking, their backlink profile, and domain and store availability; a one-page verdict scores five dimensions two points each, names at most three bets or says plainly that nothing passed; you buy the domain. Search data comes only through the official DataForSEO API with your own key; without a key it runs a free scouting pass."
       },
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/zhao-xinci/SKILL.md",
       "procedure": "books/BOOK.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/dsh-plugin-niche-scout",
-        "commit": "71dc5cb7b78056284d62be1b8830fdd7ff8ca9e6",
-        "tag": "v0.1.1"
+        "commit": "927dbd7cc6b375c20c77e70870ee256a0c3a4b2f",
+        "tag": "v0.1.2"
       },
       "npm": {
         "name": "dsh-plugin-niche-scout",
-        "version": "0.1.1",
-        "integrity": "sha512-QcF9LDdRlXmJZKB1/RLmhwRVd+OwFEvnckaoIdwMthyq21moK/1k49mk5ewhHeTqQR+CBl3ID9io40WUGTJaqw==",
-        "tarball": "https://registry.npmjs.org/dsh-plugin-niche-scout/-/dsh-plugin-niche-scout-0.1.1.tgz",
-        "publishedAt": "2026-12-12T05:46:24.277Z"
+        "version": "0.1.2",
+        "integrity": "sha512-fPphj5giDjv4E4Z7QFoFE+CPNkts6zBB8lyBtcW0X9qU6oXAZlH6X9fP8cUVddzBeISRhUwRmB1ANAM+44/ADg==",
+        "tarball": "https://registry.npmjs.org/dsh-plugin-niche-scout/-/dsh-plugin-niche-scout-0.1.2.tgz",
+        "publishedAt": "2026-12-28T20:03:10.258Z"
       },
       "validated": {
         "tool": "npm test",
         "tests": 11,
         "failed": 0,
-        "at": "2026-12-12"
+        "at": "2026-12-28"
       },
       "say": "找新词",
       "get": "npm",
       "admitted_by": "@SUN",
-      "admitted_on": "2026-12-12"
+      "admitted_on": "2026-12-28"
     },
     {
       "kind": "plugin",
@@ -803,33 +803,33 @@
         "zh": "说一句「收款」，DSH 装上这本书和它的技能：一次只问一件事，问清你卖什么、卖多少、面向哪里，把三轨收银台拷进独立目录，照随包的 AGENTS.md 在你自己的 Cloudflare 上建 D1、建 R2、放行回调、部署 Worker，验通未付款 403 和前端按钮。三条轨道按需开：Creem 海外美元卡（MoR，免海外公司），支付宝国内人民币（纯 WebCrypto RSA2，免 SDK），自托管 USDT（零服务器波场与 TON 直连，或 BEpusdt 11 链）；没任何商户资质也能先填一个钱包地址当天开张。零第三方运行时依赖，资金和密钥全在你手里，密钥在你自己终端录，不进聊天不进代码。",
         "en": "Say one phrase and DeepSeek Harness gains the RailCheckout book and skill: one question at a time it learns what you sell, the price and where the buyers are, copies the three-rail checkout starter into its own folder, and follows the bundled AGENTS.md to create D1 and R2 on your own Cloudflare account, exempt the callbacks, deploy the Worker and verify the 403 gate and the front-end button. Each rail is optional: Creem for global USD cards (merchant of record, no overseas company needed), Alipay for China CNY (pure WebCrypto RSA2, no SDK), and self-custody USDT (zero-VPS Tron and TON direct, or an 11-chain BEpusdt gateway); with no merchant account at all, one wallet address opens the shop the same day. Zero runtime dependencies; funds and secrets stay with you, entered in your own terminal, never in chat or code."
       },
-      "version": "1.1.0",
+      "version": "1.1.1",
       "author": "Eastsoft Inc.",
       "license": "MIT",
       "manifest": "skills/railcheckout/SKILL.md",
       "procedure": "books/BOOK.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/railcheckout",
-        "commit": "b59158f723412dc7572114eaa88d63951a7dd9dc",
-        "tag": "v1.1.0"
+        "commit": "88f246cd86cc709bc24c3800f662aa97a2ac7346",
+        "tag": "v1.1.1"
       },
       "npm": {
         "name": "railcheckout",
-        "version": "1.1.0",
-        "integrity": "sha512-1c5RT6Y+eIVURfPE0IlixzdlRNouVLvIi3baZjpJiPma5frBHrc0tUxNyw82C9iAFmAI+gZhdVllLPBn2m9VVw==",
-        "tarball": "https://registry.npmjs.org/railcheckout/-/railcheckout-1.1.0.tgz",
-        "publishedAt": "2026-12-16T07:15:00.545Z"
+        "version": "1.1.1",
+        "integrity": "sha512-DK2X6fUAf2sUxEDpoOsdkPeUJoGy4Xn8xNms1tdzHnNNXZERHukmfUULaNlFn/8lLLZquCq7c/gZQ6BWzz7BeA==",
+        "tarball": "https://registry.npmjs.org/railcheckout/-/railcheckout-1.1.1.tgz",
+        "publishedAt": "2026-12-28T20:03:44.886Z"
       },
       "validated": {
         "tool": "npm test",
         "tests": 9,
         "failed": 0,
-        "at": "2026-12-16"
+        "at": "2026-12-28"
       },
       "say": "收款",
       "get": "npm",
       "admitted_by": "@SUN",
-      "admitted_on": "2026-12-16"
+      "admitted_on": "2026-12-28"
     }
   ]
 }

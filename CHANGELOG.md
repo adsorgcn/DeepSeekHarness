@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.101** · 2026-12-28 · 货架上的七个官方插件 engines.dsh 去掉上限，DeepSeek Harness 0.3.0 起可装
+
+- 七个官方插件各发一版，只改宿主范围：engines.dsh 从 `>=0.2.1-rc.5 <0.3.0` 改为 `>=0.2.1-rc.5`。DeepSeek Harness 0.3.0 起的版本（含 0.4.0-rc.1）此前把七个全判成「不支持」；宿主按 includePrerelease 判范围，去掉上限后预发布版也能装。代码、随带的书和技能都不变：adspilot 2.2.4、dsh-plugin-chuhai 0.3.12、dsh-plugin-media-timeline 0.1.6、dsh-plugin-niche-scout 0.1.2、dsh-plugin-seo 0.1.2、railcheckout 1.1.1、tplcopy 1.3.1
+- registry 七条条目的 npm integrity、发包提交与 tag 跟到新版，逐个由 market_admit 核过：adspilot 2.2.0→2.2.4（发包提交 a04df92，npm test 16 项全过）；dsh-plugin-chuhai 0.3.11→0.3.12（发包提交 fdf1bab，npm test 22 项全过）；dsh-plugin-media-timeline 0.1.5→0.1.6（发包提交 fa64908，npm test 10 项全过）；dsh-plugin-niche-scout 0.1.1→0.1.2（发包提交 927dbd7，npm test 11 项全过）；dsh-plugin-seo 0.1.1→0.1.2（发包提交 592f1ac，npm test 10 项全过）；railcheckout 1.1.0→1.1.1（发包提交 88f246c，npm test 9 项全过）；tplcopy 1.2.1→1.3.1（发包提交 17597da，npm test 32 项全过）；官方索引 index.json 各在 versions 最前面加新版（engines.dsh 写 `>=0.2.1-rc.5`）；市场页行区由 market_build 回写
+- 来源：2026-12-28 owner「可以把这个最大版本限制给去掉，现在DSH已经到0.4.0-rc.1了」
+
 **v1.1.100** · 2026-12-22 · 货架上的官方插件 tplcopy 跟到 1.2.1（复审修正）
 
 - 官方插件 tplcopy 1.2.1：1.2.0 发版后的复审修正，cipher、compass、launchpad、roster 四套九处标题和标签把字面量 `&amp;` 当属性传进组件、页面显示成实体，改回 & 号；36 套跨引擎（WebKit、Firefox，电脑与手机宽度）480 项检查 0 败；npm test 32 项全过
