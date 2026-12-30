@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.102** · 2026-12-30 · 货架上的官方插件 adspilot 跟到 2.3.0，随带工程书 ADSPILOT-SEM 从 2.2.0 跟到 2.3.0（谷歌 Ads API 权限判定环，只判不替做）
+
+- 官方插件 adspilot 2.3.0：新增 `plugins/traffic/google-ads/access_check.py`（`site` 判用户的产品站够不够谷歌品牌验证，并给 11 步带值的控制台清单与申请表答案槽位；`answers` 判答案是不是按这个站写的，含应用名、域名、站内词，和模板句重合就不过；`tier` 用用户自己的凭据打一次只读探针分 Basic、Explorer、Test），第 40 个统一接口 `traffic.google-ads.access_check`，工程书新环 `M0_GOOGLE_ACCESS`，技能新触发词「开谷歌API」；对谷歌控制台、表单、Search Console 零写零提交，申请由用户自己点；npm test 16 项全过
+- registry 两条条目跟到 2.3.0：插件条目的 npm integrity、发包提交 9ecbdf3 与 tag v2.3.0 由 market_admit 核过；书条目 `.dsh/books/adspilot-sem/BOOK.md` 换成 2.3.0 原文（sha256_lf 0c6bb177…，严格校验 0 错 0 警，9 个验收项 3 个人验）；官方索引 index.json 在 versions 最前面加 2.3.0（engines.dsh `>=0.2.1-rc.5`）；市场页行区由 market_build 回写
+- 来源：2026-12-30 owner「选B A留着以后收费功能用」→「开干」
+
 **v1.1.101** · 2026-12-28 · 货架上的七个官方插件 engines.dsh 去掉上限，DeepSeek Harness 0.3.0 起可装
 
 - 七个官方插件各发一版，只改宿主范围：engines.dsh 从 `>=0.2.1-rc.5 <0.3.0` 改为 `>=0.2.1-rc.5`。DeepSeek Harness 0.3.0 起的版本（含 0.4.0-rc.1）此前把七个全判成「不支持」；宿主按 includePrerelease 判范围，去掉上限后预发布版也能装。代码、随带的书和技能都不变：adspilot 2.2.4、dsh-plugin-chuhai 0.3.12、dsh-plugin-media-timeline 0.1.6、dsh-plugin-niche-scout 0.1.2、dsh-plugin-seo 0.1.2、railcheckout 1.1.1、tplcopy 1.3.1

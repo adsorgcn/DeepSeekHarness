@@ -283,8 +283,8 @@
         "zh": "AdsPilot（SEM / 付费投流）"
       },
       "description": {
-        "en": "Say SEM or Paid Traffic and DeepSeek Harness walks you, on your own accounts and machine, from self-check and credential vault to a Cloudflare landing hub, Offer Rule #1, Google Ads launch, an unattended daily loop and 7-day calibration, driving your local AdsPilot clone through 39 MCP/CLI interfaces, dry-run by default.",
-        "zh": "说一句「SEM」或「付费投流」，DSH 在你自己的账号和机器上，从环境自检、凭据账本到 Cloudflare 落地位、选品第一条、Google Ads 系列上线、无人值守日循环与 7 天校准，对接本机 AdsPilot 仓的 39 个 MCP/CLI 接口，默认 dry-run。"
+        "en": "Say SEM or Paid Traffic and DeepSeek Harness walks you, on your own accounts and machine, from self-check and credential vault to a Cloudflare landing hub, Offer Rule #1, Google Ads launch, an unattended daily loop and 7-day calibration, driving your local AdsPilot clone through 40 MCP/CLI interfaces, dry-run by default; say 开谷歌API for the judge-only Google Ads API access ring.",
+        "zh": "说一句「SEM」或「付费投流」，DSH 在你自己的账号和机器上，从环境自检、凭据账本到 Cloudflare 落地位、选品第一条、Google Ads 系列上线、无人值守日循环与 7 天校准，对接本机 AdsPilot 仓的四十个 MCP/CLI 接口，默认 dry-run；说「开谷歌API」只走谷歌 Ads API 权限判定环。"
       },
       "author": "iLang Inc.",
       "homepage": "https://github.com/adsorgcn/AdsPilot",
@@ -305,6 +305,16 @@
         ]
       },
       "versions": [
+        {
+          "version": "2.3.0",
+          "publishTimestamp": 1798619382,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.5"
+          }
+        },
         {
           "version": "2.2.4",
           "publishTimestamp": 1798487952,

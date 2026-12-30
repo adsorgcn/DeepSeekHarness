@@ -42,7 +42,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "get": "kit"
     },
@@ -70,7 +70,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 4,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "get": "kit"
     },
@@ -102,7 +102,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "get": "kit"
     },
@@ -134,7 +134,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "get": "kit"
     },
@@ -162,7 +162,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "AI全球自媒体",
       "get": "kit",
@@ -198,7 +198,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "出片",
       "get": "kit",
@@ -236,7 +236,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "云端分身",
       "get": "kit",
@@ -272,7 +272,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "一稿多发",
       "get": "kit",
@@ -308,7 +308,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "爆文公式",
       "get": "kit",
@@ -352,7 +352,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "SEO 体检",
       "get": "kit",
@@ -388,7 +388,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "本机出片",
       "get": "kit",
@@ -424,7 +424,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "论文链",
       "get": "kit",
@@ -463,7 +463,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "找新词",
       "get": "kit",
@@ -483,42 +483,43 @@
         "en": "SEM & Affiliate Media Buying (AdsPilot)"
       },
       "description": {
-        "zh": "说一句「SEM」或「付费投流」，从环境自检、凭据账本、Cloudflare 落地位、选品第一条、Google Ads 系列上线到无人值守日循环与 7 天校准，全程在你自己账号和机器跑通。",
-        "en": "Say SEM or Paid Traffic: from self-check, credential vault, Cloudflare landing hub, Offer Rule #1 and Google Ads launch to an unattended daily loop and 7-day calibration on your own accounts."
+        "zh": "说一句「SEM」或「付费投流」，从环境自检、凭据账本、Cloudflare 落地位、选品第一条、Google Ads 系列上线到无人值守日循环与 7 天校准，全程在你自己账号和机器跑通；说「开谷歌API」只走谷歌 Ads API 权限判定环：判站、判申请表答案、给带值控制台清单、探针验级，申请由你自己点，AI 不替点不替交。",
+        "en": "Say SEM or Paid Traffic: from self-check, credential vault, Cloudflare landing hub, Offer Rule #1 and Google Ads launch to an unattended daily loop and 7-day calibration on your own accounts. Say 开谷歌API for the judge-only Google Ads API access ring: it judges your site and your application answers, hands you a pre-filled console checklist and probes the live tier; you click and submit, the agent never does."
       },
-      "version": "2.2.0",
+      "version": "2.3.0",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/books/adspilot-sem/BOOK.md",
       "procedure": ".dsh/books/adspilot-sem/BOOK.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/AdsPilot",
-        "commit": "04536fe5970713074d7fd353c62317652a625e17",
+        "commit": "9ecbdf3e13f8693a0623c8ca371b97475a9c6b00",
         "path": "BOOK.md",
-        "publishTimestamp": 1795057664
+        "publishTimestamp": 1798619287
       },
-      "sha256_lf": "cf2d789e0a38331500d3faee7b6c855f2619444130196deb8244ff4493cb8346",
+      "sha256_lf": "0c6bb177768fddfe283dc4131ad2f6f3ccfd099ad3c18c9bd76cdf64bc21ce45",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "SEM",
       "get": "kit",
       "admitted_by": "@SUN",
       "admitted_on": "2026-11-18",
       "verify": {
-        "items": 8,
+        "items": 9,
         "human": 3,
         "inferred": [
           "S1",
           "S2",
           "S3",
           "S4",
-          "S5"
+          "S5",
+          "S9"
         ]
       }
     },
@@ -546,7 +547,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
       "say": "海外收款",
       "get": "kit",
@@ -605,36 +606,36 @@
         "en": "AdsPilot (SEM / Paid Traffic)"
       },
       "description": {
-        "zh": "说一句「SEM」或「付费投流」，DSH 装上 sem 技能和 adspilot_book 分页读书工具，带你从环境自检、凭据账本、Cloudflare 落地位、选品第一条、Google Ads 系列上线做到无人值守日循环与 7 天校准；对接你本机克隆的 AdsPilot 仓和它的 39 个 MCP/CLI 接口，全程在你自己账号和机器上跑，默认 dry-run。",
-        "en": "Say SEM or Paid Traffic: DSH gains the sem skill and the adspilot_book reader, and walks you from self-check, credential vault, Cloudflare landing hub, Offer Rule #1 and Google Ads launch to an unattended daily loop and 7-day calibration; it drives your local AdsPilot clone through its 39 MCP/CLI interfaces, on your own accounts and machine, dry-run by default."
+        "zh": "说一句「SEM」或「付费投流」，DSH 装上 sem 技能和 adspilot_book 分页读书工具，带你从环境自检、凭据账本、Cloudflare 落地位、选品第一条、Google Ads 系列上线做到无人值守日循环与 7 天校准；说「开谷歌API」只走谷歌 Ads API 权限判定环（判站、判答案、给清单、探针验级，申请你自己点）；对接你本机克隆的 AdsPilot 仓和它的四十个 MCP/CLI 接口，全程在你自己账号和机器上跑，默认 dry-run。",
+        "en": "Say SEM or Paid Traffic: DSH gains the sem skill and the adspilot_book reader, and walks you from self-check, credential vault, Cloudflare landing hub, Offer Rule #1 and Google Ads launch to an unattended daily loop and 7-day calibration; say 开谷歌API for the judge-only Google Ads API access ring (site, answers, checklist, live tier probe; you do the applying); it drives your local AdsPilot clone through its 40 MCP/CLI interfaces, on your own accounts and machine, dry-run by default."
       },
-      "version": "2.2.4",
+      "version": "2.3.0",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": "skills/sem.md",
       "procedure": "skills/sem.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/AdsPilot",
-        "commit": "a04df925c4f542cd7ed77e893a4de324692d5f00",
-        "tag": "v2.2.4"
+        "commit": "9ecbdf3e13f8693a0623c8ca371b97475a9c6b00",
+        "tag": "v2.3.0"
       },
       "npm": {
         "name": "adspilot",
-        "version": "2.2.4",
-        "integrity": "sha512-W0Jm2R94NkJnSitaOWesaY+EJkDnehmYJptyNGI9dv5dlvargbWuC1E4FZkE9W3U4WCou4aMyKywx2NLePi5LA==",
-        "tarball": "https://registry.npmjs.org/adspilot/-/adspilot-2.2.4.tgz",
-        "publishedAt": "2026-12-28T19:59:12.859Z"
+        "version": "2.3.0",
+        "integrity": "sha512-4aSV31LXwTxR+pPJGBii0XATOXT8iprIyq8wVOZJI0Va6A0I60Hmimd82ZBK18vXyY+0F5KC4vhArFowgwrj5w==",
+        "tarball": "https://registry.npmjs.org/adspilot/-/adspilot-2.3.0.tgz",
+        "publishedAt": "2026-12-30T08:29:42.812Z"
       },
       "validated": {
         "tool": "npm test",
         "tests": 16,
         "failed": 0,
-        "at": "2026-12-28"
+        "at": "2026-12-30"
       },
-      "say": "SEM / 付费投流",
+      "say": "SEM / 付费投流 / 开谷歌API",
       "get": "npm",
       "admitted_by": "@SUN",
-      "admitted_on": "2026-12-28"
+      "admitted_on": "2026-12-30"
     },
     {
       "kind": "plugin",
