@@ -89,6 +89,7 @@ iLang 开发、面向 DeepSeek Harness 用户的开源工具包，提供本地�
 - [CHANGELOG.md](CHANGELOG.md) · 更新记录，每次改动即发版
 - [ROADMAP.md](ROADMAP.md) · 迭代清单
 - [插件点评-ilang视角.md](插件点评-ilang视角.md) · 现在的插件缺什么
+- 在别的 Agent 上用同一套记忆体（Claude Code、Codex、Hermes Agent、Gemini CLI、WorkBuddy）· 一个宿主一页：[ilang.guide](https://ilang.guide/#hosts)（国内镜像 [ilang.cn/guide](https://ilang.cn/guide/)）
 
 基于 [iLang](https://ilang.ai) v5.0 与 [Mem-Forever](https://github.com/ilang-ai/Mem-Forever) · MIT
 

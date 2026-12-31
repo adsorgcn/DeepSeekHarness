@@ -19,6 +19,7 @@
 - [技能市场](https://dsh.ilang.guide/market/): 技能、工程书与插件
 - [机器可读市场目录](https://dsh.ilang.guide/market/registry.json): 版本、来源、许可和获取方式
 - [文本说明](https://dsh.ilang.guide/llms-full.txt): 产品说明与安装指引的部署快照
+- [其他宿主上的装法](https://ilang.guide/#hosts): Claude Code、Codex、Hermes Agent、Gemini CLI、WorkBuddy 各一页，人看页面，Agent 取 .ilang.md 孪生照做；国内镜像 https://ilang.cn/guide/
 - [最新 README](https://github.com/adsorgcn/DeepSeekHarness/blob/main/README.md): 当前仓库说明
 - [完整安装指南](https://github.com/adsorgcn/DeepSeekHarness/blob/main/一键安装.md): 安装步骤与验收
 - [新手起手式](https://github.com/adsorgcn/DeepSeekHarness/blob/main/dsh-新手起手式.md): 初次使用指南
