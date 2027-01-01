@@ -1,5 +1,12 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.104** · 2027-01-01 · 内置的 DeAI 跟到 2.0.1：丢材料写一篇走 WRITE，改稿走 MARK 照旧
+
+- `.dsh/skills/deai/upstream/` 重新从上游 tag v2.0.1（提交 a82223d）复制，11 个文件变 22 个：新增 WRITE.ilang.md 与 .iml.md（写法本体：先列事实清单、挑最多人会反对的判断、按人格一稿写完、不修补）、personas/CROSSOVER.ilang.md 与 .iml.md（证据人格：一位跨过很多行业、每次都被骂的说话者的说话方式，不出现名字）、personas/README.md、tools/ 五个脚本与说明（尺、动作标注、转移表、参考实现）；原 11 个里只有 README.md 与 SKILL.md（路由 2.0.0）有改动，prompt.md、画像、执行规则逐字节不变；upstream.json 钉 tag、提交、22 个 LF 哈希与版本 DOI 10.5281/zenodo.25844140
+- 技能说明 `.dsh/skills/deai/SKILL.md` 到 2.0.1：加「写一篇（WRITE）」一节与触发词「DeAI 写:」，GENE 加 WRITE 的六条与一条禁令（检测分数和缺口清单不往稿子里喂，要重出就重出一稿）；MARK、数字口径、PROFILE 一字不动。AGENTS.local 的 dsh_deai 加同样三行和一句人话；README、llms-full、起手式的口令表各加一行「给材料写一篇」；registry 条目到 2.0.1 并改一句话描述，市场页行区由 market_build 回写；CITATIONS 与 ROADMAP 跟到 2.0.1
+- 测试 tools/test_deai.py：tag v2.0.1、22 个文件、钉死值加 SKILL.md 新哈希与 WRITE、人格两个哈希，新增 write 场景（WRITE 三段结构在、人格文件里没有真名），严格校验从六个文件到八个；本地 7 项全过
+- 来源：2027-01-01 owner「然后DSH把版发了」
+
 **v1.1.103** · 2027-01-01 · 运行时锚点跟到官方 2026.12.28-4c14eb5307ae（正典 5.2.10 的运行时）
 
 - `.github/bot/RUNTIME.txt`：version 2026.11.30-eeea64a00e16 → 2026.12.28-4c14eb5307ae，source_commit 9b401b0 → 9f938d5，core_sha256 4c14eb53…，full_sha256 522176c5…，updated 与 pinned_at 跟到官方时间和今天；两个哈希是拉官方 ilang-latest.md 与 ilang-full.md 实算出来的，和 manifest 一致；issue bot 给工程书写的 RUNTIME 头与 model-check 的月度比对都用这一处，别的文件不动

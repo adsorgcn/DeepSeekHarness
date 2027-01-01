@@ -2,7 +2,7 @@
 """deai 技能行为测试（纯标准库、零网络）。
 
 覆盖：manifest（upstream.json 清单与哈希）、pinned（钉死值）、prompt（上游 prompt 关键行）、
-manifest_skill（SKILL.md frontmatter 与边界）、lint（六个 iLang 文件严格校验）、
+write（上游 WRITE 与人格关键行）、manifest_skill（SKILL.md frontmatter 与边界）、lint（八个 iLang 文件严格校验）、
 gene（AGENTS.local.md 的 dsh_deai GENE）。
 
 用法: python -X utf8 tools/test_deai.py （工作目录=仓库根）
@@ -22,7 +22,9 @@ RESULTS = []
 
 PINNED = {
     "prompt.md": "959c239e71706ecd5fbedfedc3862704072ab32db00feaca44c62aafa719d0ce",
-    "SKILL.md": "e470755893d225b33ad6cab49bd04de26552600df2d7f99631560391e235fd87",
+    "SKILL.md": "1d2dab34dcbe5e1f22ad25cd13e9d9716b8d10d6354be53aff3f8c96490998d4",
+    "WRITE.ilang.md": "da99140e834305c367ccb34bb024d39fc78e9fa1cbd6355eb5dc33d9a46d9289",
+    "personas/CROSSOVER.ilang.md": "daa330d57876efd72ccb322f9b8b9ed309ce7d92a89799c9ecae97f6b07db3be",
     "sun-writing-v1.2-2026-11-06.ilang.md": "6be862ee42ea7e77691eb7a18558fb9cb45f2217258d499688a1dc85f03e7ee8",
     "references/profile-mode-v1.2-2026-11-06.ilang.md": "08acbf7cc81b1e862e96ca0b20966855d3e2e60d9ce14c1db66cb257fd35e421",
     "profiles/sun-v1.1-2026-10-03.ilang.md": "75c107bb6b27b8e61c9f9a0dc28803b3f3175c43556ae2db12a0197ecdb7dcbf",
@@ -47,7 +49,7 @@ def test_manifest():
         check("manifest", False, str(e))
         return
     files = m.get("files", {})
-    ok = m.get("tag") == "v1.7.0" and len(files) == 11
+    ok = m.get("tag") == "v2.0.1" and len(files) == 22
     if ok:
         for p, v in files.items():
             fp = os.path.join(UP, p)
@@ -72,10 +74,19 @@ def test_prompt():
     check("prompt", ok)
 
 
+def test_write():
+    w = io.open(os.path.join(UP, "WRITE.ilang.md"), encoding="utf-8").read()
+    p = io.open(os.path.join(UP, "personas", "CROSSOVER.ilang.md"), encoding="utf-8").read()
+    ok = w.startswith("::ILANG::v5.0") and all(k in w for k in (
+        "::MODULE{stage_1_fact_sheet}", "::MODULE{stage_2_write}", "::MODULE{stage_3_pick}", "::RULE{voice}")) \
+        and p.startswith("::ILANG::v5.0") and "罗永浩" not in p and "锤子" not in p
+    check("write", ok)
+
+
 def test_manifest_skill():
     s = io.open(os.path.join(SKILL_DIR, "SKILL.md"), encoding="utf-8").read()
-    ok = "name: deai" in s and "version: 1.7.0" in s and "收敛清单" in s and "license: MIT" in s \
-        and "upstream/prompt.md" in s and "profile=SUN" in s and "npx" not in s \
+    ok = "name: deai" in s and "version: 2.0.1" in s and "收敛清单" in s and "license: MIT" in s \
+        and "upstream/prompt.md" in s and "upstream/WRITE.ilang.md" in s and "personas/CROSSOVER.ilang.md" in s and "profile=SUN" in s and "npx" not in s \
         and "public_figures_searched_with_source_and_date_or_left_as_written" in s \
         and "不往这块写" in s \
         and "估算" not in s and "contextual_estimate" not in s
@@ -115,6 +126,7 @@ def main():
     test_manifest()
     test_pinned()
     test_prompt()
+    test_write()
     test_manifest_skill()
     test_lint()
     test_gene()

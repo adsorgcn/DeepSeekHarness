@@ -42,7 +42,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "get": "kit"
     },
@@ -70,7 +70,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 4,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "get": "kit"
     },
@@ -85,24 +85,24 @@
         "zh": "去 AI 味，像你自己写的",
         "en": "Drop the AI tone, write like yourself."
       },
-      "version": "1.7.0",
+      "version": "2.0.1",
       "author": "iLang Inc.",
       "license": "MIT",
       "manifest": ".dsh/skills/deai/SKILL.md",
       "procedure": ".dsh/skills/deai/SKILL.md",
       "upstream": {
         "repo": "https://github.com/adsorgcn/DEAI",
-        "tag": "v1.7.0",
+        "tag": "v2.0.1",
         "doi": "10.5281/zenodo.24028757"
       },
-      "sha256_lf": "bcb2f659a153e06dea5c724a744567694058af591bf187f57d0a3de2915d740c",
+      "sha256_lf": "6790f1bc27f7ada8e89d0cd9dc5bc08277dc0040f354a145574985cbaf30c819",
       "validated": {
         "tool": "tools/ilang_grammar_validator.py --lint --strict",
         "strict": true,
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "get": "kit"
     },
@@ -134,7 +134,7 @@
         "errors": 0,
         "warnings": 0,
         "fences_linted": 1,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "get": "kit"
     },
@@ -162,7 +162,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "AI全球自媒体",
       "get": "kit",
@@ -198,7 +198,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "出片",
       "get": "kit",
@@ -236,7 +236,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "云端分身",
       "get": "kit",
@@ -272,7 +272,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "一稿多发",
       "get": "kit",
@@ -308,7 +308,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "爆文公式",
       "get": "kit",
@@ -352,7 +352,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "SEO 体检",
       "get": "kit",
@@ -388,7 +388,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "本机出片",
       "get": "kit",
@@ -424,7 +424,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "论文链",
       "get": "kit",
@@ -463,7 +463,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "找新词",
       "get": "kit",
@@ -504,7 +504,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "SEM",
       "get": "kit",
@@ -547,7 +547,7 @@
         "errors": 0,
         "warnings": 0,
         "markers": 2,
-        "at": "2026-12-30"
+        "at": "2027-01-01"
       },
       "say": "海外收款",
       "get": "kit",
