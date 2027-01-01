@@ -1,5 +1,11 @@
 # 更新记录（每次改动即发版）
 
+**v1.1.103** · 2027-01-01 · 运行时锚点跟到官方 2026.12.28-4c14eb5307ae（正典 5.2.10 的运行时）
+
+- `.github/bot/RUNTIME.txt`：version 2026.11.30-eeea64a00e16 → 2026.12.28-4c14eb5307ae，source_commit 9b401b0 → 9f938d5，core_sha256 4c14eb53…，full_sha256 522176c5…，updated 与 pinned_at 跟到官方时间和今天；两个哈希是拉官方 ilang-latest.md 与 ilang-full.md 实算出来的，和 manifest 一致；issue bot 给工程书写的 RUNTIME 头与 model-check 的月度比对都用这一处，别的文件不动
+- 起因：2027-01-01 月度 model-check 开了 #5。三项里只有这一项不一致：钉的 deepseek-flash 仍是官方当前版（DeepSeek-V4.1-Flash），Gitee 镜像与主干同步
+- 来源：2027-01-01 owner「弄」
+
 **v1.1.102** · 2026-12-30 · 货架上的官方插件 adspilot 跟到 2.3.0，随带工程书 ADSPILOT-SEM 从 2.2.0 跟到 2.3.0（谷歌 Ads API 权限判定环，只判不替做）
 
 - 官方插件 adspilot 2.3.0：新增 `plugins/traffic/google-ads/access_check.py`（`site` 判用户的产品站够不够谷歌品牌验证，并给 11 步带值的控制台清单与申请表答案槽位；`answers` 判答案是不是按这个站写的，含应用名、域名、站内词，和模板句重合就不过；`tier` 用用户自己的凭据打一次只读探针分 Basic、Explorer、Test），第 40 个统一接口 `traffic.google-ads.access_check`，工程书新环 `M0_GOOGLE_ACCESS`，技能新触发词「开谷歌API」；对谷歌控制台、表单、Search Console 零写零提交，申请由用户自己点；npm test 16 项全过
